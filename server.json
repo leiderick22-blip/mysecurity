@@ -1,0 +1,29 @@
+{
+  "name": "sechunter-mcp",
+  "title": "Sechunter Security Left-Shift",
+  "description": "安全左移 MCP Server：为开发者提供代码审计规则、为架构师提供威胁建模清单、统一安全基线覆盖率追踪。由 sechunter 安全狩猎知识库驱动，规则随狩猎发现自动更新。",
+  "version": "0.1.0",
+  "homepage": "https://git.kingdee.com/security/sechunter",
+  "repository": "https://git.kingdee.com/security/sechunter",
+  "license": "PROPRIETARY",
+  "category": "security",
+  "tags": ["mcp", "security", "code-review", "threat-model", "sast", "shift-left", "baseline"],
+  "transports": ["stdio", "sse"],
+  "platforms": ["macOS", "Windows", "Linux"],
+  "packages": [
+    {
+      "registryType": "github",
+      "identifier": "security/sechunter",
+      "version": "0.1.0",
+      "transport": "stdio",
+      "runtime": {
+        "command": "uv",
+        "args": ["run", "--project", "mcp-server", "sechunter-mcp"]
+      },
+      "local": {
+        "install": ["cd mcp-server && uv sync"],
+        "start": ["uv run --project mcp-server sechunter-mcp"]
+      }
+    }
+  ]
+}
