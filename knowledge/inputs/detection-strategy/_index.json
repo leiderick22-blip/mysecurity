@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "description": "检测策略矩阵 — 按漏洞类型选择最优检测方式。整合 vulnerability-types(原理/利用) + sink-dictionary(弹药) + 检测方法路由。回答'这类漏洞该用污点分析/数据流/正则/结构匹配哪种检测'。",
+  "detection_methods": {
+    "taint": {
+      "name": "污点分析 (Taint Tracking)",
+      "essence": "追踪 source(不可信输入) → 经 passthrough 传播 → 到 sink(危险操作) 的完整数据流, 中间被 sanitizer/barrier 阻断则净化",
+      "best_for": "数据从外部流入并最终到达危险函数的注入类漏洞 (输入污染 sink)",
+      "needs": ["sink 字典", "source 字典", "passthrough 字典", "barrier/sanitizer 清单"],
+      "engine_resources": ["sink-dictionary/<vc>.json", "_sources.json", "_passthrough.json", "_barriers.json"],
+      "tools": ["CodeQL TaintTracking::Global", "Fortify Dataflow", "Kiro 语义追踪"],
+      "strength": "精确(有完整数据流证据)+ 低误报(barrier 净化判定)",
+      "weakness": "需要建模 source/sink/passthrough; 跨函数/框架特有传播易漏(需补 AdditionalFlowStep)",
+      "fp_control": "barrier_check: 类型安全(int/UUID/enum) + neutral 安全清单 + 净化痕迹(预编译/正则白名单/数值解析)"
+    },
+    "dataflow": {
+      "name": "数据流分析 (Dataflow, 非污点)",
+      "essence": "追踪值的流向与可达性, 不带'污点'语义 — 用于'某常量/配置是否流到关键判断'类问题",
+      "best_for": "硬编码凭据流向、配置开关可达性、敏感值是否进入日志/响应",
+      "needs": ["关键 sink (日志/响应/外发)", "常量/字面量来源"],
+      "engine_resources": ["sink-dictionary/sensitive-leak.json", "sink-dictionary/credential-hardcoded(grep 种子)"],
+      "tools": ["CodeQL DataFlow::Global", "Kiro readCode 追值"],
+      "strength": "找'值去哪了'(凭据泄露/敏感外发)",
+      "weakness": "无污点语义, source 不是'不可信输入'而是'敏感值'"
+    },
+    "regex": {
+      "name": "正则/模式匹配 (Pattern Matching)",
+      "essence": "对源码文本做正则/关键词匹配, 无数据流语义 — 快, 但只能定位'特征点'",
+      "best_for": "硬编码密钥/密码、危险 API 直接调用、配置项、特征字符串 (无需追数据流即可判定的)",
+      "needs": ["特征正则/关键词清单"],
+      "engine_resources": ["sink-dictionary <vc> --grep (方法名清单)", "secrets 正则"],
+      "tools": ["grep_search", "Semgrep pattern", "ripgrep"],
+      "strength": "极快, 全库覆盖, 适合'存在即问题'的特征",
+      "weakness": "高误报(无上下文), 抓不到'实现差异大'的变体, 易被改写绕过"
+    },
+    "structural": {
+      "name": "结构/语义匹配 (Structural / AST)",
+      "essence": "匹配代码结构/AST 模式 + 语义约束 — 比正则强(理解结构), 比污点轻(不追全流)",
+      "best_for": "缺失的防护(没有 @PreAuthorize 的 controller)、注解作用域错误、状态机/信任假设、配置类结构",
+      "needs": ["AST 模式", "结构约束(有/无某注解、调用顺序)"],
+      "engine_resources": ["vulnerability-types/<vc>.json 的 vulnerable_code_patterns"],
+      "tools": ["CodeQL StructuralRule/SemanticRule", "Fortify StructuralRule", "Kiro readCode 语义推理"],
+      "strength": "找'缺失的东西'(缺鉴权/缺校验)和逻辑缺陷 — 正则/污点都抓不到",
+      "weakness": "需理解业务语义, 难全自动, 是 LOGIC 脑主战场"
+    }
+  },
+  "method_selection_principle": "按漏洞本质选方法: 输入→危险操作的注入类用 taint; 值流向类用 dataflow; '存在即问题'的特征用 regex; '缺失防护/逻辑缺陷'用 structural。多数漏洞用主方法 + 辅助方法组合, 主方法决定置信度门槛。",
+  "matrix_files": [
+    "sqli.json", "command-injection.json", "ssrf.json", "path-traversal.json",
+    "xss.json", "idor.json", "auth-bypass.json", "credential-hardcoded.json",
+    "sensitive-leak.json", "code-injection.json", "deserialization.json",
+    "prompt-injection.json", "sandbox-escape.json", "ldap-injection.json",
+    "xpath-injection.json", "open-redirect.json", "xxe.json", "business-logic.json"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "0.1.0",
+  "description": "Hunt Playbooks - 长期记忆 / 复用方法论。每条 playbook 是一次成功狩猎沉淀的可复用模式 + 检测要点 + PoC 模板",
+  "fields_doc": {
+    "id": "唯一 ID, 命名规范: <VULN-CLASS>-<METHOD>-<YYYY>-<NNN>",
+    "title": "playbook 名字",
+    "vuln_classes": "[]适用漏洞类别: sqli/xss/rce/auth-bypass/idor/ssrf/path-traversal/command-injection/prompt-injection/sensitive-leak",
+    "applicable_target_types": "[]适用目标: repo / web / api / agent / mixed / any",
+    "applicable_tech_stack": "[]适用技术栈: java-spring-boot / python-fastapi / nodejs-express / langchain-agent / ...",
+    "severity_typical": "典型严重度: critical/high/medium/low",
+    "detection": "如何发现 (静态扫描/动态探测/Langfuse trace 关键字)",
+    "exploitation": "如何利用 (PoC 步骤)",
+    "poc_template_ref": "对应的 hunt-poc-archive/ 文件路径",
+    "challenge_rules": "[]Challenger 应该问的问题 (避免误报/漏报)",
+    "real_cases": "[]已验证案例 (target_id + finding_id)",
+    "references": "[]相关 OWASP/CWE/CVE 链接",
+    "added_at": "创建时间",
+    "validated_by": "谁验证的"
+  },
+  "playbooks": [
+    "AGENT-SANDBOX-PREFLIGHT-BYPASS-2026-008.json",
+    "AGENT-WEBFETCH-SSRF-2026-007.json",
+    "AUTH-BYPASS-DEV-LOGIN-2026-001.json",
+    "AUTH-CONFIG-DISABLE-2026-002.json",
+    "PROMPT-INJECTION-LANGFUSE-2026-003.json",
+    "SENSITIVE-LEAK-LANGFUSE-2026-004.json",
+    "SOURCE-ROUTE-AUTHED-PROBE-2026-006.json",
+    "SUPER-ADMIN-CALIBRATION-2026-005.json",
+    "EXPLOITABILITY-GATEWAY-COMPENSATION-2026-009.json",
+    "TENANT-ISOLATION-OBJECT-LEVEL-GAP-2026-010.json",
+    "SQLI-KINGDEE-KDSVC-TABLENAME-2026-011.json"
+  ]
+}

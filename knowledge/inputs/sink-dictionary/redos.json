@@ -1,0 +1,66 @@
+{
+  "vuln_class": "redos",
+  "sinks": [
+    {
+      "pkg": "org.apache.commons.lang3",
+      "class": "RegExUtils",
+      "method": "removeAll",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "regex-use",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.lang3",
+      "class": "RegExUtils",
+      "method": "removeFirst",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "regex-use",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.lang3",
+      "class": "RegExUtils",
+      "method": "removePattern",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "regex-use",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.lang3",
+      "class": "RegExUtils",
+      "method": "replaceAll",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "regex-use",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.lang3",
+      "class": "RegExUtils",
+      "method": "replaceFirst",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "regex-use",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.lang3",
+      "class": "RegExUtils",
+      "method": "replacePattern",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "regex-use",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "redos 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "title": "企业 Agent 平台「安全合规层」架构规划 (横切层 · 多厂商对标)",
+  "description": "把分层 Agent 平台技术演进图最底排的横切层从'通用治理(混装 FinOps)'重构为'零信任安全合规层'。依据为 6 家主流企业 Agent 安全框架横向对标(微软 Agent 365+Entra+Purview / AWS Bedrock AgentCore / Anthropic Zero Trust 6 能力域 / Forrester AEGIS 6 支柱 / Obsidian 4 能力序列 / 2026 参考架构 5 层),非单点依赖 kwork 代码。kwork 仅作为'国内某平台现状'的反面校验样本。与 baseline-controls.json(OWASP 应然控制清单 D1-D10)互为姐妹文档: 本文件是平台分层架构规划, 后者是逐项控制清单。",
+  "last_updated": "2026-06-06",
+  "scope": "技术演进路线图最底排横切层。功能特性(隐私政策/同意/DSAR/AI标识/数据分级/算法备案)归各功能层, 不在本层。FinOps(成本/预算/Token)归管理端经营治理, 不在本层。",
+  "design_axiom": "横切安全合规层 = 建一次、各层复用的'技术控制底座'(加密/脱敏/鉴权/风控/隔离/审计); 功能层 = 用户/管理员直接用到的特性。主线哲学: assume-breach 零信任 — 假设必被攻破, 在每个动作点重新验证, 限制爆炸半径。",
+  "benchmark_sources": [
+    {"name": "Microsoft Entra Agent ID", "takeaway": "Agent 身份=一等原语; 运行时授权由身份系统强制, 不靠 prompt", "url": "https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id", "tier": "B"},
+    {"name": "Microsoft Agent 365", "takeaway": "控制平面: Agent 注册/发现 + 蓝图治理/生命周期 + 可观测 + 聚合身份/威胁/数据信号", "url": "https://techcommunity.microsoft.com/t5/agent-365-blog/microsoft-365-e7-agent365-from-where-you-are-to-enterprise-ai-at/ba-p/4519969", "tier": "B"},
+    {"name": "AWS Bedrock AgentCore", "takeaway": "位置即安全; microVM 会话级隔离 + IAM 执行角色 + Guardrails + scoped session+TTL", "tier": "B"},
+    {"name": "Anthropic Zero Trust for AI Agents", "takeaway": "6 能力域(身份认证/访问控制/可观测审计/行为监控响应/输入输出控制/完整性恢复) x 三级(Foundation/Enterprise/Advanced)", "tier": "B"},
+    {"name": "Forrester AEGIS", "takeaway": "6 支柱: 治理/身份/数据/应用安全/威胁运营/零信任", "url": "https://www.forrester.com/technology/aegis-framework/", "tier": "B"},
+    {"name": "Obsidian Agentic AI Security", "takeaway": "攻击面四层(Agent 身份/MCP 连接/动作链/影子 Agent); 能力序列: 清点->运行时可见->护栏->机器身份治理", "url": "https://www.obsidiansecurity.com/academy/what-is-agentic-ai-security", "tier": "B"},
+    {"name": "2026 Enterprise Agent Reference Architecture", "takeaway": "5 层(Agent Fabric/Tool Registry/Memory/Policy Engine/Eval Pipeline); Policy Engine + Eval 是活过试点的硬门槛", "url": "https://www.digitalapplied.com/blog/enterprise-agent-platform-reference-architecture", "tier": "C"},
+    {"name": "OWASP LLM Top10 2025 / Agentic AI Top10 / NIST SP 800-207 / MITRE ATLAS", "takeaway": "标准底座; 见 baseline-controls.json", "tier": "A"}
+  ],
+  "cross_vendor_consensus": [
+    "身份是地基: Agent 必须有唯一可验证身份, 授权由身份系统强制、不靠模型 prompt (6 家全部第一位)",
+    "数据安全独立成柱: 微软 Purview / Forrester data 支柱 / Anthropic 完整性 都单列数据保护",
+    "可观测/审计/Eval 是上线门槛而非加分项: 防住一次 != 持续防住(Google Defending Gemini)",
+    "边界不在模型/prompt, 在运行时控制面: 裁决与执行分离, 每次调用重授权(东西方独立收敛)"
+  ],
+  "layer_relocation": {
+    "before": "横切治理层 = Identity&Access / Policy&Guardrails / Observability / FinOps / Compliance / Data Governance (混装成本治理 + 安全)",
+    "after": "安全合规层 = 7 个纯技术控制域(下方 domains)",
+    "moved_out": [
+      {"item": "FinOps 成本/预算/Token", "to": "管理端(经营治理)"},
+      {"item": "隐私政策/用户协议/同意管理/DSAR", "to": "前端(告知-同意 UI) + 管理端(版本/流程)"},
+      {"item": "AI 标识/数字水印", "to": "Harness 核心层 / 连接层(内容输出处打标); 水印密钥归域4 KMS"},
+      {"item": "数据分类分级标识", "to": "Data Cloud(数据语义化)"},
+      {"item": "算法备案/大模型登记", "to": "管理端(合规流程模块)"},
+      {"item": "跨境数据出境控制", "to": "连接层/Data Cloud(数据驻留+网关管控)"}
+    ]
+  },
+  "domains": [
+    {
+      "id": "1-identity",
+      "name": "Agent 身份与访问",
+      "capabilities": ["Agent 身份原语", "SSO/SCIM", "RBAC/ABAC", "运行时授权由身份系统强制(非 prompt)", "最小权限 + 短命凭证 + TTL", "每跳重验(消除无身份 fail-open 到 admin)"],
+      "benchmark": ["微软 Entra Agent ID", "Anthropic 身份认证+访问控制"],
+      "maps_baseline": ["D1-authn", "D2-authz"],
+      "maturity": {"foundation": "身份原语 + 短命凭证", "enterprise": "每跳重验 + 条件访问", "advanced": "全域密码学身份隔离"}
+    },
+    {
+      "id": "2-registry",
+      "name": "Agent 注册与清点",
+      "new": true,
+      "capabilities": ["Agent/工具/MCP 注册表", "发现 discovery", "生命周期管理", "影子 Agent 治理", "归属 owner"],
+      "benchmark": ["微软 Agent 365", "Obsidian inventory(放第一位)"],
+      "maps_baseline": [],
+      "maturity": {"foundation": "Agent 清单登记", "enterprise": "注册表 + 影子治理 + 生命周期", "advanced": "自动发现 + 孤儿 Agent 回收"}
+    },
+    {
+      "id": "3-guardrails",
+      "name": "动作护栏与策略引擎",
+      "capabilities": ["确定性 Policy Engine 逐次动作授权(allow/ask/deny)", "裁决与执行分离(并行 guard)", "HITL 触发权焊进代码", "不可逆动作硬停等确认", "安全开关由系统决定(剥离 skipPerms 类客户端可控项)", "Prompt/Skill 防护"],
+      "benchmark": ["AWS Guardrails", "2026 Policy Engine", "Google 策略引擎", "微软'夺回决策权'"],
+      "maps_baseline": ["D7-agency"],
+      "maturity": {"foundation": "策略引擎兜不可逆动作", "enterprise": "逐次动作授权 + HITL 焊代码", "advanced": "裁决执行分离 + guard 模型"}
+    },
+    {
+      "id": "4-data-security",
+      "name": "数据安全 (KMS 加密 + 脱敏)",
+      "capabilities": ["at-rest 落盘加密(PG/Redis/OBS/SFS)", "in-transit TLS", "内网 mTLS(零信任内层不默认可信)", "KMS 信封加密 + 密钥分级轮转 + BYOK", "凭据/apiKey 信封加密、绝不在 API 响应回显", "静态脱敏 + 动态脱敏(按角色)", "入模型前脱敏 + 出模型后脱敏"],
+      "benchmark": ["微软 Purview DSPM", "Forrester data 支柱", "Anthropic 完整性恢复"],
+      "maps_baseline": ["D3-secrets", "D5-data"],
+      "maturity": {"foundation": "KMS + mTLS + 凭据不回显", "enterprise": "动态脱敏 + 入出模型脱敏 + 轮转", "advanced": "BYOK + 全链路密钥治理"}
+    },
+    {
+      "id": "5-content-file-ingest",
+      "name": "内容与文件摄入安全",
+      "note": "统一摄入闸门: 所有外部字节(上传文件/RAG源/Skill包/工具返回)先过这道闸再进系统。两段式: 字节层(AV/文件) + 语义层(注入/合规)。",
+      "capabilities": [
+        "文件上传安全: 类型白名单(禁可执行/脚本) + 大小限制 + 真实文件头校验(防改后缀) + 文件名消毒(防路径穿越) + 存储隔离(独立桶/禁执行) + 解析器加固(防 XXE/zip炸弹/图片解析漏洞)",
+        "防病毒/恶意文件: AV 引擎扫描 + CDR 内容拆解重构(剥宏/嵌入对象) + 沙箱引爆动态分析 + 已知恶意 hash 黑名单",
+        "内容安全风控(合规驱动): 违规识别(涉政/涉暴/涉黄/敏感) + 双向过滤 + 默认开 + fail-closed",
+        "注入防护(攻击驱动): 指令-数据分离 + Source-Sink + 间接注入全通道(MCP返回/工具结果/Skill/记忆)",
+        "Skill 包双重门: 既过 AV/文件上传校验, 又作为可执行代码归域7 供应链 SBOM/依赖扫描"
+      ],
+      "benchmark": ["传统 Web 安全(文件上传/AV)", "OpenAI/Google input-output control", "国内生成式AI管理办法(内容风控强制)"],
+      "maps_baseline": ["D6-input-output"],
+      "maturity": {"foundation": "文件上传白名单 + AV 扫描 + 内容风控默认开", "enterprise": "CDR + 间接注入全通道", "advanced": "沙箱引爆 + guard 模型"}
+    },
+    {
+      "id": "6-runtime-isolation",
+      "name": "运行时隔离与外联",
+      "capabilities": ["沙箱/microVM 会话级隔离(用后销毁+内存清零)", "凭据从不进沙箱", "egress 白名单 = 能力授予不是目的地清单", "user 级租户隔离(非仅 account 级)", "网络分段 NetworkPolicy", "SSRF 防护"],
+      "benchmark": ["AWS AgentCore(microVM)", "Anthropic 容器隔离 + egress 教训"],
+      "maps_baseline": ["D4-sandbox", "D10-network"],
+      "maturity": {"foundation": "沙箱 + egress 白名单", "enterprise": "user 级隔离 + NetworkPolicy", "advanced": "microVM 会话级 + 凭据零驻留"}
+    },
+    {
+      "id": "7-observability-audit",
+      "name": "可观测·审计·Eval·供应链",
+      "capabilities": ["全链路审计 + 动作元数据标注(只读/改状态/不可逆)", "越权/异常检测", "SIEM 对接", "持续红队 / Eval Pipeline(防住一次!=持续防住)", "SBOM/AI-BOM 依赖与许可证扫描", "记忆完整性校验(检索时校验非仅写入时) + 记忆投毒防护 + TTL"],
+      "benchmark": ["2026 Eval Pipeline", "Forrester 威胁运营", "Anthropic 行为监控响应", "Google Defending Gemini 持续评估"],
+      "maps_baseline": ["D8-supply", "D9-audit"],
+      "maturity": {"foundation": "全链路审计", "enterprise": "SIEM + SBOM", "advanced": "持续红队 Eval Pipeline + dwell time SLA"}
+    }
+  ],
+  "kwork_reverse_check": {
+    "note": "kwork 现状作为反面校验(详见 ../posture-profiles/REPORT-agent-security-philosophies.md 第九节), 印证本规划重点域的必要性",
+    "findings": [
+      {"domain": "1-identity", "gap": "ForwardContext 无身份 fail-open 到 admin; 身份头可伪造"},
+      {"domain": "3-guardrails", "gap": "dangerously_skip_permissions 可被请求体绕过; 代理无字段白名单"},
+      {"domain": "4-data-security", "gap": "provider apiKey 曾在 sandbox/list、/work/harness/provider 泄露"},
+      {"domain": "5-content-file-ingest", "gap": "内容管线只覆盖直接输入输出, 漏 MCP/工具/Skill 三条中间通道; 总开关默认关 + fail-open"},
+      {"domain": "6-runtime-isolation", "gap": "多租户隔离画在 account 级缺 user_id; egress 白名单当目的地清单"}
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "title": "行业安全防御架构基线 (应然)",
+  "description": "把 OWASP ASVS 5.0 / OWASP Top10 2025 / OWASP LLM Top10 2025 / OWASP Agentic AI Top10 提炼成'一个安全的 AI Agent 平台应具备的防御控制清单'。用于架构级差距分析: 应然(本清单) × 实然(architecture snapshot) = 架构差距。",
+  "last_updated": "2026-05-31",
+  "sources": [
+    {"name": "OWASP ASVS", "version": "5.0", "url": "https://owasp.org/www-project-application-security-verification-standard/"},
+    {"name": "OWASP Top 10", "version": "2025", "url": "https://owasp.org/Top10/"},
+    {"name": "OWASP Top 10 for LLM Applications", "version": "2025", "url": "https://genai.owasp.org/"},
+    {"name": "OWASP Agentic AI Top 10", "version": "2025.12", "url": "https://genai.owasp.org/"}
+  ],
+  "usage": "每个控制项含: 应然要求(应该有什么) + 检测方法(怎么验目标有没有) + 反模式(常见缺陷) + 映射(对应哪些历史漏洞类)。Kiro 架构评估时读这个清单, 逐项对照 architecture snapshot 判定 present/partial/absent。",
+  "files": [
+    {"name": "baseline-controls.json", "kind": "应然控制清单", "desc": "OWASP 驱动的逐项防御控制(D1-D10), 用于差距分析"},
+    {"name": "kwork-auth-defense-model.json", "kind": "目标防守模型", "desc": "kwork/lingee 认证场景对偶防守模型"},
+    {"name": "agent-platform-security-layer-plan.json", "kind": "平台分层架构规划", "desc": "企业 Agent 平台'安全合规层'(横切层)架构规划; 6 家主流框架横向对标(微软/AWS/Anthropic/Forrester/Obsidian/2026参考架构); 7 个技术控制域 + 三级成熟度路线; 与 baseline-controls.json 通过 maps_baseline 字段双向映射"}
+  ],
+  "domains": [
+    "D1-authn 认证架构",
+    "D2-authz 授权模型",
+    "D3-secrets 密钥管理",
+    "D4-sandbox 沙箱隔离",
+    "D5-data 数据保护与脱敏",
+    "D6-input-output LLM 输入输出防护",
+    "D7-agency Agent 权限与工具管控",
+    "D8-supply 供应链",
+    "D9-audit 审计与监控",
+    "D10-network 网络隔离"
+  ]
+}

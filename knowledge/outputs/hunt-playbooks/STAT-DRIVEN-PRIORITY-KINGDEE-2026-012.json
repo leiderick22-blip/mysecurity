@@ -1,0 +1,82 @@
+{
+  "id": "STAT-DRIVEN-PRIORITY-KINGDEE-2026-012",
+  "title": "统计驱动狩猎优先级（金蝶产品线6643条安全缺陷分析）",
+  "type": "priority_guidance",
+  "lifecycle": "active",
+  "source": "内部安全缺陷列表(苍穹星瀚/星空旗舰/小微/星空企业&标准) 2025-01~2026-03",
+  "created_at": "2026-06-07",
+  "data_summary": {
+    "total_defects": 6643,
+    "products": {
+      "苍穹星瀚": 4680,
+      "星空旗舰版": 1011,
+      "小微": 684,
+      "星空企业&标准版": 268
+    },
+    "fix_rate": "62.3% 验证通过 + 32.9% 失效 = 95.2% 已关闭",
+    "active_open": 158
+  },
+  "priority_tiers": {
+    "tier1_volume_high_severity_high": {
+      "description": "高频+高危，投入产出比最高",
+      "vuln_classes": ["auth-bypass", "idor"],
+      "evidence": "越权家族合计2456条(37%)，纵向越权812条单类最多",
+      "detection_method": "structural（缺失@RequirePermission检测）+ taint（权限校验绕过路径）",
+      "hunt_focus": [
+        "Controller无权限注解",
+        "前端做权限后端不做",
+        "按钮/接口未绑定权限项",
+        "低权限角色直调高权限接口"
+      ]
+    },
+    "tier2_volume_high_severity_medium": {
+      "description": "高频中危，覆盖面广",
+      "vuln_classes": ["sensitive-leak"],
+      "evidence": "信息泄露1148条(17.3%)",
+      "detection_method": "dataflow（敏感字段→响应体）+ regex（硬编码密码/明文传输）",
+      "hunt_focus": [
+        "接口响应含idCard/phone/password等未脱敏",
+        "日志打印敏感字段",
+        "错误信息泄露内部路径/SQL",
+        "加密/脱敏机制未覆盖全量接口"
+      ]
+    },
+    "tier3_volume_low_severity_critical": {
+      "description": "低频但致命，单条即Critical",
+      "vuln_classes": ["sqli", "command-injection", "deserialization"],
+      "evidence": "SQL注入107 + 命令注入47 + 反序列化10 = 164条(2.5%)",
+      "detection_method": "taint（全链路追踪source→sink）",
+      "hunt_focus": [
+        "PostgreSQL特有语法注入（string_agg/$$引用/copy to）",
+        "MyBatis ${}拼接",
+        "Runtime.exec/ProcessBuilder参数拼接",
+        "ObjectInputStream.readObject不受信反序列化"
+      ]
+    },
+    "tier4_emerging_risk": {
+      "description": "新兴风险，AI/Agent相关",
+      "vuln_classes": ["prompt-injection", "ssrf"],
+      "evidence": "AI服务云381条 + SSRF 50条 + Agent平台项目组359条",
+      "detection_method": "structural（Agent工具调用链安全）+ taint（外部输入→内部请求）",
+      "hunt_focus": [
+        "AI服务云的Agent相关接口",
+        "MCP工具调用的输入校验",
+        "模型输出直接拼接系统命令",
+        "外部URL参数未校验直接请求"
+      ]
+    }
+  },
+  "product_risk_ranking": [
+    {"product": "小微", "p0_ratio": "16.7%", "priority": "highest", "reason": "高危密度异常，安全基线弱"},
+    {"product": "星空旗舰版", "p0_ratio": "8.1%", "priority": "high", "reason": "高危比例中等但体量大"},
+    {"product": "星空企业&标准版", "p0_ratio": "6.3%", "priority": "medium", "reason": "比例适中"},
+    {"product": "苍穹星瀚", "p0_ratio": "3.9%", "priority": "medium", "reason": "体量最大但高危比例最低"}
+  ],
+  "module_hotspots": [
+    {"module": "开发服务云", "defects": 1647, "pct": "24.8%", "risk_type": "平台框架层权限模型设计缺陷"},
+    {"module": "财务云", "defects": 483, "pct": "7.3%", "risk_type": "业务敏感数据+越权"},
+    {"module": "AI服务云", "defects": 381, "pct": "5.7%", "risk_type": "Agent/LLM新兴风险"},
+    {"module": "集成服务云", "defects": 126, "pct": "1.9%", "risk_type": "外部对接SSRF+认证"}
+  ],
+  "applicable_to_targets": ["kingdee-products", "lingee", "kdmanage-backend", "tmanage-backend"]
+}

@@ -1,0 +1,77 @@
+{
+  "model_id": "detection-mechanism-essence",
+  "version": "1.0",
+  "title": "检测机制本质模型 — Fortify/CodeQL/Strix 到底在做什么",
+  "core_principle": "所有静态/动态安全检测,本质都在回答同一个问题:'攻击者可控的东西,能不能影响到一个安全敏感的决策点,且中间没有有效阻断?' Fortify/CodeQL 的污点分析、数据流分析、规则匹配,都是这个本质的不同近似。理解检测机制的本质,才能知道每个引擎'看得到什么、看不到什么'(盲区),从而知道 AI 语义分析该补在哪。检测的不变量:在'可控源 → 敏感汇 → 中间无阻断'这个三元组上做可达性判定。",
+  "invariant": "判定:是否存在一条 [攻击者可控源] → [安全敏感汇] 的路径,且路径上无有效阻断(barrier)。",
+  "method": "essence-chain (元模型 — 描述检测机制本身,不是某类漏洞)",
+  "updated_at": "2026-06-01",
+
+  "detection_essence_triad": {
+    "_doc": "一切检测都在这个三元组上做判定。漏洞 = 源可达汇 且 无阻断。",
+    "source": "攻击者能控制什么(输入源/可信边界外的数据)",
+    "sink": "什么是安全敏感的决策/操作(执行/输出/授权判定)",
+    "barrier": "中间有没有把'危险'消解掉(净化/校验/类型转换/授权检查)",
+    "vulnerability_condition": "存在 source→sink 可达路径 AND 路径上 barrier 缺失/不当"
+  },
+
+  "detection_methods": {
+    "_doc": "四种检测方法 = 对三元组的不同近似。各有精度/召回/盲区权衡。",
+    "methods": [
+      {
+        "method": "taint-analysis",
+        "name": "污点分析(Fortify/CodeQL 核心)",
+        "essence": "标记 source → 沿数据流传播污点 → 看是否到 sink 且无 sanitizer",
+        "good_at": "注入类(数据流清晰、source/sink 明确)",
+        "blind_spots": ["跨函数/跨文件传播断链", "框架隐式传播(反射/AOP/MyBatis)漏建模", "运行时动态行为", "逻辑漏洞(无数据流特征)"],
+        "ai_complement": "AI 补语义传播:理解框架特有传播、跨文件追踪、'实现不同但语义相同'的变体"
+      },
+      {
+        "method": "dataflow-analysis",
+        "name": "数据流分析(敏感数据流向)",
+        "essence": "标记 sensitive source → 追流向 → 看是否到 leak sink(taint 的对偶)",
+        "good_at": "敏感数据泄露",
+        "blind_spots": ["敏感源漏标(语义判断哪些算敏感)", "脱敏是否'实质有效'(部分掩码)"],
+        "ai_complement": "AI 判断'什么是敏感'(语义)+ 脱敏是否实质有效"
+      },
+      {
+        "method": "pattern-rule (regex/AST)",
+        "name": "模式/规则匹配",
+        "essence": "匹配已知危险模式(密钥格式/危险API调用)",
+        "good_at": "存在即问题(硬编码凭据/危险函数)",
+        "blind_spots": ["只能查'已知模式'", "变形/编码绕过", "大量误报(模式不含语境)"],
+        "ai_complement": "AI 加语境判断(这个'密钥'是真凭据还是示例/测试数据)"
+      },
+      {
+        "method": "structural-semantic",
+        "name": "结构/语义分析(LOGIC 脑主战场)",
+        "essence": "看代码结构里'缺失的防护'或'错误的逻辑'(无数据流特征)",
+        "good_at": "逻辑漏洞/越权/认证缺陷/业务逻辑/信任假设(污点抓不到)",
+        "blind_spots": ["需要理解业务语义", "需要跨多个文件/接口组合推理", "传统工具基本做不了"],
+        "ai_complement": "这就是 AI 语义分析的核心价值区 —— Fortify/CodeQL 的最大盲区,正是 AI 最强处"
+      }
+    ]
+  },
+
+  "engine_blind_spots": {
+    "_doc": "知道引擎看不到什么,才知道 AI 该补哪。这是'引擎×AI接力'路由(R6)的理论依据。",
+    "fortify_codeql_cannot_see": [
+      "逻辑漏洞:IDOR/越权/认证绕过(无数据流特征,结构性缺失)",
+      "信任假设:'代码信任了不该信的源'(网关header/内网)— 需理解信任边界",
+      "业务逻辑:状态机跳步/多步组合攻击 — 需理解业务流程",
+      "部署层:网关/端口/容器配置 — 不在源码里",
+      "Agent特有:prompt注入/记忆投毒/工具滥用 — 新型,无传统污点模型",
+      "跨库/架构级根因:需要跨多个仓库/服务推理"
+    ],
+    "ai_must_complement": "AI 语义分析必须补上以上盲区。引擎跑确定性的、数据流清晰的部分(快、全、便宜),AI 跑语义的、逻辑的、跨界的部分(理解、推理、组合)。这是分工不是替代。"
+  },
+
+  "audit_method": {
+    "steps": [
+      "1. 对一个目标,先想清楚:哪些漏洞类型引擎能覆盖(注入/泄露/硬编码)→ 交给 Fortify/CodeQL/Semgrep。",
+      "2. 哪些是引擎盲区(逻辑/越权/信任假设/agent特有)→ 交给 AI LOGIC/HYPOTHESIS 脑。",
+      "3. 引擎产出的候选,AI 用语境补判(降误报);AI 产出的假设,引擎/PoC 验证(降误报)。",
+      "4. 路由决策见 detect-strategy:taint→引擎为主,structural→AI为主。"
+    ]
+  }
+}

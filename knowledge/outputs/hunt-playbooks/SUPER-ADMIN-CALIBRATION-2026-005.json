@@ -1,0 +1,74 @@
+{
+  "id": "SUPER-ADMIN-CALIBRATION-2026-005",
+  "title": "测试账号超管视角校准 (避免越权类大量误报)",
+  "vuln_classes": [
+    "meta-rule"
+  ],
+  "applicable_target_types": [
+    "any"
+  ],
+  "applicable_tech_stack": [
+    "any"
+  ],
+  "severity_typical": "n/a",
+  "category": "challenger-meta-rule",
+  "description": "本条不是漏洞 playbook, 而是 Challenger 的元规则 — 防止用 SUPER_ADMIN 账号扫描时, 把 '能访问' 误判为越权漏洞",
+  "background": {
+    "lesson_learned": "kdmanage 一轮审计曾报 34 条候选漏洞, 重新评估后只有 4 条真漏洞 (vul-001/002/F-008/F-025), 主要原因: 测试账号 wangzhenqiang 实为 SUPER_ADMIN, 大量 '越权访问' 实际是预期行为",
+    "discovered_at": "2026-05-29"
+  },
+  "rule": {
+    "trigger": "任何 vuln_class in [auth-bypass, idor, broken-access-control, privilege-escalation] 的发现",
+    "must_check": [
+      "1. 测试账号的真实权限级别 (查数据库 user_roles 或调 /api/v1/users/me)",
+      "2. 如果是 SUPER_ADMIN / system role / unrestricted, 走 calibrated_check"
+    ],
+    "calibrated_check": [
+      "条件 A: 用匿名 (无 token) 同样能访问 → 仍是漏洞 (不依赖账号权限)",
+      "条件 B: 用低权账号 (普通用户) 能访问高权资源 → 仍是漏洞",
+      "条件 C: 鉴权能被配置/参数关闭 → 仍是漏洞 (即便 SUPER_ADMIN 才能触发关闭)",
+      "条件 D: 上述任一不满足 → false_positive (账号权限够, 是预期行为)"
+    ]
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "SUPER_ADMIN 能访问 /admin/* → 不是漏洞",
+      "description": "管理员看管理面板是预期行为"
+    },
+    {
+      "type": "false_positive",
+      "rule": "拿到自己的 token 能查自己的 user info → 不是 IDOR",
+      "description": "必须用 user A 的 token 查 user B 的 info 才算"
+    },
+    {
+      "type": "false_negative",
+      "rule": "配置开关关闭后任何人都能访问 → 这是真漏洞",
+      "description": "vul-002 类: 即便需要先获得 SUPER_ADMIN 才能改配置, 配置一改全员通杀, 也是漏洞"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "kdmanage-backend",
+      "discovered_at": "2026-05-29",
+      "candidates_filtered": 30,
+      "true_positives_after_calibration": 4,
+      "report_ref": "repos/kdmanage-backend-feature_sit/kdmanage-backend/vuln-report/REAL_vulns_2026-05-29.md"
+    }
+  ],
+  "references": [
+    "https://owasp.org/Top10/A01_2021-Broken_Access_Control/"
+  ],
+  "added_at": "2026-05-29",
+  "validated_by": "kingdee security team",
+  "lifecycle": "active",
+  "independent_verifications": 2,
+  "consecutive_misses": 0,
+  "success_rate": 0.0,
+  "evidence_findings": [],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "(校准类 playbook, 无静态种子) 用于越权类发现的超管身份重评"
+  }
+}

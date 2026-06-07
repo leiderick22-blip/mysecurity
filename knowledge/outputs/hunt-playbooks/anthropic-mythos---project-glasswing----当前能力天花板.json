@@ -1,0 +1,13 @@
+{
+  "id": "anthropic-mythos---project-glasswing-——-当前能力天花板",
+  "name": "Anthropic Mythos / Project Glasswing —— 当前能力天花板",
+  "vuln_class": "anthropic-mythos---project-glasswing-——-当前能力天花板",
+  "lifecycle": "candidate",
+  "provenance": "external-kb",
+  "trust_level": "medium",
+  "strategic_note": "来自 pentest-agent-schools frontier-milestones, 待本地验证",
+  "kb_ref": "international/frontier-milestones.md#Anthropic Mythos / Project Glasswing —— 当前能力天花板",
+  "independent_verifications": 0,
+  "consecutive_misses": 0,
+  "evidence_findings": []
+}

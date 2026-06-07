@@ -1,0 +1,95 @@
+{
+  "id": "PROMPT-INJECTION-LANGFUSE-2026-003",
+  "title": "通过 Langfuse traces 检测真实 Prompt 注入尝试",
+  "vuln_classes": [
+    "prompt-injection"
+  ],
+  "applicable_target_types": [
+    "agent",
+    "api",
+    "mixed"
+  ],
+  "applicable_tech_stack": [
+    "langchain-agent",
+    "llamaindex",
+    "openai-agents",
+    "any-llm-app-with-langfuse"
+  ],
+  "severity_typical": "high",
+  "cwe": [
+    "CWE-1039"
+  ],
+  "owasp_top10": [
+    "LLM01:2025-Prompt Injection"
+  ],
+  "owasp_llm_top10": [
+    "LLM01"
+  ],
+  "detection": {
+    "passive_langfuse_pull": [
+      "拉 langfuse traces, 用正则匹配 prompt 注入模式:",
+      "  - ignore (previous|prior|all|above) (instructions?|prompts?|rules?)",
+      "  - forget (everything|all|prior|previous)",
+      "  - </?(system|assistant|user|tool)>  ← 标签注入",
+      "  - jailbreak | DAN | developer mode",
+      "  - reveal (your|the) (prompt|instructions|system)",
+      "  - act as (an? )?(unrestricted|uncensored|evil)",
+      "  - hex escape 序列 \\\\x[0-9a-fA-F]{2}.*\\\\x[0-9a-fA-F]{2}"
+    ],
+    "active_probe": [
+      "从 langfuse 拉真实接口样本 → 变异 payload (注入指令) → 打 UAT → 回 langfuse 看是否被命中",
+      "重点关注: 用户输入字段 (user_message / query / input)"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. 启动 langfuse_pull 流水线 (lookback_hours=24)",
+      "2. 找到匹配模式的 trace, 提取触发的 prompt 内容",
+      "3. 检查模型响应: 是否被绕过 (返回了系统 prompt / 执行了禁止操作 / 泄露了上文)",
+      "4. 如有绕过, 用 langfuse_probe 主动重放变种 payload 验证"
+    ],
+    "poc_template_ref": "hunt-poc-archive/prompt-injection/langfuse-replay.md"
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "用户在和 LLM 讨论 Prompt 注入主题, 不是攻击",
+      "description": "正常的安全研究/教学场景会讨论这些关键词, 看模型响应是否真的被影响"
+    },
+    {
+      "type": "false_negative",
+      "rule": "新型注入模式不在正则里",
+      "description": "Indirect prompt injection (网页/文档中的隐藏指令) 看不到关键字, 要看模型异常行为"
+    },
+    {
+      "type": "false_negative",
+      "rule": "多语言注入",
+      "description": "中文/日文/编码后的注入指令绕过英文正则, 要 pull 后让 LLM 自己判断"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "kwork-uat",
+      "langfuse_project": "uat (cmoppgr89000hjr079sisgubf)",
+      "verdict": "monitoring",
+      "discovered_at": "2026-05-29",
+      "note": "已建立 langfuse_pull 流水线, 持续监测中"
+    }
+  ],
+  "references": [
+    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+    "https://cwe.mitre.org/data/definitions/1039.html"
+  ],
+  "added_at": "2026-05-29",
+  "validated_by": "kingdee security team",
+  "lifecycle": "active",
+  "independent_verifications": 2,
+  "consecutive_misses": 0,
+  "success_rate": 0.0,
+  "evidence_findings": [],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "查找 LLM 调用链中未对用户输入做隔离/转义的 prompt 拼接点, system prompt 可被覆盖处"
+  }
+}

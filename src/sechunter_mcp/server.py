@@ -433,7 +433,25 @@ def get_gaps() -> dict[str, Any]:
 
 def main():
     """Entry point for sechunter-mcp command."""
+    import os
     transport = "sse" if "--sse" in sys.argv else "stdio"
+
+    # 支持环境变量配置（生产部署用）
+    host = os.environ.get("SECHUNTER_HOST", "127.0.0.1")
+    port = int(os.environ.get("SECHUNTER_PORT", "8080"))
+
+    if os.environ.get("SECHUNTER_KNOWLEDGE_DIR"):
+        # 覆盖知识库路径（容器挂载场景）
+        import sechunter_mcp.knowledge as kb
+        kb.KNOWLEDGE_ROOT = Path(os.environ["SECHUNTER_KNOWLEDGE_DIR"])
+
+    if os.environ.get("SECHUNTER_DATA_DIR"):
+        # 覆盖数据存储路径
+        import sechunter_mcp.store as st
+        st._STORE_DIR_OVERRIDE = Path(os.environ["SECHUNTER_DATA_DIR"])
+
+    mcp.settings.host = host
+    mcp.settings.port = port
     mcp.run(transport=transport)
 
 

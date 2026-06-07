@@ -1,0 +1,63 @@
+{
+  "id": "TENANT-ISOLATION-OBJECT-LEVEL-GAP-2026-010",
+  "title": "功能级权限≠对象级/租户隔离 (RBAC通过但资源归属不校验)",
+  "vuln_classes": ["idor", "auth-bypass"],
+  "applicable_target_types": ["repo+web", "web", "api", "mixed"],
+  "applicable_tech_stack": ["java-spring-boot", "mybatis", "mybatis-plus"],
+  "severity_typical": "high",
+  "cwe": ["CWE-639", "CWE-285"],
+  "owasp_top10": ["A01:2021-Broken Access Control"],
+  "detection": {
+    "static_indicators": [
+      "权限切面只校验功能权限码 hasPerm(permCode), 无资源归属/租户校验",
+      "控制器 @PathVariable/@RequestParam 直取资源id, service 层无统一租户过滤",
+      "MyBatisPlus 配置缺 TenantLineInnerInterceptor (只有 OptimisticLocker+Pagination)",
+      "@IgnoreAllInterceptors / @InterceptorIgnore(tenantLine) 自写 SQL 绕租户行拦截",
+      "OpenController 按请求参数 tenantId 取数据, 未比对 TenantContext"
+    ],
+    "dynamic_indicators": [
+      "对比测试: 用租户A token 访问租户B资源id, 看是否 200(越权可达) 还是 404/403(隔离生效)",
+      "关键: 越权响应 == 不存在响应(同体) = 隔离生效(资源对你等同不存在); 越权返回真实数据 = IDOR确凿",
+      "x-tenant-id 请求头篡改测试: 改租户头看是否影响授权(被信任=头注入越权; 无效=绑token正确)"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. 静态定位权限切面, 确认只校验功能码无对象级",
+      "2. 排查 barrier: 是否有 TenantLineInnerInterceptor 在 DB 层兜底",
+      "3. 列出 @IgnoreAllInterceptors 自写 SQL 处(barrier 失效点)",
+      "4. 动态: 2个不同租户token对照, A token 打 B 资源id, 仅比状态码不dump正文",
+      "5. 越权读到他人数据=cross_subject_proven 实锤; 同体404=隔离生效证伪"
+    ],
+    "poc_template_ref": "hunt-poc-archive/idor/cross-tenant-object-access.md"
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "DB层租户拦截器兜底",
+      "description": "切面无对象级校验但 TenantLineInnerInterceptor 已装配且未被 @IgnoreAllInterceptors 绕过时, DB层自动拼 tenant_id 过滤, IDOR 不成立"
+    },
+    {
+      "type": "false_positive",
+      "rule": "越权响应与不存在响应同体",
+      "description": "服务端把'不属于你的资源'等同'不存在'(同样404+同body) = 横向访问控制生效, 不泄露存在性, IDOR 证伪"
+    },
+    {
+      "type": "false_negative",
+      "rule": "白盒-only可利用轴封顶0.5",
+      "description": "越权类必须跨边界实打(读到他人数据 cross_subject_proven)才升 main; 仅白盒根因标 needs_more_evidence"
+    }
+  ],
+  "real_cases": [
+    {"target_id": "lingee-kdmanage-backend", "finding_id": "find-f08446dafa27", "verdict": "needs_more_evidence", "note": "PermissionAspect仅hasPerm+主后端无TenantLineInnerInterceptor, 根因L2待UAT实打", "discovered_at": "2026-06-06"},
+    {"target_id": "lingee-tmanage-backend", "finding_id": "find-af6b00638e0f", "verdict": "needs_more_evidence", "note": "OpenERPTokenController参数tenantId无归属校验+@IgnoreAllInterceptors绕拦截器", "discovered_at": "2026-06-06"},
+    {"target_id": "lingee-harness", "finding_id": "session-idor-probe", "verdict": "false_positive", "note": "harness session: 越权404==不存在404同体, 横向AC生效, 反例(防护到位)", "discovered_at": "2026-06-06"}
+  ],
+  "references": ["CWE-639 Authorization Bypass Through User-Controlled Key", "OWASP A01 Broken Access Control"],
+  "added_at": "2026-06-06",
+  "validated_by": "lingee-campaign",
+  "lifecycle": "candidate",
+  "provenance": "local-finding",
+  "trust_level": "high",
+  "strategic_note": "跨子项目共性根因(kdmanage+tmanage均命中)。含正反案例: tmanage/kdmanage是缺口, harness session是防护到位反例(越权==不存在同体), 帮助区分真IDOR vs 正确隔离。"
+}

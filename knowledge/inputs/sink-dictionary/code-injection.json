@@ -1,0 +1,1166 @@
+{
+  "vuln_class": "code-injection",
+  "sinks": [
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlUtil",
+      "method": "callMethod",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlUtil",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlUtil",
+      "method": "setValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyClassLoader",
+      "method": "parseClass",
+      "signature": "(GroovyCodeSource)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyClassLoader",
+      "method": "parseClass",
+      "signature": "(GroovyCodeSource,boolean)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyClassLoader",
+      "method": "parseClass",
+      "signature": "(InputStream,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyClassLoader",
+      "method": "parseClass",
+      "signature": "(Reader,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyClassLoader",
+      "method": "parseClass",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyClassLoader",
+      "method": "parseClass",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "evaluate",
+      "signature": "(GroovyCodeSource)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "evaluate",
+      "signature": "(Reader)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "evaluate",
+      "signature": "(Reader,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "evaluate",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "evaluate",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "evaluate",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "evaluate",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "parse",
+      "signature": "(Reader)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "parse",
+      "signature": "(Reader,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "parse",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "parse",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "parse",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(GroovyCodeSource,List)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(GroovyCodeSource,String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(Reader,String,List)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(Reader,String,String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(String,String,List)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(String,String,String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(URI,List)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.lang",
+      "class": "GroovyShell",
+      "method": "run",
+      "signature": "(URI,String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.text",
+      "class": "TemplateEngine",
+      "method": "createTemplate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.util",
+      "class": "Eval",
+      "method": "me",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.util",
+      "class": "Eval",
+      "method": "me",
+      "signature": "(String,Object,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.util",
+      "class": "Eval",
+      "method": "x",
+      "signature": "(Object,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.util",
+      "class": "Eval",
+      "method": "xy",
+      "signature": "(Object,Object,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "groovy.util",
+      "class": "Eval",
+      "method": "xyz",
+      "signature": "(Object,Object,Object,String)",
+      "tainted_arg": "Argument[3]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.script",
+      "class": "CompiledScript",
+      "method": "eval",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ognl.enhance",
+      "class": "ExpressionAccessor",
+      "method": "get",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ognl.enhance",
+      "class": "ExpressionAccessor",
+      "method": "set",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ognl",
+      "class": "Node",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ognl",
+      "class": "Node",
+      "method": "setValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ognl",
+      "class": "Ognl",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ognl",
+      "class": "Ognl",
+      "method": "setValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "Expression",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "Expression",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlEngine",
+      "method": "getProperty",
+      "signature": "(JexlContext,Object,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlEngine",
+      "method": "getProperty",
+      "signature": "(Object,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlEngine",
+      "method": "setProperty",
+      "signature": "(JexlContext,Object,String,Object)",
+      "tainted_arg": "Argument[2]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlEngine",
+      "method": "setProperty",
+      "signature": "(Object,String,Object)",
+      "tainted_arg": "Argument[1]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlExpression",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlExpression",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlScript",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "JexlScript",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "Script",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "Script",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "UnifiedJEXL$Expression",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "UnifiedJEXL$Expression",
+      "method": "prepare",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl2",
+      "class": "UnifiedJEXL$Template",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "Expression",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "Expression",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlEngine",
+      "method": "getProperty",
+      "signature": "(JexlContext,Object,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlEngine",
+      "method": "getProperty",
+      "signature": "(Object,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlEngine",
+      "method": "setProperty",
+      "signature": "(JexlContext,Object,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlEngine",
+      "method": "setProperty",
+      "signature": "(Object,String,Object)",
+      "tainted_arg": "Argument[1]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlExpression",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlExpression",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlScript",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JexlScript",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JxltEngine$Expression",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JxltEngine$Expression",
+      "method": "prepare",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "JxltEngine$Template",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "Script",
+      "method": "callable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jexl3",
+      "class": "Script",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jexl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.ognl.enhance",
+      "class": "ExpressionAccessor",
+      "method": "get",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.ognl.enhance",
+      "class": "ExpressionAccessor",
+      "method": "set",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.ognl",
+      "class": "Node",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.ognl",
+      "class": "Node",
+      "method": "setValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.ognl",
+      "class": "Ognl",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.ognl",
+      "class": "Ognl",
+      "method": "setValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.codehaus.groovy.control",
+      "class": "CompilationUnit",
+      "method": "compile",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "groovy-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.compiler",
+      "class": "Accessor",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.compiler",
+      "class": "CompiledAccExpression",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.compiler",
+      "class": "CompiledExpression",
+      "method": "getDirectValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.compiler",
+      "class": "ExecutableStatement",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.jsr223",
+      "class": "MvelCompiledScript",
+      "method": "eval",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.jsr223",
+      "class": "MvelScriptEngine",
+      "method": "eval",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.jsr223",
+      "class": "MvelScriptEngine",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2",
+      "class": "MVEL",
+      "method": "eval",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2",
+      "class": "MVEL",
+      "method": "evalToBoolean",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2",
+      "class": "MVEL",
+      "method": "evalToString",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2",
+      "class": "MVEL",
+      "method": "executeAllExpression",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2",
+      "class": "MVEL",
+      "method": "executeExpression",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2",
+      "class": "MVEL",
+      "method": "executeSetExpression",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2",
+      "class": "MVELRuntime",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.templates",
+      "class": "TemplateRuntime",
+      "method": "eval",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.mvel2.templates",
+      "class": "TemplateRuntime",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "mvel-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "setValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "setParameter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "trySetValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "getValueUsingOgnl",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "tryFindValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "findValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "findString",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlValueStack",
+      "method": "tryFindValueWhenExpressionIsNotNull",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlReflectionProvider",
+      "method": "getValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlReflectionProvider",
+      "method": "setValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlReflectionProvider",
+      "method": "setProperty",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.ognl",
+      "class": "OgnlReflectionProvider",
+      "method": "setProperties",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.util",
+      "class": "LocalizedTextUtil",
+      "method": "findText",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.util",
+      "class": "LocalizedTextUtil",
+      "method": "findText",
+      "signature": "",
+      "tainted_arg": "Argument[3]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.util",
+      "class": "OgnlTextParser",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.struts2.util",
+      "class": "StrutsUtil",
+      "method": "translateVariables",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.struts2.views.jsp",
+      "class": "StrutsBodyTagSupport",
+      "method": "findPattern",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.struts2.views.jsp",
+      "class": "StrutsBodyTagSupport",
+      "method": "findString",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.validator.validators",
+      "class": "ValidatorSupport",
+      "method": "parse",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.opensymphony.xwork2.validator.validators",
+      "class": "ValidatorSupport",
+      "method": "getFieldValue",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "ognl-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "code-injection 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

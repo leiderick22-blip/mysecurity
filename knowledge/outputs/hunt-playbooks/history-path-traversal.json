@@ -1,0 +1,48 @@
+{
+  "id": "history-path-traversal",
+  "title": "历史提炼: path-traversal 变体投影 (24 条历史 finding)",
+  "vuln_classes": [
+    "path-traversal"
+  ],
+  "applicable_target_types": [
+    "repo",
+    "web",
+    "repo+web"
+  ],
+  "applicable_tech_stack": [],
+  "severity_typical": "high",
+  "lifecycle": "active",
+  "provenance": "history-extraction",
+  "trust_level": "high",
+  "independent_verifications": 24,
+  "consecutive_misses": 0,
+  "evidence_findings": [
+    "find-f499a5a10842",
+    "find-2ccfae2db537",
+    "find-cdaebff4b453",
+    "find-0f677aee4c19",
+    "find-64ebcd74ae82",
+    "find-d4f610d9bdf4",
+    "find-5f9072c3ea0f",
+    "find-159d6540db91",
+    "find-e311ce4eae47",
+    "find-a8bb0c3f33f4"
+  ],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "grep_patterns": [],
+    "semantic_hint": "历史上在本目标发现过 24 条 path-traversal 类漏洞。 典型表现: discovery-route target 写入型路径穿越: record_routing_yield -> save_profile 未净化 target ; threat-model target_id 路径穿越: load_artifact 读越界 + save_artifact 任意 .json 写覆盖; discovery-route target 路径穿越: load_profile 未净化 target -> project-profiles/{target 常见位置: src/secposture/engines/hunt/discovery_routing.py:207 (save_p; src/secposture/engines/hunt/threat_model.py:_artifact_path/l; src/secposture/engines/hunt/discovery_routing.py:load_profil 变体投影方向: 在代码库中搜索同模式的其他位置(不止历史报告的那几处)。"
+  },
+  "strategic_note": "从 24 条历史 finding 自动提炼,覆盖 target: harness, kwork, secposture-engine",
+  "extraction_meta": {
+    "source_finding_count": 24,
+    "source_targets": [
+      "harness",
+      "kwork",
+      "secposture-engine",
+      "unknown"
+    ],
+    "extracted_at": "2026-06-01T18:01:51.008692"
+  }
+}

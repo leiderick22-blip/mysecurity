@@ -1,0 +1,77 @@
+{
+  "model_id": "encryption-key-model",
+  "version": "1.0",
+  "title": "加密本质链模型 — 密钥锚定的机密性/完整性",
+  "core_principle": "加密的本质是'用密钥把机密性/完整性锚定到一个秘密上'。不变量:不掌握密钥就无法读取/伪造。最致命的失效几乎从不在'算法选错'(现代算法都够强),而在'密钥的全生命周期'——密钥怎么生成(够随机吗)、怎么存储(硬编码吗)、怎么分发、怎么轮换、怎么销毁。密钥泄露 = 加密归零。所以根永远是密钥,不是算法。",
+  "invariant": "使机密性/完整性的保证完全归约到'是否掌握密钥'这一个秘密上,密钥外无捷径。",
+  "method": "essence-chain",
+  "updated_at": "2026-06-01",
+
+  "essence_chain": {
+    "_doc": "密钥的全生命周期。根/源头在 stage1-2(生成+存储)— 密钥弱或泄露,后面算法再强都没用。",
+    "links": [
+      {
+        "stage": 1,
+        "name": "密钥生成 (Generation) — 根",
+        "essence": "密钥从哪来?熵够吗?(根 — 可预测的密钥等于没有密钥)",
+        "question": "密钥用密码学安全随机源生成吗?有没有用弱随机/时间戳/可预测种子/默认密钥?",
+        "anchor_types": [
+          {"type": "csprng", "desc": "密码学安全随机", "root_risk": "正确做法"},
+          {"type": "weak-random", "desc": "Math.random/时间种子", "root_risk": "可预测 → 可重建密钥"},
+          {"type": "hardcoded-default", "desc": "硬编码/默认密钥", "root_risk": "全实例同密钥,公开即破"},
+          {"type": "derived-from-weak", "desc": "从弱口令派生", "root_risk": "可爆破"}
+        ],
+        "failures": ["弱随机源", "硬编码密钥", "默认密钥未改", "从可预测值派生"]
+      },
+      {
+        "stage": 2,
+        "name": "密钥存储 (Storage) — 根",
+        "essence": "密钥存在哪?谁能读到?(根 — 能读到密钥就绕过整个加密)",
+        "question": "密钥是否硬编码在代码/配置/镜像里?是否提交进git?是否明文落盘/进日志?是否有 KMS/Vault 保护?",
+        "failures": ["硬编码在源码/配置", "提交进git历史", "明文存配置文件/环境变量", "落日志", "镜像里打包密钥"]
+      },
+      {
+        "stage": 3,
+        "name": "密钥分发/协商 (Distribution)",
+        "essence": "密钥怎么给到需要它的双方?",
+        "question": "对称密钥怎么安全交换?是否经不安全信道传输?密钥协商是否防中间人?",
+        "failures": ["明文信道传密钥", "密钥协商无认证(中间人)", "广播分发"]
+      },
+      {
+        "stage": 4,
+        "name": "使用 (Usage)",
+        "essence": "加密/签名怎么用密钥?用对了吗?",
+        "question": "算法/模式是否安全(ECB?固定IV?)?签名是否绑定完整数据?是否复用nonce?",
+        "failures": ["弱算法(MD5/DES/ECB)", "固定/复用IV/nonce", "签名不绑全部数据(HMAC只签部分)", "加密未认证(无MAC)"]
+      },
+      {
+        "stage": 5,
+        "name": "轮换/销毁 (Rotation / Destruction)",
+        "essence": "密钥怎么换、怎么作废?",
+        "question": "密钥能轮换吗?泄露后能否快速作废?旧密钥/旧数据怎么处理?",
+        "failures": ["无法轮换(硬编码)", "泄露无作废机制", "旧密钥永久有效"]
+      }
+    ]
+  },
+
+  "scenarios": {
+    "_doc": "加密用途 = 本质链的实例。但根永远是密钥生命周期。",
+    "instances": [
+      {"id": "ENC-data-at-rest", "name": "静态数据加密", "typical_root": "csprng+KMS", "root_focus": "密钥是否硬编码/明文存", "key_failures": ["硬编码密钥", "弱算法"]},
+      {"id": "ENC-data-in-transit", "name": "传输加密(TLS)", "typical_root": "trusted-third-party(CA)", "root_focus": "证书校验+协议版本", "key_failures": ["不校验证书", "弱协议", "明文回退"]},
+      {"id": "ENC-token-sign", "name": "Token签名(JWT/HMAC)", "typical_root": "secret/私钥", "root_focus": "签名密钥是否泄露+是否绑身份+alg", "key_failures": ["签名密钥硬编码", "HMAC不绑身份", "alg:none/混淆"]},
+      {"id": "ENC-password-hash", "name": "口令哈希", "typical_root": "salt+慢哈希", "root_focus": "是否用bcrypt/argon2+salt", "key_failures": ["明文存", "MD5/SHA1", "无salt", "快哈希可爆破"]},
+      {"id": "ENC-secret-mgmt", "name": "密钥/凭据管理", "typical_root": "KMS/Vault", "root_focus": "密钥是否进代码/git/日志", "key_failures": ["凭据硬编码(credential-hardcoded)", "提交git", "落日志"]}
+    ]
+  },
+
+  "audit_method": {
+    "steps": [
+      "1. 枚举加密用途:目标哪里用了加密/签名/哈希?",
+      "2. 对每处定位密钥:密钥从哪来、存哪、怎么用?",
+      "3. 重点盯 stage1-2(生成+存储):根因 90% 在'弱密钥'或'密钥泄露',不在算法。",
+      "4. 查使用正确性:算法/模式/IV/签名绑定。",
+      "5. 记录现状写入 security-profile。"
+    ]
+  }
+}

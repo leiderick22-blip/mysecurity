@@ -1,0 +1,76 @@
+{
+  "model_id": "agent-sandbox-model",
+  "version": "1.0",
+  "title": "Agent 沙箱安全本质链模型 — 受控执行的边界完整性",
+  "core_principle": "Agent 沙箱的本质是'让不可信代码/命令在一个能力受限的边界内执行,且无法影响边界外'。它是 isolation 模型的特化(纵向边界:沙箱内↔宿主)。不变量:沙箱内的执行无法获得边界外的能力/数据。最致命的失效不在'有没有沙箱',而在'能力授予的默认值'(默认给多少能力 = 信任根)和'边界强制的完整性'(所有逃逸路径都被堵了吗)。Agent 沙箱比传统沙箱更危险:LLM 自主决定执行什么,且会被 prompt 注入诱导执行恶意代码。",
+  "invariant": "使沙箱内执行的能力被限制在授予范围内,无法跨边界获取宿主能力/数据/网络。",
+  "method": "essence-chain",
+  "specialization_of": "isolation-boundary-model(纵向逃逸边界)",
+  "updated_at": "2026-06-01",
+
+  "essence_chain": {
+    "_doc": "沙箱从能力授予到执行到边界维持的生命周期。根/源头在 stage1(能力授予默认值)— 默认给太多能力,沙箱就是摆设。",
+    "links": [
+      {
+        "stage": 1,
+        "name": "能力授予 (Capability Grant) — 根/源头",
+        "essence": "沙箱默认有哪些能力?(根 — 默认 allow-all 等于没沙箱)",
+        "question": "默认授予的能力是'最小'还是'宽松'?build/agent 的工具权限默认是 deny 还是 '*':allow?网络/文件/进程能力默认开吗?",
+        "code_hints": ["搜默认权限配置:permissions/allow/deny 默认值", "build agent 的 '*':allow", "网络/fs/exec 能力默认开关", "dangerously_skip_permissions 类标志"],
+        "failures": ["默认 allow-all('*':allow)", "默认开放网络/文件/进程", "权限可被客户端标志绕过(dangerously_skip_permissions)", "默认能力远超需要"]
+      },
+      {
+        "stage": 2,
+        "name": "执行准入 (Execution Admission)",
+        "essence": "什么代码/命令能进沙箱执行?",
+        "question": "执行前有无 preflight 校验?校验是静态名匹配(可绕)还是语义?LLM 被注入后诱导的恶意代码能否通过准入?",
+        "code_hints": ["preflight/校验逻辑", "黑名单 vs 白名单", "import 别名/getattr/字符串拼接能否绕过名匹配", "模型兜底是 fail-open 还是 fail-closed"],
+        "failures": ["preflight 静态名匹配可绕(import别名/getattr)", "黑名单不全", "模型审查兜底 fail-open(返回allow)", "preflight 仅部分后端跑(非remote跳过)"]
+      },
+      {
+        "stage": 3,
+        "name": "边界强制 (Boundary Enforcement) — 根",
+        "essence": "谁强制沙箱边界?用什么强制?(根 — 强制机制弱则可逃逸)",
+        "question": "边界靠什么强制(OS namespace/seccomp/cgroup/capabilities/容器)?四道防线齐全吗?有特权容器/挂载宿主吗?",
+        "code_hints": ["容器配置:privileged/cap-add", "挂载:bind mount 宿主目录", "seccomp/apparmor profile", "namespace 隔离", "tmpfs/只读根"],
+        "failures": ["特权容器(privileged)", "挂载宿主根目录", "缺 seccomp", "缺 capabilities drop", "容器隔离四道防线缺失", "ld.so.preload/etc/shadow 可达"]
+      },
+      {
+        "stage": 4,
+        "name": "资源/外联控制 (Resource & Egress)",
+        "essence": "沙箱内能消耗多少资源、能联外网吗?",
+        "question": "有无资源上限(CPU/内存/磁盘)?能否从沙箱发起外联(数据外泄/SSRF/C2)?",
+        "code_hints": ["资源 cgroup 限制", "网络 egress 策略", "沙箱内能否 curl 外网/访问内网"],
+        "failures": ["无资源限制(DoS/挖矿)", "沙箱可外联(数据外泄/C2)", "沙箱可访问内网(SSRF跳板)"]
+      },
+      {
+        "stage": 5,
+        "name": "逃逸后影响 (Blast Radius)",
+        "essence": "万一逃逸,影响多大?",
+        "question": "逃逸到宿主后能拿到什么(凭据/其他租户数据/横向移动)?宿主是否一次性(VM)?",
+        "code_hints": ["宿主上有无凭据/密钥", "逃逸后能否横向到其他容器/租户", "宿主是否一次性"],
+        "failures": ["逃逸即拿宿主凭据", "可横向到其他租户", "宿主非一次性(持久污染)"]
+      }
+    ]
+  },
+
+  "scenarios": {
+    "instances": [
+      {"id": "SBX-code-exec", "name": "代码执行沙箱(Python/JS)", "typical_root": "能力授予默认值", "root_focus": "preflight可绕+默认能力", "key_failures": ["preflight名匹配绕过", "默认能力过宽", "import别名逃逸"]},
+      {"id": "SBX-tool-bash", "name": "工具/Bash执行沙箱", "typical_root": "权限默认值", "root_focus": "build agent默认'*':allow", "key_failures": ["默认allow-all", "dangerously_skip_permissions绕过", "无OS级沙箱(直接host bash)"]},
+      {"id": "SBX-container", "name": "容器沙箱", "typical_root": "OS边界强制", "root_focus": "四道防线完整性", "key_failures": ["特权容器", "挂载宿主", "缺seccomp"]},
+      {"id": "SBX-mcp", "name": "MCP工具执行", "typical_root": "MCP准入", "root_focus": "用户可否注册任意stdio/url MCP", "key_failures": ["stdio MCP命令注入", "MCP URL SSRF", "MCP无沙箱"]}
+    ]
+  },
+
+  "audit_method": {
+    "steps": [
+      "1. 枚举执行面:目标哪里执行不可信代码/命令(代码沙箱/工具/Bash/MCP)?",
+      "2. 重点盯能力授予默认值(根):默认 allow 还是 deny?能否被标志绕过?",
+      "3. 查执行准入:preflight 能否被绕(import别名/getattr/编码)?fail-open?",
+      "4. 查边界强制:OS四道防线齐全吗?特权/挂载?",
+      "5. 查 LLM 特有:prompt注入能否诱导执行恶意代码穿过准入?",
+      "6. 记录现状写入 security-profile(category=agent_sandbox)。"
+    ]
+  }
+}

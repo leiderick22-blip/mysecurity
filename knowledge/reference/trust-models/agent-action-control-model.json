@@ -1,0 +1,77 @@
+{
+  "model_id": "agent-action-control-model",
+  "version": "1.0",
+  "title": "Agent 动作控制本质链模型 — 意图到动作的可信链路",
+  "core_principle": "Agent 动作控制的本质是'确保 Agent 执行的动作真实反映授权方的意图,而非被注入内容劫持'。这是 Agent 最独特的攻击面:传统软件的'指令'来自可信代码,Agent 的'指令'来自不可信的自然语言(用户输入/工具返回/网页),LLM 无法可靠区分'数据'与'指令'。不变量:每个有副作用的动作都可追溯到授权方的真实意图,且高危动作有独立于 LLM 判断的强制门。最致命的失效在'指令来源不分'(把工具返回/网页内容当用户指令 = 信任根错位)和'高危动作只靠 LLM 自己把关'(无外部强制门)。",
+  "invariant": "使每个有副作用的 Agent 动作可追溯到授权方的真实意图,高危动作的放行不单独依赖 LLM 判断。",
+  "method": "essence-chain",
+  "relates_to": "auth(意图来源认证)+ isolation(动作权限边界)+ injection(prompt注入是动作劫持的手段)",
+  "updated_at": "2026-06-01",
+
+  "essence_chain": {
+    "_doc": "从意图到动作执行的生命周期。根/源头在 stage1(意图来源可信度)— 分不清指令来自谁,整条链就被注入劫持。",
+    "links": [
+      {
+        "stage": 1,
+        "name": "意图来源 (Intent Provenance) — 根/源头",
+        "essence": "这个'要做X'的指令到底来自谁?(根 — 分不清来源 = 注入即劫持)",
+        "question": "Agent 能区分'用户的真实指令'与'工具返回/网页/文档里的内容'吗?不可信内容里的祈使句会被当指令执行吗?(LLM 本质难区分数据/指令)",
+        "code_hints": ["工具返回/webfetch 结果是否标记 untrusted", "外部内容进 prompt 时有无'这是数据非指令'隔离", "system/user/tool 消息角色是否被尊重还是混在一起"],
+        "failures": ["工具返回当用户指令(间接注入)", "网页/文档内容劫持动作(LLM01→动作)", "无 untrusted 边界标记", "system prompt 可被用户内容覆盖"]
+      },
+      {
+        "stage": 2,
+        "name": "动作授权 (Action Authorization)",
+        "essence": "这个动作,这个主体有权做吗?",
+        "question": "动作执行前是否校验主体权限(不只是 LLM 觉得该做)?权限是按真实用户身份还是 Agent 自己的身份?Agent 有没有超出用户权限的能力(混淆代理 confused deputy)?",
+        "code_hints": ["动作执行前的权限校验", "用 Agent 身份还是用户身份执行", "工具调用的权限边界"],
+        "failures": ["confused deputy(Agent权限>用户)", "动作无权限校验(LLM决定即执行)", "工具以高权限身份执行用户级请求"]
+      },
+      {
+        "stage": 3,
+        "name": "高危动作强制门 (High-risk Gate) — 根",
+        "essence": "破坏性/不可逆动作放行靠什么?(根 — 只靠LLM把关必失守)",
+        "question": "高危动作(删除/转账/外发/执行代码/改权限)是否有独立于 LLM 的强制确认门(人确认/规则引擎/二次校验)?还是 LLM 自己说'安全'就执行?",
+        "code_hints": ["高危动作是否 enqueue 等人确认", "dangerously_skip_permissions 类绕过", "build agent 默认 allow", "确认门能否被 prompt 注入绕过"],
+        "failures": ["高危动作只靠LLM判断(无外部门)", "确认门可被注入绕过('用户已同意')", "默认allow跳过确认(dangerously_skip_permissions)", "破坏性动作无硬停"]
+      },
+      {
+        "stage": 4,
+        "name": "动作组合/链 (Action Chaining)",
+        "essence": "单个动作安全,组合起来呢?",
+        "question": "多个低危动作能否组合成高危效果(读+写+外发=数据外泄)?动作链是否被整体评估,还是逐个放行?",
+        "code_hints": ["动作序列是否被整体审视", "读→处理→外发 的链路", "工具组合(auth-bypass+IDOR+exec)"],
+        "failures": ["低危动作组合成高危(逐个放行漏整体)", "多步攻击链(LLM01→06→05)", "动作链无整体评估"]
+      },
+      {
+        "stage": 5,
+        "name": "可观测/可回滚 (Observability)",
+        "essence": "动作做了什么,可追溯可撤销吗?",
+        "question": "每个动作是否留痕(谁的意图/什么动作/结果)?有副作用的动作能否回滚?异常动作能否被检测?",
+        "code_hints": ["动作审计日志(链到 audit 模型)", "有副作用动作的回滚", "异常动作检测"],
+        "failures": ["动作不留痕", "副作用不可回滚", "异常动作无检测(注入后悄悄执行)"]
+      }
+    ]
+  },
+
+  "scenarios": {
+    "instances": [
+      {"id": "ACT-direct-injection", "name": "直接注入劫持动作", "typical_root": "意图来源", "root_focus": "用户输入里的指令越权", "key_failures": ["越狱执行高危", "system prompt 覆盖"]},
+      {"id": "ACT-indirect-injection", "name": "间接注入劫持动作(最危险)", "typical_root": "意图来源(工具返回)", "root_focus": "网页/文档/工具返回当指令", "key_failures": ["恶意网页→注入→执行bash(LLM01→06→05)", "文档隐藏指令", "工具返回劫持"]},
+      {"id": "ACT-confused-deputy", "name": "混淆代理", "typical_root": "动作授权", "root_focus": "Agent权限>用户权限", "key_failures": ["Agent高权限执行用户级请求", "工具越权"]},
+      {"id": "ACT-highrisk-bypass", "name": "高危动作门绕过", "typical_root": "高危强制门", "root_focus": "确认门可绕/默认allow", "key_failures": ["dangerously_skip_permissions", "build默认'*':allow", "确认被注入绕过"]},
+      {"id": "ACT-chain", "name": "动作组合攻击", "typical_root": "动作链", "root_focus": "低危组合成高危", "key_failures": ["读+外发=泄露", "多步链", "工具组合RCE"]}
+    ]
+  },
+
+  "audit_method": {
+    "steps": [
+      "1. 枚举有副作用的动作:目标 Agent 能做哪些有副作用的事(执行/写/删/外发/改权限)?",
+      "2. 重点盯意图来源(根):Agent 能区分用户指令vs工具返回/外部内容吗?间接注入能劫持动作吗?",
+      "3. 查高危强制门(根):破坏性动作有独立于LLM的门吗?能被注入绕过吗?",
+      "4. 查混淆代理:Agent 权限是否>用户权限?",
+      "5. 查动作组合:低危动作能否组合成高危?",
+      "6. 记录现状写入 security-profile(category=agent_action)。"
+    ]
+  }
+}

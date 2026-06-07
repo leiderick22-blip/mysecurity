@@ -1,0 +1,51 @@
+{
+  "vuln_class": "deserialization",
+  "type": "Insecure Deserialization",
+  "cwe": "CWE-502",
+  "owasp": "A08:2021-Software/Data Integrity",
+  "severity_default": "critical",
+  "principle": "反序列化不可信数据, 触发 gadget chain 执行任意代码(fastjson/jackson/原生 ObjectInputStream)。",
+  "exploitation": [
+    "fastjson @type autoType 利用链",
+    "ObjectInputStream.readObject gadget",
+    "jackson 多态类型反序列化",
+    "SnakeYAML !!javax...(ScriptEngineManager → URLClassLoader → RCE)",
+    "SnakeYAML new Yaml().load(用户上传 Base64 YAML) — lingee kdmanage-backend 2026-06 verified"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "不可信字节流→反序列化 sink 数据流; 但 gadget 可用性需结合依赖版本(供应链)。",
+    "secondary": [
+      "regex",
+      "dataflow"
+    ],
+    "secondary_reason": "regex 定位 readObject/JSON.parseObject/readValue; dataflow 看依赖版本(CVE)。",
+    "method_chain": [
+      "1. regex: grep readObject/parseObject(.*Object.class)/enableDefaultTyping/SnakeYAML",
+      "2. taint: 反序列化输入是否不可信",
+      "3. 供应链: dep-scan 查 fastjson/jackson 版本是否有已知 gadget CVE"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/deserialization.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "fastjson 已关 autoType + safeMode",
+    "白名单类型反序列化",
+    "数据来源可信(内部固定)"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "关闭 autoType/默认多态 + 类型白名单 + 依赖升级(避开 gadget CVE)",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "反序列化触发 gadget chain 实现 RCE; gadget 可用性结合供应链依赖版本。"
+  }
+}

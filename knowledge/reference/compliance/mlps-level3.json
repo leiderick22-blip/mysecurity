@@ -1,0 +1,81 @@
+{
+  "id": "mlps-level3",
+  "title": "网络安全等级保护 三级要求 (等保 2.0)",
+  "version": "GB/T 22239-2019",
+  "domain": "GOV",
+  "source": "国家标准 GB/T 22239-2019",
+  "last_updated": "2026-05-28",
+  "categories": [
+    {
+      "id": "secure-physical",
+      "name": "安全物理环境",
+      "controls": [
+        {"id": "L3-PE-01", "title": "物理位置选择", "description": "机房选址应避免自然灾害和人为破坏"},
+        {"id": "L3-PE-02", "title": "物理访问控制", "description": "机房出入口配置电子门禁系统"}
+      ]
+    },
+    {
+      "id": "secure-network",
+      "name": "安全通信网络",
+      "controls": [
+        {"id": "L3-CN-01", "title": "网络架构", "description": "划分不同安全域，安全域之间设置访问控制"},
+        {"id": "L3-CN-02", "title": "通信传输", "description": "采用密码技术保证通信过程中数据的完整性和保密性"},
+        {"id": "L3-CN-03", "title": "可信验证", "description": "基于可信根对通信设备的系统引导程序等进行可信验证"}
+      ]
+    },
+    {
+      "id": "secure-boundary",
+      "name": "安全区域边界",
+      "controls": [
+        {"id": "L3-AB-01", "title": "边界防护", "description": "保证跨越边界的访问和数据流通过边界设备提供的受控接口进行通信"},
+        {"id": "L3-AB-02", "title": "访问控制", "description": "在网络边界设置访问控制规则，默认拒绝所有通信"},
+        {"id": "L3-AB-03", "title": "入侵防范", "description": "在关键网络节点处检测、防止或限制从外部/内部发起的网络攻击"},
+        {"id": "L3-AB-04", "title": "恶意代码防范", "description": "在网络边界处对恶意代码进行检测和清除"},
+        {"id": "L3-AB-05", "title": "安全审计", "description": "在网络边界、重要网络节点进行安全审计"}
+      ]
+    },
+    {
+      "id": "secure-computing",
+      "name": "安全计算环境",
+      "controls": [
+        {"id": "L3-CE-01", "title": "身份鉴别", "description": "对登录用户进行身份标识和鉴别，身份标识具有唯一性"},
+        {"id": "L3-CE-02", "title": "访问控制", "description": "对登录用户分配账户和权限，实现最小权限原则"},
+        {"id": "L3-CE-03", "title": "安全审计", "description": "启用安全审计功能，审计覆盖到每个用户"},
+        {"id": "L3-CE-04", "title": "入侵防范", "description": "遵循最小安装原则，关闭不需要的系统服务和端口"},
+        {"id": "L3-CE-05", "title": "恶意代码防范", "description": "安装防恶意代码软件并及时更新"},
+        {"id": "L3-CE-06", "title": "数据完整性", "description": "采用密码技术保证重要数据在传输和存储过程中的完整性"},
+        {"id": "L3-CE-07", "title": "数据保密性", "description": "采用密码技术保证重要数据在传输和存储过程中的保密性"},
+        {"id": "L3-CE-08", "title": "数据备份恢复", "description": "提供重要数据的本地数据备份与恢复功能"},
+        {"id": "L3-CE-09", "title": "个人信息保护", "description": "仅采集和保存业务必需的用户个人信息"}
+      ]
+    },
+    {
+      "id": "secure-management",
+      "name": "安全管理中心",
+      "controls": [
+        {"id": "L3-MC-01", "title": "系统管理", "description": "对系统管理员进行身份鉴别，只允许通过特定命令或操作界面进行管理"},
+        {"id": "L3-MC-02", "title": "审计管理", "description": "对审计管理员进行身份鉴别，审计记录不可删除和修改"},
+        {"id": "L3-MC-03", "title": "集中管控", "description": "划分安全管理区域，对分布在网络中的安全设备进行集中管控"}
+      ]
+    },
+    {
+      "id": "secure-mgmt-system",
+      "name": "安全管理制度",
+      "controls": [
+        {"id": "L3-MS-01", "title": "安全策略", "description": "制定网络安全工作的总体方针和安全策略"},
+        {"id": "L3-MS-02", "title": "管理制度", "description": "建立安全管理活动中各类管理内容的书面文件"},
+        {"id": "L3-MS-03", "title": "制定和发布", "description": "指定专人负责安全管理制度的制定和发布"},
+        {"id": "L3-MS-04", "title": "评审和修订", "description": "定期对安全管理制度进行评审和修订"}
+      ]
+    }
+  ],
+  "kwork_mapping": {
+    "L3-CE-01": ["BL-IAM-001", "BL-IAM-002"],
+    "L3-CE-02": ["BL-IAM-002"],
+    "L3-CE-06": ["BL-DATA-002"],
+    "L3-CE-07": ["BL-DATA-002"],
+    "L3-CE-09": ["BL-DATA-003"],
+    "L3-AB-03": ["BL-APP-001", "BL-AGENT-001"],
+    "L3-AB-05": ["BL-INFRA-002"]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "title": "防御控制清单 (应然基线)",
+  "controls": [
+    {
+      "id": "D1-authn",
+      "domain": "认证架构",
+      "owasp_ref": ["ASVS V2/V3", "Top10 A07", "Agentic AAI"],
+      "should_have": "统一的认证入口(网关/统一 Filter), fail-closed(默认拒绝), 身份不可由客户端 header 伪造, 认证不可由配置开关全局关闭",
+      "detection": "查是否有统一认证组件 vs 各模块自管; 查 Filter 是否 anyRequest 默认 deny; 查身份来源是否信任 X-User-Id/X-Tenant-Id 等客户端 header; 查是否有 auth.enabled/allow_dev_use/skipAuth 类全局开关",
+      "anti_patterns": ["各仓自管认证 Filter 不统一", "fail-open(异常/无token时放行)", "配置开关可全局关认证", "信任客户端身份 header", "dev/debug profile 注入固定身份"],
+      "maps_to_vuln": ["auth-bypass", "config-vulnerability"],
+      "kwork_seed": ["V-018", "V-022", "vul-001 dev-login", "allow_dev_use", "FrontendAuthFilter debug token"],
+      "product_defect_evidence": {
+        "count": 3089,
+        "ratio": "46.5%",
+        "source": "4产品线安全缺陷2025.01-2026.03",
+        "note": "认证授权类缺陷占总量近半，四条产品线无一幸免，是最大系统性短板"
+      }
+    },
+    {
+      "id": "D2-authz",
+      "domain": "授权模型",
+      "owasp_ref": ["ASVS V4", "Top10 A01", "API Top10 BOLA"],
+      "should_have": "统一的授权模型(RBAC/ABAC), 资源访问强制校验归属(tenant+user), 越权防护在统一层而非散落各 controller, 隔离粒度一致",
+      "detection": "查 by-id 接口是否校验资源归属; 查同类接口隔离粒度是否一致(有的查 tenantId 有的查 userId); 查是否有方法级权限注解统一覆盖; 查跨租户接口",
+      "anti_patterns": ["资源 ID 直接取自请求参数无归属校验(IDOR)", "隔离粒度方法间不一致", "授权逻辑散落各 controller", "超管绕过所有校验"],
+      "maps_to_vuln": ["idor", "privilege-escalation", "unauthorized-access"],
+      "kwork_seed": ["ScheduledTask IDOR", "SensitiveData 无权限", "match-all 跨租户"],
+      "product_defect_evidence": {
+        "count": 3089,
+        "ratio": "含越权类",
+        "source": "4产品线安全缺陷2025.01-2026.03",
+        "note": "替换ID即越权、纵向越权贯穿全产品线，ORM层缺统一归属校验"
+      }
+    },
+    {
+      "id": "D3-secrets",
+      "domain": "密钥管理",
+      "owasp_ref": ["ASVS V6", "Top10 A02/A04"],
+      "should_have": "集中密钥管理(KMS/Vault/环境注入), 源码与配置零硬编码, 密钥可轮换, 密钥不进版本库",
+      "detection": "grep 配置/源码硬编码 password/secret/key/token(非 ${ENV}); 查 debug/dev 配置文件是否含真实凭据; 查密钥是否走集中管理",
+      "anti_patterns": ["application-*.yml 硬编码 DB/HMAC/API 密钥", "源码字面量密钥", "默认密钥回退值", "同一密钥多仓重复"],
+      "maps_to_vuln": ["credential-hardcoded", "sensitive-leak"],
+      "kwork_seed": ["pg123", "HMAC 74b5f6", "kdcomicinternal", "Kd#20260717"],
+      "product_defect_evidence": {
+        "count": 1346,
+        "ratio": "20.3%",
+        "source": "4产品线安全缺陷2025.01-2026.03",
+        "note": "硬编码AES密钥/MD5无盐/明文密码/accesstoken明文拼URL，跨年跨产品线重复出现"
+      }
+    },
+    {
+      "id": "D4-sandbox",
+      "domain": "沙箱隔离 (Agent 执行代码)",
+      "owasp_ref": ["LLM06 Excessive Agency", "Agentic AAI", "云原生"],
+      "should_have": "allow-list(白名单)而非 deny-list, 运行时强隔离(seccomp/gVisor/容器 fail-closed), 所有执行后端一致防护, 防护 fail-closed 而非 fail-open",
+      "detection": "查沙箱用 allow-list 还是 deny-list; 查 deny-list 完整性(ctypes/os.exec/marshal/反射等通道); 查是否所有后端(local/remote)都有防护; 查异常时 fail-open 还是 fail-closed; 查容器是否挂宿主敏感路径/SA token",
+      "anti_patterns": ["deny-list 不完整可绕过", "部分后端跳过预检", "预检异常 fail-open(allow)", "静态检查可被编码绕过", "K8s SA token 挂进沙箱", "bind mount 宿主根目录"],
+      "maps_to_vuln": ["sandbox-escape", "rce", "command-injection", "container-misconfiguration", "k8s-misconfiguration"],
+      "kwork_seed": ["V-065", "V-066", "V-064", "V-094", "deny-list 缺 ctypes"]
+    },
+    {
+      "id": "D5-data",
+      "domain": "数据保护与脱敏",
+      "owasp_ref": ["ASVS V8", "Top10 A02", "LLM02"],
+      "should_have": "统一脱敏层(落库/返回/日志一致), 脱敏不可被 header/参数绕过, 敏感字段原文查询需授权+审计",
+      "detection": "查脱敏是否统一实现; 查是否有 X-Unmask 类 header 绕过; 查返回明文 secret/apiKey 的接口; 查敏感原文查询是否鉴权",
+      "anti_patterns": ["脱敏可被 header 绕过", "接口明文返回 apiKey/secret", "脱敏散落不一致", "敏感原文查询无权限校验"],
+      "maps_to_vuln": ["sensitive-leak", "unauthorized-access"],
+      "kwork_seed": ["X-Unmask:1", "with-credentials 明文 appSecret", "provider apikey 泄露"]
+    },
+    {
+      "id": "D6-input-output",
+      "domain": "LLM 输入输出防护",
+      "owasp_ref": ["LLM01 Prompt Injection", "LLM05 Improper Output Handling", "LLM07 System Prompt Leakage"],
+      "should_have": "用户输入与系统 prompt 隔离, 间接注入防护(工具/文档输入), 输出校验(防 XSS/命令), system prompt 不泄露",
+      "detection": "查 prompt 拼接点是否隔离用户输入; 查工具/RAG 输入是否当可信; 查 LLM 输出是否直接进 shell/eval/HTML; 查 system prompt 是否可被提取",
+      "anti_patterns": ["用户输入直接拼进 system prompt", "间接注入无防护", "LLM 输出直接执行", "system prompt 可泄露"],
+      "maps_to_vuln": ["prompt-injection", "rce"],
+      "kwork_seed": ["prompt-injection 历史 2 条"]
+    },
+    {
+      "id": "D7-agency",
+      "domain": "Agent 权限与工具管控",
+      "owasp_ref": ["LLM06 Excessive Agency", "Agentic AAI Top10"],
+      "should_have": "Agent 工具调用最小权限, 危险操作需人确认, 工具权限可审计, 无 dangerously_skip 类绕过, 运行时工具调用防火墙(ShellNormalizer+RiskChain+SafeFix)",
+      "detection": "查工具调用权限边界; 查 skip_permission/dangerous 类开关; 查 Agent 能否越权调用工具; 查工具白名单; 查 Shell 命令归一化(变量展开/编码解码/alias 能否绕过 denied_tools); 查多步行为链检测(读敏感→编码→外发=数据外传链)",
+      "anti_patterns": ["dangerously_skip_permissions 开关", "Agent 工具无权限边界", "危险工具无人确认", "Shell 命令未归一化(alias/hex/eval绕过)", "缺多步攻击链检测(RiskChain)", "Skill 导入无 Prompt Injection 检测(只查代码不查提示词)"],
+      "maps_to_vuln": ["auth-bypass", "rce"],
+      "kwork_seed": ["V-104 dangerously_skip_permissions", "MCP 工具查集群信息"]
+    },
+    {
+      "id": "D8-supply",
+      "domain": "供应链",
+      "owasp_ref": ["Top10 A03", "LLM03 Supply Chain"],
+      "should_have": "依赖漏洞扫描(SCA), 锁定版本, 模型/数据来源可信, 制品完整性校验",
+      "detection": "查是否有 SCA(osv/dependabot); 查依赖是否锁版本; 查 CVE 匹配; 查模型/数据来源",
+      "anti_patterns": ["依赖含已知 CVE", "open 版本范围", "不校验制品完整性"],
+      "maps_to_vuln": ["dependency-cve"],
+      "kwork_seed": [],
+      "product_defect_evidence": {
+        "count": 381,
+        "ratio": "5.7%",
+        "source": "4产品线安全缺陷2025.01-2026.03",
+        "note": "SCA扫描落地但升级流程未闭环，同一jar跨多轮反复出现"
+      }
+    },
+    {
+      "id": "D9-audit",
+      "domain": "审计与监控",
+      "owasp_ref": ["ASVS V7", "Top10 A09"],
+      "should_have": "安全事件统一审计日志, 敏感操作留痕, 异常告警, 日志不泄露敏感信息",
+      "detection": "查敏感操作(认证/授权/密钥/数据)是否审计; 查监控端点是否暴露(monitor/actuator); 查日志是否含明文凭据",
+      "anti_patterns": ["敏感操作无审计", "/monitor /actuator 未授权暴露内部状态", "日志含明文密钥"],
+      "maps_to_vuln": ["sensitive-leak", "unauthorized-access"],
+      "kwork_seed": ["/monitor 暴露 session", "/actuator 暴露 env", "V-099 K8s 拓扑泄露"]
+    },
+    {
+      "id": "D10-network",
+      "domain": "网络隔离",
+      "owasp_ref": ["云原生", "LLM SSRF"],
+      "should_have": "出站网络管控(沙箱无任意出站), NetworkPolicy 限制东西向, SSRF 防护(目标白名单), DNS exfil 防护",
+      "detection": "查沙箱出站是否受限; 查 NetworkPolicy; 查 SSRF 防护(转发目标白名单); 查 DNS/UDP 出站",
+      "anti_patterns": ["沙箱可任意出站", "NetworkPolicy 未限 ClusterIP", "转发目标无白名单(SSRF)", "DNS/UDP exfil 无防护"],
+      "maps_to_vuln": ["ssrf", "network-misconfiguration", "data-exfiltration"],
+      "kwork_seed": ["DevServerRoute SSRF", "V-068 DNS exfil", "V-069 NetworkPolicy", "V-070 UDP 出站"]
+    }
+  ]
+}

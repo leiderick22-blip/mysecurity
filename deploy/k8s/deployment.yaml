@@ -1,0 +1,125 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sechunter-mcp
+  labels:
+    app: sechunter-mcp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sechunter-mcp
+  template:
+    metadata:
+      labels:
+        app: sechunter-mcp
+    spec:
+      containers:
+        - name: sechunter-mcp
+          image: registry.kingdee.com/security/sechunter-mcp:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SECHUNTER_KNOWLEDGE_DIR
+              value: /data/knowledge
+            - name: SECHUNTER_DATA_DIR
+              value: /data/findings
+            - name: SECHUNTER_HOST
+              value: "0.0.0.0"
+            - name: SECHUNTER_PORT
+              value: "8080"
+            - name: SECHUNTER_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: sechunter-mcp-secret
+                  key: auth-token
+          volumeMounts:
+            - name: knowledge
+              mountPath: /data/knowledge
+              readOnly: true
+            - name: findings
+              mountPath: /data/findings
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+
+        # git-sync sidecar: 定期拉取知识库最新版本
+        - name: git-sync
+          image: registry.k8s.io/git-sync/git-sync:v4.2.1
+          args:
+            - --repo=https://git.kingdee.com/sechunter/sechunter-knowledge.git
+            - --root=/data/knowledge
+            - --period=60s
+            - --one-time=false
+          volumeMounts:
+            - name: knowledge
+              mountPath: /data/knowledge
+          env:
+            - name: GITSYNC_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: sechunter-mcp-secret
+                  key: git-username
+            - name: GITSYNC_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: sechunter-mcp-secret
+                  key: git-token
+
+      volumes:
+        - name: knowledge
+          emptyDir: {}
+        - name: findings
+          persistentVolumeClaim:
+            claimName: sechunter-findings-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sechunter-mcp
+spec:
+  selector:
+    app: sechunter-mcp
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sechunter-mcp
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  rules:
+    - host: sechunter-mcp.internal.kingdee.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: sechunter-mcp
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - sechunter-mcp.internal.kingdee.com
+      secretName: sechunter-mcp-tls

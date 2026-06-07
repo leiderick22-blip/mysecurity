@@ -1,0 +1,246 @@
+{
+  "vuln_class": "command-injection",
+  "sinks": [
+    {
+      "pkg": "hudson",
+      "class": "Launcher$ProcStarter",
+      "method": "cmds",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "Launcher$ProcStarter",
+      "method": "cmdAsSingleString",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "Launcher",
+      "method": "launch",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "Launcher",
+      "method": "launchChannel",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ProcessBuilder",
+      "method": "command",
+      "signature": "(List)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ProcessBuilder",
+      "method": "command",
+      "signature": "(String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ProcessBuilder",
+      "method": "directory",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ProcessBuilder",
+      "method": "ProcessBuilder",
+      "signature": "(List)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ProcessBuilder",
+      "method": "ProcessBuilder",
+      "signature": "(String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String[],String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String[],String[],File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String[],String[],File)",
+      "tainted_arg": "Argument[2]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String,String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String,String[],File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "exec",
+      "signature": "(String,String[],File)",
+      "tainted_arg": "Argument[2]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.exec",
+      "class": "CommandLine",
+      "method": "parse",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.exec",
+      "class": "CommandLine",
+      "method": "parse",
+      "signature": "(String,Map)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.exec",
+      "class": "CommandLine",
+      "method": "addArguments",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.exec",
+      "class": "CommandLine",
+      "method": "addArguments",
+      "signature": "(String,boolean)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.exec",
+      "class": "CommandLine",
+      "method": "addArguments",
+      "signature": "(String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.exec",
+      "class": "CommandLine",
+      "method": "addArguments",
+      "signature": "(String[],boolean)",
+      "tainted_arg": "Argument[0]",
+      "kind": "command-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.tools.ant.taskdefs",
+      "class": "Execute",
+      "method": "runCommand",
+      "signature": "(Task,String[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "command-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "command-injection 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

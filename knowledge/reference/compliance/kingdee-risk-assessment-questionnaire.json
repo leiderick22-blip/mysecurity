@@ -1,0 +1,110 @@
+{
+  "id": "kingdee-risk-assessment-questionnaire",
+  "title": "金蝶特性风险预评估问卷 + 安全需求识别问卷",
+  "source_doc": "kingdee-internal-baseline-v1",
+  "trust_level": "high",
+  "purpose": "用于新需求评审阶段识别高风险特性 + 触发对应的安全需求",
+  "applicable_phase": "需求评审 / 增量管控 (L2-I-04)",
+  "high_risk_assessment": {
+    "description": "01-特性风险预评估问卷 - 任一答'是'即视为高风险,需重点关注",
+    "questions": [
+      {
+        "id": "Q1",
+        "category": "客户需求",
+        "concern": "客户安全需求与金蝶安全需求冲突",
+        "question": "客户是否有明确的安全需求,如涉及请提供清单",
+        "trigger_baselines": ["BL-GOV-001"]
+      },
+      {
+        "id": "Q2",
+        "category": "未公开接口后门",
+        "concern": "疑似后门,信任危机及合规风险",
+        "question": "是否涉及非功能命令执行功能/接口?(如前端可直接执行 SQL/系统命令的非业务接口)",
+        "trigger_baselines": ["BL-APP-001"],
+        "trigger_vuln_types": ["backdoor", "rce-command-injection"]
+      },
+      {
+        "id": "Q3",
+        "category": "自定义安全功能",
+        "concern": "自定义安全功能未经评审,无法提供有效保护",
+        "question": "是否自定义(非苍穹原生)安全功能(登录/认证/权限/日志)?",
+        "trigger_baselines": ["BL-IAM-001", "BL-IAM-002", "BL-OPS-001"]
+      },
+      {
+        "id": "Q4",
+        "category": "文件上传下载安全",
+        "concern": "上传下载是重要安全攻击点",
+        "question": "是否自定义上传下载功能?(非苍穹原生)",
+        "trigger_baselines": ["BL-APP-001"],
+        "trigger_vuln_types": ["insecure-file-uploads", "path-traversal"]
+      },
+      {
+        "id": "Q5",
+        "category": "跨系统对接",
+        "concern": "调用跨系统接口",
+        "question": "是否涉及跨外部系统交互?(不同认证机制即算跨系统)",
+        "trigger_baselines": ["BL-APP-002", "BL-DATA-002"],
+        "trigger_vuln_types": ["ssrf"]
+      },
+      {
+        "id": "Q6",
+        "category": "API安全",
+        "concern": "和外部交互,新增攻击入口",
+        "question": "是否新增对外 API 接口?",
+        "trigger_baselines": ["BL-APP-002"]
+      },
+      {
+        "id": "Q7",
+        "category": "敏感数据",
+        "concern": "防止敏感信息泄露",
+        "question": "是否涉及认证凭据/敏感个人数据(指纹/银行卡号等)?",
+        "trigger_baselines": ["BL-DATA-001", "BL-DATA-003"],
+        "trigger_vuln_types": ["sensitive-data-exposure", "credential-hardcoded"]
+      },
+      {
+        "id": "Q8",
+        "category": "AI安全",
+        "concern": "涉及高风险 AI",
+        "question": "AI 应用满足: 1)面向 ToC 用户 2)模型调用客户可配置 3)有交互界面 4)非苍穹独立部署 任一条件?",
+        "trigger_baselines": ["BL-AGENT-001", "BL-AGENT-002", "BL-AGENT-003", "BL-AGENT-004", "BL-GOV-001"]
+      }
+    ],
+    "rule": "任一问题答'是' → 该特性预评估结果为'高风险'"
+  },
+  "security_requirement_identification": {
+    "description": "02-安全需求识别问卷 - 根据答题触发对应安全需求",
+    "questions": [
+      {"id": "SR1", "type": "客户需求", "trigger_baselines": ["BL-GOV-001"]},
+      {"id": "SR2", "type": "通用基础安全要求", "trigger_baselines": ["BL-APP-001", "BL-APP-002", "BL-DATA-002", "BL-INFRA-001"]},
+      {"id": "SR3", "type": "未公开接口后门", "trigger_baselines": ["BL-APP-001"]},
+      {"id": "SR4", "type": "自定义登录认证", "trigger_baselines": ["BL-IAM-001"]},
+      {"id": "SR5", "type": "注册功能", "trigger_baselines": ["BL-IAM-001", "BL-DATA-001"]},
+      {"id": "SR6", "type": "密码策略功能", "trigger_baselines": ["BL-IAM-001"]},
+      {"id": "SR7", "type": "登录控制功能", "trigger_baselines": ["BL-IAM-001"]},
+      {"id": "SR8", "type": "密码修改/找回", "trigger_baselines": ["BL-IAM-001"]},
+      {"id": "SR9", "type": "会话管理", "trigger_baselines": ["BL-IAM-001"]},
+      {"id": "SR10", "type": "权限控制", "trigger_baselines": ["BL-IAM-002"]},
+      {"id": "SR11", "type": "日志记录", "trigger_baselines": ["BL-INFRA-002", "BL-OPS-001"]},
+      {"id": "SR12", "type": "登录认证配置", "trigger_baselines": ["BL-IAM-001"]},
+      {"id": "SR13", "type": "权限最小化控制", "trigger_baselines": ["BL-IAM-002"]},
+      {"id": "SR14", "type": "敏感操作日志", "trigger_baselines": ["BL-OPS-001", "BL-DATA-003"]},
+      {"id": "SR15", "type": "输入验证", "trigger_baselines": ["BL-APP-001"]},
+      {"id": "SR16", "type": "上传模块", "trigger_baselines": ["BL-APP-001"]},
+      {"id": "SR17", "type": "下载模块", "trigger_baselines": ["BL-APP-001", "BL-IAM-002", "BL-DATA-003"]},
+      {"id": "SR18", "type": "三方件安全", "trigger_baselines": ["BL-SUPPLY-001"]},
+      {"id": "SR19", "type": "API 安全", "trigger_baselines": ["BL-APP-002"]},
+      {"id": "SR20", "type": "跨系统对接", "trigger_baselines": ["BL-APP-002"]},
+      {"id": "SR21", "type": "敏感数据保护", "trigger_baselines": ["BL-DATA-001", "BL-DATA-002", "BL-DATA-003"]},
+      {"id": "SR22", "type": "客户个人数据保护", "trigger_baselines": ["BL-DATA-003", "BL-GOV-001"]},
+      {"id": "SR23", "type": "AI 模型安全", "trigger_baselines": ["BL-AGENT-001", "BL-AGENT-004"]},
+      {"id": "SR24", "type": "AI 算法备案", "trigger_baselines": ["BL-GOV-001"]},
+      {"id": "SR25", "type": "Agent 身份验证/权限/日志", "trigger_baselines": ["BL-IAM-001", "BL-IAM-002", "BL-AGENT-002"]},
+      {"id": "SR26", "type": "Agent 框架及组件", "trigger_baselines": ["BL-SUPPLY-001"]},
+      {"id": "SR27", "type": "Agent 记忆决策", "trigger_baselines": ["BL-AGENT-001", "BL-AGENT-002"]},
+      {"id": "SR28", "type": "Agent 高权限操作", "trigger_baselines": ["BL-AGENT-002", "BL-AGENT-003"]},
+      {"id": "SR29", "type": "Agent 人机交互", "trigger_baselines": ["BL-AGENT-002"]},
+      {"id": "SR30", "type": "多 Agent 交互", "trigger_baselines": ["BL-AGENT-002"]},
+      {"id": "SR31", "type": "Agent 数据输入输出控制", "trigger_baselines": ["BL-AGENT-001", "BL-AGENT-004"]}
+    ]
+  }
+}

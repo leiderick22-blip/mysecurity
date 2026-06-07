@@ -1,0 +1,37 @@
+{
+  "id": "history-xss",
+  "title": "历史提炼: xss 变体投影 (2 条历史 finding)",
+  "vuln_classes": [
+    "xss"
+  ],
+  "applicable_target_types": [
+    "repo",
+    "web",
+    "repo+web"
+  ],
+  "applicable_tech_stack": [],
+  "severity_typical": "high",
+  "lifecycle": "active",
+  "provenance": "history-extraction",
+  "trust_level": "high",
+  "independent_verifications": 2,
+  "consecutive_misses": 0,
+  "evidence_findings": [
+    "find-eb4142db2b30",
+    "find-eda8f3bf9c3c"
+  ],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "grep_patterns": [],
+    "semantic_hint": "历史上在本目标发现过 2 条 xss 类漏洞。 典型表现: PDF 内嵌 JavaScript XSS; V-031: PDF 内嵌 JavaScript XSS 变体投影方向: 在代码库中搜索同模式的其他位置(不止历史报告的那几处)。"
+  },
+  "strategic_note": "从 2 条历史 finding 自动提炼,覆盖 target: kwork",
+  "extraction_meta": {
+    "source_finding_count": 2,
+    "source_targets": [
+      "kwork"
+    ],
+    "extracted_at": "2026-06-01T18:01:51.016758"
+  }
+}

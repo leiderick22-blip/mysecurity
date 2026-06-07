@@ -1,0 +1,74 @@
+{
+  "model_id": "injection-boundary-model",
+  "version": "1.0",
+  "title": "注入防护本质链模型 — 数据与代码的边界",
+  "core_principle": "注入的本质是攻击者控制的数据越过边界被当作代码/指令执行。防护的不变量是'维持数据≠代码的边界'。最致命的失效不在'有没有过滤',而在'污点源识别不全'(漏了某个 source)和'边界不完整'(某条路径上没有 barrier)。只要有一条从可控源到危险 sink 的路径上边界缺失,过滤再多也白搭。",
+  "invariant": "维持'攻击者可控数据'与'被解释执行的代码/指令'之间的边界,使数据永远不被当作代码。",
+  "method": "essence-chain (见 README-essence-chain-method.md)",
+  "updated_at": "2026-06-01",
+
+  "essence_chain": {
+    "_doc": "数据从进入到被执行的生命周期。逐环问:这一环能否让攻击者数据越界成代码?根/源头在 stage1(污点源)。",
+    "links": [
+      {
+        "stage": 1,
+        "name": "污点源识别 (Taint Source)",
+        "essence": "哪些输入是攻击者可控的?(根/源头 — 漏识别一个源,整条防线对它失效)",
+        "question": "所有攻击者可控的输入源都被识别为污点了吗?有没有被遗漏的源(header/二次读取/反序列化/内部服务返回)?",
+        "anchor_types": [
+          {"type": "direct-input", "desc": "HTTP参数/body/header/path", "root_risk": "常见源,通常被识别"},
+          {"type": "indirect-input", "desc": "DB读回/文件/消息队列/内部服务响应", "root_risk": "二阶注入 — 常被漏识别,以为'内部数据可信'"},
+          {"type": "deserialization", "desc": "反序列化的对象", "root_risk": "整个对象图都是污点,极易漏"},
+          {"type": "agent-context", "desc": "LLM上下文/工具返回/网页抓取内容", "root_risk": "间接提示注入 — 新型源,传统污点分析完全看不到"}
+        ],
+        "failures": ["漏识别污点源(尤其二阶/间接源)", "假设'内部数据可信'", "agent 场景把工具返回当可信"]
+      },
+      {
+        "stage": 2,
+        "name": "传播追踪 (Propagation)",
+        "essence": "污点数据怎么在代码里流动?",
+        "question": "污点经过哪些函数/赋值/拼接传播?有没有框架特有的传播(MyBatis/ORM/模板引擎)被漏追?",
+        "failures": ["漏追框架特有传播路径", "跨函数/跨文件传播断链", "拼接/格式化处丢失污点标记"]
+      },
+      {
+        "stage": 3,
+        "name": "边界/净化 (Barrier / Sanitization)",
+        "essence": "污点在到达 sink 前有没有被转成安全形式?(关键防线)",
+        "question": "这条路径上有没有 barrier(参数化/转义/白名单/类型转换)?barrier 是否对该 sink 的注入语境正确(SQL转义≠Shell转义≠HTML转义)?",
+        "failures": ["无 barrier(裸拼接)", "barrier 语境错误(用错转义)", "barrier 可绕过(黑名单不全/编码绕过)", "净化后又被反转义"]
+      },
+      {
+        "stage": 4,
+        "name": "危险汇聚点 (Sink)",
+        "essence": "污点最终在哪被解释执行?",
+        "question": "sink 是什么类型(SQL/Shell/eval/模板/反序列化/LDAP/XPath)?该 sink 是否本就提供安全API(PreparedStatement)但没用?",
+        "failures": ["用拼接而非安全API(Statement而非PreparedStatement)", "sink 本身设计危险(eval/exec)", "新型sink(LLM工具调用)无防护"]
+      }
+    ]
+  },
+
+  "scenarios": {
+    "_doc": "注入类型 = 本质链的 sink 实例。同一条链,不同 sink → 不同注入类型。",
+    "instances": [
+      {"id": "INJ-sql", "name": "SQL注入", "typical_root": "direct/indirect input", "root_focus": "源识别+是否用PreparedStatement", "key_failures": ["字符串拼接SQL", "ORM裸查询", "二阶注入(DB读回再拼)"]},
+      {"id": "INJ-command", "name": "命令注入", "typical_root": "direct input", "root_focus": "Runtime.exec/ProcessBuilder参数是否可控", "key_failures": ["shell拼接", "参数注入", "环境变量注入"]},
+      {"id": "INJ-code", "name": "代码注入(eval)", "typical_root": "direct input", "root_focus": "eval/反射的输入源", "key_failures": ["eval用户输入", "反射类名可控"]},
+      {"id": "INJ-deser", "name": "反序列化", "typical_root": "deserialization", "root_focus": "反序列化的数据源+白名单", "key_failures": ["无类型白名单", "信任序列化数据来源"]},
+      {"id": "INJ-ssrf", "name": "SSRF", "typical_root": "direct input(URL)", "root_focus": "URL是否来自用户+有无allowlist", "key_failures": ["URL无allowlist", "重定向绕过", "DNS rebinding", "内网地址未过滤"]},
+      {"id": "INJ-path", "name": "路径穿越", "typical_root": "direct input(path)", "root_focus": "路径是否规范化后校验在根目录内", "key_failures": ["../未过滤", "规范化后未重校验", "符号链接"]},
+      {"id": "INJ-prompt", "name": "提示注入(LLM)", "typical_root": "agent-context(间接源)", "root_focus": "工具返回/网页/上下文是否当不可信数据隔离", "key_failures": ["工具返回当可信指令", "无 untrusted 标记", "间接注入链(网页→注入→工具调用)"]},
+      {"id": "INJ-xss", "name": "XSS", "typical_root": "direct/stored input", "root_focus": "输出到HTML时是否按语境转义", "key_failures": ["输出未转义", "DOM-based", "存储型"]},
+      {"id": "INJ-xxe", "name": "XXE", "typical_root": "direct input(XML)", "root_focus": "XML解析器是否禁用外部实体", "key_failures": ["未禁用DTD/外部实体"]}
+    ]
+  },
+
+  "audit_method": {
+    "steps": [
+      "1. 枚举 sink:目标有哪些危险汇聚点(SQL/Shell/eval/模板/反序列化/LLM工具)?",
+      "2. 反向追源:从每个 sink 反向追到污点源,重点找'间接源/二阶源'(最易漏)。",
+      "3. 逐环审边界:这条 source→sink 路径上有没有完整正确的 barrier?",
+      "4. 重点盯源头:根因多在'漏识别了一个污点源'。新型源(agent工具返回)尤其要查。",
+      "5. 记录现状:每类注入的防护 status 写入 security-profile。"
+    ]
+  }
+}

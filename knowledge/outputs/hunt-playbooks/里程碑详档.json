@@ -1,0 +1,13 @@
+{
+  "id": "里程碑详档",
+  "name": "里程碑详档",
+  "vuln_class": "里程碑详档",
+  "lifecycle": "candidate",
+  "provenance": "external-kb",
+  "trust_level": "medium",
+  "strategic_note": "来自 pentest-agent-schools frontier-milestones, 待本地验证",
+  "kb_ref": "international/frontier-milestones.md#里程碑详档",
+  "independent_verifications": 0,
+  "consecutive_misses": 0,
+  "evidence_findings": []
+}

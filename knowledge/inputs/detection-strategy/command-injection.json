@@ -1,0 +1,48 @@
+{
+  "vuln_class": "command-injection",
+  "type": "Command Injection",
+  "cwe": "CWE-78",
+  "owasp": "A03:2021-Injection",
+  "severity_default": "critical",
+  "principle": "用户输入拼接进 shell 命令执行, 元字符(; | & `` $())注入额外命令 → 任意代码执行。本质'数据当命令执行'。",
+  "exploitation": [
+    "; id / | id / `id` / $(id) 注入",
+    "&& sleep 5 时间验证",
+    "换行/编码绕过过滤",
+    "ProcessBuilder/Runtime.exec 拼接点"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "输入→命令执行 sink 的注入类, 完整数据流是高置信证据。",
+    "secondary": [
+      "regex"
+    ],
+    "secondary_reason": "regex 快速定位 Runtime.exec/os.system/ProcessBuilder 调用点初筛。",
+    "method_chain": [
+      "1. regex: sink-dict command-injection --grep → grep exec/ProcessBuilder/Runtime/os.system",
+      "2. taint: 追命令参数是否来自不可信输入, 经 passthrough",
+      "3. barrier: 参数数组(非 shell 拼接)/白名单枚举 → FP"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/command-injection.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "参数数组 ProcessBuilder(无 shell) 不经元字符解析",
+    "shlex.quote/转义后",
+    "常量命令"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Execution",
+      "technique_id": "T1059",
+      "technique": "Command and Scripting Interpreter"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "参数数组调用(禁 shell)+ 输入白名单 + 进程行为监控",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation"
+  }
+}

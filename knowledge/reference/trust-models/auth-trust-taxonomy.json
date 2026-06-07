@@ -1,0 +1,268 @@
+{
+  "model_id": "auth-trust-taxonomy",
+  "version": "2.0",
+  "title": "认证鉴权信任模型 — 以凭证信任链为主干",
+  "core_principle": "认证的本质是建立信任。信任建立在凭证上,而凭证的可信度取决于:谁背书它(信任根)、怎么签发的、怎么分发的、怎么验证的。大多数认证漏洞的真正根因不在'验证逻辑写错',而在'信任根选错'或'凭证可被伪造签发/分发'。验证再严,若信任根可伪造,全盘皆输。",
+  "updated_at": "2026-06-01",
+
+  "trust_chain": {
+    "_doc": "信任的本质链条。任何认证机制都是这条链的一个实例。审计的核心是问每一环:这一环能否被攻击者控制/伪造/绕过?最致命的失效在'信任根'和'签发/分发'两环。",
+    "links": [
+      {
+        "stage": 1,
+        "name": "信任根 (Root of Trust / Trust Anchor)",
+        "essence": "整条信任链最终锚定在哪?验证方'凭什么'相信一个凭证?",
+        "question": "信任根是什么?它可不可信?能不能被伪造或攻破?",
+        "anchor_types": [
+          {"type": "secret-knowledge", "desc": "共享秘密(密码/API-key/HMAC密钥)", "root_risk": "密钥泄露/硬编码/弱密钥 → 任何人可造合法凭证"},
+          {"type": "trusted-third-party", "desc": "可信第三方签发(CA证书/IdP签发的OIDC token)", "root_risk": "CA被攻破/IdP私钥泄露/不校验签发者 → 伪造合法凭证"},
+          {"type": "self-asserted", "desc": "自签发(系统自己签的JWT)", "root_risk": "签名密钥泄露/alg:none/算法混淆 → 自造token"},
+          {"type": "network-position", "desc": "网络位置即信任('内网可信'/'网关后即可信')", "root_risk": "最脆弱的信任根 — 直连/SSRF/内网穿透即可绕过整个认证"},
+          {"type": "upstream-assertion", "desc": "信任上游断言(信网关注入的header/信主站cookie)", "root_risk": "上游可被绕过 → 直接伪造身份断言(盲信x-user-id)"}
+        ],
+        "failures": [
+          "信任根错位:把'网络位置'或'上游header'当信任根(应该用密码学锚定)",
+          "信任根可伪造:网关注入header但下游可直连绕过 → header信任根失效",
+          "信任根泄露:HMAC密钥/JWT签名密钥硬编码或泄露 → 攻击者成为合法签发者",
+          "无信任根:'内网即可信'本质是没有信任根"
+        ]
+      },
+      {
+        "stage": 2,
+        "name": "凭证签发 (Issuance)",
+        "essence": "凭证是谁签发的?签发前验证了什么?谁有权签发?",
+        "question": "签发凭证需要什么前置验证?能否绕过验证拿到合法凭证?签发权限是否受控?",
+        "failures": [
+          "签发无前置验证:任何人可申请到合法凭证(开放注册即超管/无审批签发)",
+          "签发验证不足:弱身份证明就签发(如仅邮箱即签发高权限token)",
+          "签发权限失控:本不该有签发权的主体能签发(自我签发/提权签发)",
+          "凭证内容可控:签发时凭证内容(role/scope/tenant)由申请方决定且不校验"
+        ]
+      },
+      {
+        "stage": 3,
+        "name": "凭证分发 (Distribution)",
+        "essence": "签发后的凭证怎么交付给主体?信道是否安全?能否被截获/重放?",
+        "question": "凭证传输是否加密?是否一次性?能否被中间人截获或重放?",
+        "failures": [
+          "明文分发:凭证经不安全信道传输(HTTP/日志/URL参数)",
+          "可重放:凭证无时效/无nonce,截获后可重复使用",
+          "分发给错误主体:凭证发错对象(越权下发/广播)",
+          "凭证驻留:凭证在客户端/日志/缓存长期留存可被窃取"
+        ]
+      },
+      {
+        "stage": 4,
+        "name": "凭证呈现 (Presentation)",
+        "essence": "主体每次请求怎么出示凭证?",
+        "question": "凭证呈现方式能否被篡改?是否绑定请求上下文?",
+        "failures": [
+          "凭证与身份分离:签名只签了部分(如HMAC只签timestamp不签身份)→ 可改身份保签名",
+          "凭证可剥离/降级:能去掉凭证走未认证路径,或降级到弱认证",
+          "凭证混淆:A场景的凭证拿到B场景用(token受众aud不校验)"
+        ]
+      },
+      {
+        "stage": 5,
+        "name": "凭证验证 (Verification)",
+        "essence": "验证方拿到凭证后验什么?验得全不全?",
+        "question": "验证是否完整(签名+签发者+受众+时效+吊销+身份绑定)?有没有偷工减料?",
+        "failures": [
+          "只验格式不验签名:正则校验格式就放行(x-tenant-id仅校验格式)",
+          "不验签发者:不check谁签的(接受任意IdP/任意CA的token)",
+          "不验受众aud:A系统token能在B系统用(跨系统重放)",
+          "不验时效/吊销:过期/已撤销凭证仍接受(无状态JWT无法吊销)",
+          "默认放行:无凭证时default-allow(if(!token) return null)",
+          "验证可关闭:配置开关能整体关掉验证(KWORK_SECURITY_ENABLED=false)",
+          "alg混淆:JWT接受alg:none或对称/非对称混淆"
+        ]
+      }
+    ]
+  },
+
+  "trust_scenarios": {
+    "_doc": "信任链在不同主体间的实例化。场景不同 → 信任根不同 → 失效模式侧重不同。审计时:先定位是哪个场景,再用上面5环信任链逐环审,重点盯该场景的'信任根'那一环。",
+    "instances": [
+      {
+        "id": "U2S",
+        "name": "用户 ↔ 系统",
+        "typical_root": "secret-knowledge(密码)或 trusted-third-party(SSO/IdP)",
+        "credential": "password / session-cookie / JWT / OAuth-token",
+        "root_focus": "密码强度+爆破防护+存储(信任根是用户知道的秘密);若SSO,信任根是IdP",
+        "key_failures": ["弱密码/无爆破防护", "硬编码凭据/dev后门", "会话固定/永不过期", "凭证明文存储"]
+      },
+      {
+        "id": "S2S-shared-idp",
+        "name": "系统↔系统:共用一个认证系统(共享IdP)",
+        "typical_root": "trusted-third-party(共享IdP的签名)",
+        "credential": "IdP签发的JWT/OIDC-token",
+        "root_focus": "信任根是IdP私钥。核心问:各系统是否校验aud/scope?A的token能否拿到B用?IdP被攻破影响面?",
+        "key_failures": ["aud不校验→跨系统重放", "scope不校验→越权", "任意IdP-token被接受", "IdP公钥未校验/可轮换攻击"]
+      },
+      {
+        "id": "S2S-delegated",
+        "name": "系统↔系统:共用另一系统的认证(委托/信任传递)",
+        "typical_root": "upstream-assertion(信任上游的身份断言)",
+        "credential": "SAML断言 / 信任header(X-User-Id) / 上游cookie / 票据",
+        "root_focus": "信任根是'上游断言'。核心问:A凭什么信B?这个断言有签名吗?能否绕过中间环节直接伪造断言?这是最容易信任根错位的场景。",
+        "key_failures": ["盲信上游header(x-user-id/x-tenant-id可伪造)", "断言无签名裸传", "信任传递可被直连绕过", "票据可重放"]
+      },
+      {
+        "id": "S2S-service",
+        "name": "系统↔系统:服务间相互认证",
+        "typical_root": "secret-knowledge(共享密钥/API-key)或 trusted-third-party(mTLS证书)",
+        "credential": "mTLS证书 / API-key / HMAC签名 / service-JWT",
+        "root_focus": "信任根是密钥或证书。核心问:签名是否绑定完整请求(含身份)?密钥是否硬编码?内网是否裸奔(无信任根)?",
+        "key_failures": ["HMAC不绑身份(签名有效但身份可改)", "内网裸奔(network-position当信任根)", "API-key硬编码", "签名不含nonce可重放"]
+      },
+      {
+        "id": "API-gateway",
+        "name": "接口:网关注入身份",
+        "typical_root": "upstream-assertion(下游信网关注入的身份头)",
+        "credential": "网关注入的 X-User-Id/X-Tenant-Id",
+        "root_focus": "信任根是'网关已认证'这个假设。核心问:下游能否被直连绕过网关(端口暴露)?下游是否盲信注入头?网关是否清洗了客户端同名头?无头时默认行为?",
+        "key_failures": ["端口暴露可直连绕过网关", "下游盲信身份头", "网关未清洗客户端同名头", "无身份头default-allow"]
+      },
+      {
+        "id": "API-internal",
+        "name": "接口:内部接口信任",
+        "typical_root": "network-position(内网即可信 — 最脆弱)",
+        "credential": "无 / 内网IP白名单 / 内部service-token",
+        "root_focus": "信任根是'内网位置'。核心问:能否SSRF从外部触达?monitor/debug/management接口是否裸奔?",
+        "key_failures": ["内网裸奔", "SSRF打内部接口", "monitor/debug接口无认证暴露数据"]
+      }
+    ]
+  },
+
+  "authz_layer": {
+    "_doc": "认证(你是谁)建立信任后,授权(你能做什么)是第二层。授权的信任根是'认证已正确确认身份'——若认证的信任根已塌,授权无意义。",
+    "checks": [
+      {"id": "AUTHZ-object", "name": "对象级授权(归属/租户隔离)", "essence": "确认主体只能访问自己/本租户的对象", "key_failures": ["findById无归属校验(IDOR)", "list有过滤detail无", "缺WHERE tenant/owner约束", "跨租户越权链"]},
+      {"id": "AUTHZ-function", "name": "功能级授权", "essence": "敏感操作是否额外校验", "key_failures": ["客户端可传权限绕过标志(dangerously_skip_permissions)", "敏感操作无二次校验"]},
+      {"id": "AUTHZ-rbac", "name": "角色级授权", "essence": "角色权限边界", "key_failures": ["自我提权", "角色继承过宽", "默认角色权限过大"]}
+    ]
+  },
+
+  "audit_method": {
+    "_doc": "用本模型审计一个目标的认证鉴权,标准流程",
+    "steps": [
+      "1. 枚举信任关系:目标涉及哪些 trust_scenarios 实例(U2S/S2S-*/API-*)?每个实例画出'谁信任谁、信任什么凭证'。",
+      "2. 定位信任根:每个实例的信任根是哪种 anchor_type?特别警惕 network-position 和 upstream-assertion(最脆弱)。",
+      "3. 逐环审信任链:对每个实例,用5环(根/签发/分发/呈现/验证)逐环问'这环能否被攻击者控制/伪造/绕过'。",
+      "4. 重点盯签发+信任根:验证逻辑往往没错,根因多在'信任根选错'(如内网裸奔)或'凭证可伪造签发'(如HMAC不绑身份)。",
+      "5. 记录现状:每个信任关系实例的认证机制 status(active/partial/disabled/bypassed)写入 security-profile。",
+      "6. 回归对比:下次先看这些信任根/凭证机制变了吗,变了深挖。"
+    ]
+  },
+
+  "usage": {
+    "for_threat_modeling": "先枚举目标的信任关系实例,对每个定位信任根,这就是结构化的信任边界清单。",
+    "for_profiling": "对每个信任关系,记录其凭证类型+信任根+5环各自的现状(status)。",
+    "for_hunting": "对每个信任关系,逐环问 failures 是否存在,重点盯信任根和签发环。",
+    "for_regression": "下次先对比信任根/凭证机制是否变化,变了深挖,没变跳过。"
+  },
+
+  "kwork_concrete_instances": {
+    "_doc": "kwork 平台各认证机制到信任链模型的具体映射。来自 lingee 安全狩猎 2026-06-02。",
+    "mappings": [
+      {
+        "auth_type": "AUTH-01 KBC HMAC",
+        "scenario": "S2S-service",
+        "trust_root": "secret-knowledge (appId + appToken)",
+        "trust_root_status": "BROKEN — 配置缺失导致 null, fail-open 绕过整个信任链",
+        "chain_failures": {
+          "stage1_root": "❌ appId/appToken 配置缺失 = 信任根为 null = 无信任根",
+          "stage2_issuance": "N/A (外部KBC服务签发)",
+          "stage3_distribution": "N/A",
+          "stage4_presentation": "✅ sign/timestamp/nonce 参数呈现",
+          "stage5_verification": "❌ null检查 return true = 验证阶段 fail-open"
+        },
+        "attack_scenario": "ATK-KWORK-01"
+      },
+      {
+        "auth_type": "AUTH-02 BackendAuth HMAC",
+        "scenario": "S2S-service",
+        "trust_root": "secret-knowledge (BACKEND_AUTH_SECRET)",
+        "trust_root_status": "CONDITIONAL — 密钥已注入时安全; isEmpty()时 fail-open",
+        "chain_failures": {
+          "stage1_root": "⚠️ 密钥来自环境变量, isEmpty() 时 return true",
+          "stage2_issuance": "N/A (运维配置)",
+          "stage3_distribution": "✅ K8s Secret",
+          "stage4_presentation": "✅ X-Tmanage-Sign + Timestamp + Nonce",
+          "stage5_verification": "⚠️ 代码层 default-allow 定时炸弹"
+        },
+        "attack_scenario": "ATK-KWORK-01 (同模式)"
+      },
+      {
+        "auth_type": "AUTH-03 TenantUserToken JWT",
+        "scenario": "S2S-shared-idp",
+        "trust_root": "self-asserted (HS256 per-tenant tokenKey)",
+        "trust_root_status": "PARTIAL — tokenKey 已加密存储; 99年有效期=永久凭据",
+        "chain_failures": {
+          "stage1_root": "✅ tokenKey AES 加密存储 (AesEncryptTypeHandler)",
+          "stage2_issuance": "❌ /tenant-user-by-code 签发 99年 Token (无过期控制)",
+          "stage3_distribution": "⚠️ Redis session 中明文存储",
+          "stage4_presentation": "❌ RequestParam tenantId 不与 Token Claims 对齐",
+          "stage5_verification": "⚠️ @TokenVerify 只验签名+类别, 不验 RequestParam 一致性"
+        },
+        "attack_scenario": "ATK-KWORK-03 + ATK-KWORK-05"
+      },
+      {
+        "auth_type": "AUTH-04 ManageAuth HMAC",
+        "scenario": "S2S-service",
+        "trust_root": "secret-knowledge (KWORK_MANAGE_SECRET_KEY)",
+        "trust_root_status": "PARTIAL — 密钥有效但签名不绑身份",
+        "chain_failures": {
+          "stage1_root": "✅ 密钥已注入且足够强",
+          "stage2_issuance": "N/A",
+          "stage3_distribution": "✅ K8s Secret",
+          "stage4_presentation": "❌ 签名只含 timestamp, 身份 header 不在签名材料内",
+          "stage5_verification": "❌ 先验签名(timestamp), 后信任未签名的 X-Manage-Tenant-Id"
+        },
+        "attack_scenario": "ATK-KWORK-02"
+      },
+      {
+        "auth_type": "AUTH-06 MCP Token",
+        "scenario": "S2S-delegated",
+        "trust_root": "secret-knowledge (appId + appSecret → cosmic_mcp_token)",
+        "trust_root_status": "VULNERABLE — appSecret DB 明文存储",
+        "chain_failures": {
+          "stage1_root": "❌ appSecret 在 t_cluster_connector 中明文存储",
+          "stage2_issuance": "✅ MC 集群签发 (标准 appId/appSecret 交换)",
+          "stage3_distribution": "⚠️ Redis session mcpTokens 字段明文存储",
+          "stage4_presentation": "✅ HTTPS + cosmic_mcp_token header",
+          "stage5_verification": "✅ MC 集群侧验证"
+        },
+        "attack_scenario": "ATK-KWORK-04"
+      },
+      {
+        "auth_type": "AUTH-10 RSA+AES (Horosa)",
+        "scenario": "U2S",
+        "trust_root": "secret-knowledge (RSA 私钥 per-app)",
+        "trust_root_status": "MODERATE — 私钥在配置文件中, 所有 app 共用 modulus",
+        "chain_failures": {
+          "stage1_root": "⚠️ RSA 私钥在 rsakey.json 中(代码仓库)",
+          "stage2_issuance": "N/A (静态配置)",
+          "stage3_distribution": "✅ App 内置",
+          "stage4_presentation": "✅ 每次请求 RSA+AES 加密",
+          "stage5_verification": "✅ 服务端解密校验"
+        },
+        "attack_scenario": "N/A (需获取私钥)"
+      },
+      {
+        "auth_type": "AUTH-12 UUID Token (Horosa)",
+        "scenario": "U2S",
+        "trust_root": "secret-knowledge (loginId + password)",
+        "trust_root_status": "WEAK — MD5+固定salt存储密码; 1年有效期; superToken绕过",
+        "chain_failures": {
+          "stage1_root": "❌ MD5+固定salt='as' — 彩虹表/GPU 秒破",
+          "stage2_issuance": "⚠️ 登录成功即签发 1年 Token",
+          "stage3_distribution": "✅ HTTPS 传输",
+          "stage4_presentation": "✅ Header Token 字段",
+          "stage5_verification": "❌ superToken 硬编码绕过; IP绑定可选但默认关"
+        },
+        "attack_scenario": "ATK-KWORK-06 + ATK-KWORK-09"
+      }
+    ]
+  }
+}

@@ -7,7 +7,12 @@ from pathlib import Path
 from typing import Any
 
 
+_STORE_DIR_OVERRIDE: Path | None = None
+
+
 def _store_dir() -> Path:
+    if _STORE_DIR_OVERRIDE and _STORE_DIR_OVERRIDE.is_dir():
+        return _STORE_DIR_OVERRIDE
     here = Path(__file__).resolve().parent
     data_dir = here.parent.parent.parent / "mcp-server" / "data"
     data_dir.mkdir(parents=True, exist_ok=True)

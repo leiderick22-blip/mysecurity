@@ -1,0 +1,49 @@
+{
+  "vuln_class": "xss",
+  "type": "Cross-Site Scripting",
+  "cwe": "CWE-79",
+  "owasp": "A03:2021-Injection",
+  "severity_default": "high",
+  "principle": "用户输入未编码输出到 HTML/JS 上下文, 浏览器执行注入的脚本。反射型/存储型/DOM 型。",
+  "exploitation": [
+    "<script>alert(1)</script>",
+    "<img src=x onerror=alert(1)>",
+    "存储型: 评论/昵称注入",
+    "DOM: location.hash → innerHTML"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "输入(source)→ HTML 输出(sink) 数据流; barrier=按上下文编码(HTML escape)。",
+    "secondary": [
+      "structural"
+    ],
+    "secondary_reason": "前端框架(React 默认转义)结构判断是否用了 dangerouslySetInnerHTML/v-html。",
+    "method_chain": [
+      "1. regex: grep innerHTML/dangerouslySetInnerHTML/v-html/document.write/response.getWriter().print",
+      "2. taint: 追输出内容是否含未编码的用户输入",
+      "3. barrier: HTML 实体编码/框架默认转义 → FP"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/xss.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "React/Vue 默认转义",
+    "已 HTML escape",
+    "Content-Type 非 html(纯 JSON API 不触发反射 XSS)"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Execution",
+      "technique_id": "T1059.007",
+      "technique": "Command and Scripting Interpreter: JavaScript"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "按上下文输出编码 + CSP + 框架默认转义",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "XSS 在受害者浏览器执行脚本, 对应 ATT&CK JavaScript 执行子技术。"
+  }
+}

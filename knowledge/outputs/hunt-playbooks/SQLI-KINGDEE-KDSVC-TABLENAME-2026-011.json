@@ -1,0 +1,53 @@
+{
+  "id": "SQLI-KINGDEE-KDSVC-TABLENAME-2026-011",
+  "title": "金蝶 .kdsvc/.do ServicesStub 表名/实体名 SQL 注入 (外参播种)",
+  "vuln_classes": ["sqli"],
+  "applicable_target_types": ["repo+web", "web", "api"],
+  "applicable_tech_stack": ["kingdee-k3cloud", "kingdee-eas", "csharp-dotnet", "java-spring-boot"],
+  "severity_typical": "high",
+  "cwe": ["CWE-89"],
+  "owasp_top10": ["A03:2021-Injection"],
+  "detection": {
+    "static_indicators": [
+      "ServicesStub 类把 tableName/entityId/pkFieldId 拼进 SELECT (string.Format/string.Concat)",
+      "CheckTableName/CheckFieldName 仅校验部分参数(字段名校验但表名未校验, 或形同虚设)",
+      "报表/查询/导出服务: GetData/GetDataTable/GetOneDataBaseObj/GetExportData/SysReportService",
+      "数字型参数未做 int 转换直接拼接(CONVERT 报错注入回显面)"
+    ],
+    "dynamic_indicators": [
+      "POST .kdsvc 接口, ap0/ap1 位置参数或 JSON 体 TableName 注入",
+      "报错注入 convert(int,(select top 1 <col> from <table>)) 回显 response_error",
+      "union 注入 <合法表> t0 union all select <col> from <target> -- ",
+      "普通用户 cookie 即可触发(无需管理员)"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. 抽取后端所有 ServicesStub/查询服务接口路由",
+      "2. 定位 tableName/entityId 等拼入 SQL 的 sink, 看校验是否覆盖该参数",
+      "3. 普通用户权限构造报错/union 注入, 表名位优先",
+      "4. 报错注入回显 t_sec_user 等敏感表验证"
+    ],
+    "poc_template_ref": "hunt-poc-archive/sqli/kingdee-kdsvc-tablename.md"
+  },
+  "challenge_rules": [
+    {"type": "false_positive", "rule": "MyBatis #{}参数化", "description": "若 lingee 后端走 MyBatis #{} 预编译而非 string.Format 拼接, 则不构成注入"},
+    {"type": "false_negative", "rule": "表名位最易漏", "description": "开发者常以为表名/实体名不可控而漏过滤, 字段名有校验不代表表名安全"}
+  ],
+  "real_cases": [
+    {"target_id": "kingdee-k3cloud-external", "finding_id": "vulbox-2026-03528123", "verdict": "verified", "note": "GetIsKDEntity entityId 注入(外部确认)", "discovered_at": "2026-03-10"},
+    {"target_id": "kingdee-k3cloud-external", "finding_id": "vulbox-2026-03528122", "verdict": "verified", "note": "GetDataTable TableName 注入(外部确认)", "discovered_at": "2026-03-04"},
+    {"target_id": "kingdee-k3cloud-external", "finding_id": "vulbox-2026-03528121", "verdict": "verified", "note": "GetOneDataBaseObj tableName 注入(外部确认)", "discovered_at": "2026-03-10"},
+    {"target_id": "kingdee-k3cloud-external", "finding_id": "vulbox-2026-03528120", "verdict": "verified", "note": "SysReportService.GetData tableName 注入(外部确认)", "discovered_at": "2026-03-09"},
+    {"target_id": "kingdee-cdp-external", "finding_id": "vulbox-2026-03528215", "verdict": "verified", "note": "AppLicenseService.GetAppLicenseList p4 数字型注入(外部确认)", "discovered_at": "2026-03-12"}
+  ],
+  "references": ["CWE-89", "OWASP A03 Injection", "inputs/external-feeds/kingdee-vulbox-src-2026-0606.md"],
+  "added_at": "2026-06-06",
+  "validated_by": "external-src-vulbox",
+  "lifecycle": "candidate",
+  "provenance": "external-kb",
+  "trust_level": "high",
+  "strategic_note": "金蝶官方产品确认的头号漏洞模式(40例SQL注入)。lingee 是金蝶系,若复用 .kdsvc ServicesStub 查询/报表服务则可能存在同款。外参播种 candidate, 须对 lingee 实际代码本地 ≥2 次变体投影验证才晋升 active(防外部知识投毒)。",
+  "kb_ref": "inputs/external-feeds/kingdee-vulbox-src-2026-0606.md",
+  "kb_synced_at": "2026-06-06"
+}

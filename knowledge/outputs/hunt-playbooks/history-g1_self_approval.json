@@ -1,0 +1,37 @@
+{
+  "id": "history-g1_self_approval",
+  "title": "历史提炼: g1_self_approval 变体投影 (2 条历史 finding)",
+  "vuln_classes": [
+    "g1_self_approval"
+  ],
+  "applicable_target_types": [
+    "repo",
+    "web",
+    "repo+web"
+  ],
+  "applicable_tech_stack": [],
+  "severity_typical": "high",
+  "lifecycle": "active",
+  "provenance": "history-extraction",
+  "trust_level": "high",
+  "independent_verifications": 2,
+  "consecutive_misses": 0,
+  "evidence_findings": [
+    "find-8c1b8882bed2",
+    "find-077abb8bbb64"
+  ],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "grep_patterns": [],
+    "semantic_hint": "历史上在本目标发现过 2 条 g1_self_approval 类漏洞。 典型表现: [Strix·PoC验证通过] vul-011: Role 自我提权 + Role list IDOR (F-022); [Strix·PoC验证通过] vul-012: PublishReview 自审自批 (F-026) 变体投影方向: 在代码库中搜索同模式的其他位置(不止历史报告的那几处)。"
+  },
+  "strategic_note": "从 2 条历史 finding 自动提炼,覆盖 target: kdmanage-backend",
+  "extraction_meta": {
+    "source_finding_count": 2,
+    "source_targets": [
+      "kdmanage-backend"
+    ],
+    "extracted_at": "2026-06-01T18:01:51.046209"
+  }
+}

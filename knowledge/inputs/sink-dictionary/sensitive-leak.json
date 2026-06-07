@@ -1,0 +1,16 @@
+{
+  "vuln_class": "sensitive-leak",
+  "sinks": [
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletResponse",
+      "method": "sendError",
+      "signature": "(int,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "information-leak",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "sensitive-leak 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

@@ -1,0 +1,2086 @@
+{
+  "vuln_class": "path-traversal",
+  "sinks": [
+    {
+      "pkg": "android.os",
+      "class": "ParcelFileDescriptor",
+      "method": "open",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.fasterxml.jackson.databind",
+      "class": "ObjectMapper",
+      "method": "readValue",
+      "signature": "(File,Class)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.fasterxml.jackson.databind",
+      "class": "ObjectMapper",
+      "method": "writeValue",
+      "signature": "(File,Object)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.google.common.io",
+      "class": "Files",
+      "method": "asByteSink",
+      "signature": "(File,FileWriteMode[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.google.common.io",
+      "class": "Files",
+      "method": "asCharSink",
+      "signature": "(File,Charset,FileWriteMode[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.google.common.io",
+      "class": "Files",
+      "method": "newWriter",
+      "signature": "(File,Charset)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.google.common.io",
+      "class": "Files",
+      "method": "write",
+      "signature": "(byte[],File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.lifecycle",
+      "class": "Lifecycle",
+      "method": "rewriteHudsonWar",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.model",
+      "class": "UpdateCenter$UpdateCenterConfiguration",
+      "method": "install",
+      "signature": "(UpdateCenter$DownloadJob,File,File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.model",
+      "class": "UpdateCenter$UpdateCenterConfiguration",
+      "method": "install",
+      "signature": "(UpdateCenter$DownloadJob,File,File)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "tar",
+      "signature": "(OutputStream,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "unzipFrom",
+      "signature": "(InputStream)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyFrom",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyRecursiveTo",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyRecursiveTo",
+      "signature": "(DirScanner,FilePath,String,FilePath$TarCompression)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyRecursiveTo",
+      "signature": "(DirScanner,FilePath,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyRecursiveTo",
+      "signature": "(String,FilePath)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyRecursiveTo",
+      "signature": "(String,String,FilePath)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyTo",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyTo",
+      "signature": "(FilePath)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyToWithPermission",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "copyToWithPermission",
+      "signature": "(FilePath)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "exists",
+      "signature": "()",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "openInputStream",
+      "signature": "(File,OpenOption[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "read",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "read",
+      "signature": "(FilePath,OpenOption[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "readFromOffset",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "readToString",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "renameTo",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "renameTo",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "write",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "XmlFile",
+      "method": "XmlFile",
+      "signature": "(XStream,File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.scm",
+      "class": "SCM",
+      "method": "checkout",
+      "signature": "(AbstractBuild,Launcher,FilePath,BuildListener,File)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.scm",
+      "class": "SCM",
+      "method": "checkout",
+      "signature": "(Run,Launcher,FilePath,TaskListener,File,SCMRevisionState)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util.io",
+      "class": "ReopenableFileOutputStream",
+      "method": "ReopenableFileOutputStream",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util.io",
+      "class": "RewindableFileOutputStream",
+      "method": "RewindableFileOutputStream",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util.jna",
+      "class": "Kernel32",
+      "method": "MoveFileExA",
+      "signature": "(String,String,int)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util.jna",
+      "class": "Kernel32",
+      "method": "MoveFileExA",
+      "signature": "(String,String,int)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "AtomicFileWriter",
+      "method": "AtomicFileWriter",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "AtomicFileWriter",
+      "method": "AtomicFileWriter",
+      "signature": "(Path,Charset,boolean,boolean)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "AtomicFileWriter",
+      "method": "AtomicFileWriter",
+      "signature": "(Path,Charset)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "IOUtils",
+      "method": "mkdirs",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "StreamTaskListener",
+      "method": "StreamTaskListener",
+      "signature": "(File,boolean,Charset)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "TextFile",
+      "method": "delete",
+      "signature": "()",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "TextFile",
+      "method": "write",
+      "signature": "(String)",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "HttpResponses",
+      "method": "staticResource",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.ssl",
+      "class": "SslContextBuilder",
+      "method": "trustManager",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.ssl",
+      "class": "SslContextBuilder",
+      "method": "trustManager",
+      "signature": "(InputStream)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.util.internal",
+      "class": "PlatformDependent",
+      "method": "createTempFile",
+      "signature": "(String,String,File)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.undertow.server.handlers.resource",
+      "class": "PathResourceManager",
+      "method": "getResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.activation",
+      "class": "FileDataSource",
+      "method": "FileDataSource",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getResourceAsStream",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "createNewFile",
+      "signature": "()",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "createTempFile",
+      "signature": "(String,String,File)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "delete",
+      "signature": "()",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "deleteOnExit",
+      "signature": "()",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "mkdir",
+      "signature": "()",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "mkdirs",
+      "signature": "()",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "renameTo",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "renameTo",
+      "signature": "(File)",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "setExecutable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "setLastModified",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "setReadable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "setReadOnly",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "setWritable",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileOutputStream",
+      "method": "FileOutputStream",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileSystem",
+      "method": "createDirectory",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileWriter",
+      "method": "FileWriter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "PrintStream",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "PrintStream",
+      "signature": "(File,Charset)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "PrintStream",
+      "signature": "(File,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "PrintStream",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "PrintStream",
+      "signature": "(String,Charset)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "PrintStream",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "PrintWriter",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "PrintWriter",
+      "signature": "(File,Charset)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "PrintWriter",
+      "signature": "(File,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "PrintWriter",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "PrintWriter",
+      "signature": "(String,Charset)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "PrintWriter",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "RandomAccessFile",
+      "method": "RandomAccessFile",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ProcessBuilder",
+      "method": "redirectError",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ProcessBuilder",
+      "method": "redirectOutput",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.channels",
+      "class": "FileChannel",
+      "method": "open",
+      "signature": "(Path,OpenOption[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.channels",
+      "class": "FileChannel",
+      "method": "open",
+      "signature": "(Path,Set,FileAttribute[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "copy",
+      "signature": "(Path,Path,CopyOption[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "copy",
+      "signature": "(InputStream,Path,CopyOption[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createDirectories",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createDirectory",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createFile",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createLink",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createSymbolicLink",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createTempDirectory",
+      "signature": "(Path,String,FileAttribute[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createTempFile",
+      "signature": "(Path,String,String,FileAttribute[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "delete",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "deleteIfExists",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "move",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "move",
+      "signature": "(Path,Path,CopyOption[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "newBufferedWriter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "newOutputStream",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "write",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "writeString",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "FileSystems",
+      "method": "newFileSystem",
+      "signature": "(URI,Map)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "SecureDirectoryStream",
+      "method": "deleteDirectory",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "SecureDirectoryStream",
+      "method": "deleteFile",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "FileSystems",
+      "method": "getFileSystem",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.channels",
+      "class": "AsynchronousFileChannel",
+      "method": "open",
+      "signature": "(Path,OpenOption[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.channels",
+      "class": "AsynchronousFileChannel",
+      "method": "open",
+      "signature": "(Path,Set,ExecutorService,FileAttribute[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.logging",
+      "class": "FileHandler",
+      "method": "FileHandler",
+      "signature": "(String,boolean)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.logging",
+      "class": "FileHandler",
+      "method": "FileHandler",
+      "signature": "(String,int,int)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.zip",
+      "class": "ZipFile",
+      "method": "ZipFile",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.activation",
+      "class": "FileDataSource",
+      "method": "FileDataSource",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getResourceAsStream",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.imageio.stream",
+      "class": "FileImageOutputStream",
+      "method": "FileImageOutputStream",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.xml.transform.stream",
+      "class": "StreamResult",
+      "method": "StreamResult",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "kotlin.io",
+      "class": "FilesKt",
+      "method": "deleteRecursively",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.antlr.runtime",
+      "class": "ANTLRFileStream",
+      "method": "ANTLRFileStream",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "forceMkdir",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "moveDirectory",
+      "signature": "(File,File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "readFileToByteArray",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "copyInputStreamToFile",
+      "signature": "(InputStream,File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "copyToFile",
+      "signature": "(InputStream,File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "delete",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "deleteDirectory",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "deleteQuietly",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "forceDelete",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "forceDeleteOnExit",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "forceMkdirParent",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.common.classloader",
+      "class": "ClassLoaderUtils",
+      "method": "getResourceAsStream",
+      "signature": "(String,Class)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.common.jaxb",
+      "class": "JAXBUtils",
+      "method": "createFileCodeWriter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.configuration.jsse",
+      "class": "SSLUtils",
+      "method": "loadFile",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "FileUtils",
+      "method": "delete",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "FileUtils",
+      "method": "delete",
+      "signature": "(File,boolean)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "FileUtils",
+      "method": "mkdir",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "FileUtils",
+      "method": "readLines",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "FileUtils",
+      "method": "removeDir",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "ExtendedURIResolver",
+      "method": "resolve",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "URIResolver",
+      "method": "URIResolver",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "URIResolver",
+      "method": "URIResolver",
+      "signature": "(String,String,Class)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "URIResolver",
+      "method": "resolve",
+      "signature": "(String,String,Class)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.staxutils",
+      "class": "StaxUtils",
+      "method": "read",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "FileWriterUtil",
+      "signature": "(String,OutputStreamCreator)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "buildDir",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "getFileToWrite",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "getFileToWrite",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "getWriter",
+      "signature": "(File,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "getWriter",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "getWriter",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "getWriter",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.tools.util",
+      "class": "FileWriterUtil",
+      "method": "getWriter",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.fs",
+      "class": "FileSystem",
+      "method": "rename",
+      "signature": "(Path,Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.fs",
+      "class": "FileSystem",
+      "method": "rename",
+      "signature": "(Path,Path)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.fs.s3a",
+      "class": "WriteOperationHelper",
+      "method": "createPutObjectRequest",
+      "signature": "(String,File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.hive.ql.exec",
+      "class": "Utilities",
+      "method": "renameOrMoveFilesInParallel",
+      "signature": "(Configuration,FileSystem,Path,Path)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.hive.ql.metadata",
+      "class": "Hive",
+      "method": "copyFiles",
+      "signature": "(HiveConf,Path,Path,FileSystem,boolean,boolean,boolean,List,boolean,boolean,boolean,boolean)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.tools.ant.taskdefs",
+      "class": "Copy",
+      "method": "setTodir",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.tools.ant.taskdefs",
+      "class": "Copy",
+      "method": "setTofile",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.tools.ant.taskdefs",
+      "class": "Expand",
+      "method": "setDest",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.tools.ant.taskdefs",
+      "class": "Property",
+      "method": "setFile",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.tools.ant.taskdefs",
+      "class": "Property",
+      "method": "setResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.codehaus.cargo.container.installer",
+      "class": "ZipURLInstaller",
+      "method": "ZipURLInstaller",
+      "signature": "(URL,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.codehaus.cargo.container.installer",
+      "class": "ZipURLInstaller",
+      "method": "ZipURLInstaller",
+      "signature": "(URL,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.fusesource.leveldbjni",
+      "class": "JniDBFactory",
+      "method": "open",
+      "signature": "(File,Options)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jboss.vfs",
+      "class": "VirtualFile",
+      "method": "getChild",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveFile",
+      "signature": "(StaplerRequest,URL)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveFile",
+      "signature": "(StaplerRequest,URL,long)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveLocalizedFile",
+      "signature": "(StaplerRequest,URL)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveLocalizedFile",
+      "signature": "(StaplerRequest,URL,long)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveFile",
+      "signature": "(StaplerRequest,InputStream,long,long,long,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveFile",
+      "signature": "(StaplerRequest,InputStream,long,long,int,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveFile",
+      "signature": "(StaplerRequest,InputStream,long,long,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "serveFile",
+      "signature": "(StaplerRequest,InputStream,long,int,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.openjdk.jmh.runner.options",
+      "class": "ChainedOptionsBuilder",
+      "method": "result",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "Resource",
+      "method": "createRelative",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "ResourceLoader",
+      "method": "getResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "FileSystemResource",
+      "method": "FileSystemResource",
+      "signature": "(FileSystem,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "FileSystemResource",
+      "method": "FileSystemResource",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "FileSystemResource",
+      "method": "FileSystemResource",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "FileSystemResource",
+      "method": "FileSystemResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "FileUrlResource",
+      "method": "FileUrlResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "FileUrlResource",
+      "method": "FileUrlResource",
+      "signature": "(URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "PathResource",
+      "method": "PathResource",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "PathResource",
+      "method": "PathResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "PathResource",
+      "method": "PathResource",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "UrlResource",
+      "method": "UrlResource",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "UrlResource",
+      "method": "UrlResource",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "UrlResource",
+      "method": "UrlResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "UrlResource",
+      "method": "UrlResource",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "UrlResource",
+      "method": "UrlResource",
+      "signature": "(URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileSystemUtils",
+      "method": "copyRecursively",
+      "signature": "(Path,Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileSystemUtils",
+      "method": "copyRecursively",
+      "signature": "(Path,Path)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileSystemUtils",
+      "method": "deleteRecursively",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileSystemUtils",
+      "method": "deleteRecursively",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "ResourceUtils",
+      "method": "getFile",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileCopyUtils",
+      "method": "copyToByteArray",
+      "signature": "(File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileSystemUtils",
+      "method": "copyRecursively",
+      "signature": "(File,File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileCopyUtils",
+      "method": "copy",
+      "signature": "(byte[],File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.util",
+      "class": "FileCopyUtils",
+      "method": "copy",
+      "signature": "(File,File)",
+      "tainted_arg": "Argument[1]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "ResumableFileUpload",
+      "method": "serializeToFile",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "DownloadFileRequest$Builder",
+      "method": "destination",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "UploadFileRequest$Builder",
+      "method": "source",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "DownloadDirectoryRequest$Builder",
+      "method": "destination",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "ResumableFileDownload",
+      "method": "fromFile",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "ResumableFileDownload",
+      "method": "serializeToFile",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "ResumableFileUpload",
+      "method": "fromFile",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "software.amazon.awssdk.transfer.s3.model",
+      "class": "UploadDirectoryRequest$Builder",
+      "method": "source",
+      "signature": "(Path)",
+      "tainted_arg": "Argument[0]",
+      "kind": "path-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "path-traversal 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

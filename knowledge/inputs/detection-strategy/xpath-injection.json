@@ -1,0 +1,45 @@
+{
+  "vuln_class": "xpath-injection",
+  "type": "XPath Injection",
+  "cwe": "CWE-643",
+  "owasp": "A03:2021-Injection",
+  "severity_default": "high",
+  "principle": "用户输入拼接进 XPath 表达式, 注入改变查询逻辑。",
+  "exploitation": [
+    "' or '1'='1",
+    "提取整个 XML 文档"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "输入→XPath 求值 sink 注入类。",
+    "secondary": [
+      "regex"
+    ],
+    "secondary_reason": "regex 定位 XPath.evaluate/compile。",
+    "method_chain": [
+      "1. regex: sink-dict xpath-injection --grep",
+      "2. taint: 表达式是否含用户输入",
+      "3. barrier: 参数化 XPath → FP"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/xpath-injection.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "参数化 XPath 变量绑定",
+    "已转义"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "参数化 XPath 变量绑定 + 输入转义",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "kingdee-internal-baseline-v1",
+  "title": "金蝶 / 苍穹产品研发安全基线",
+  "version": "V1-1-0721",
+  "source": "企业内部 - 产品安全部",
+  "trust_level": "high",
+  "mandatory": true,
+  "control_level": "必选",
+  "applicable_to_kwork": true,
+  "applicability_reason": "Kwork 是金蝶旗下产品,必须满足全部研发安全基线要求",
+  "last_updated": "2024-07-21",
+  "description": "金蝶集团内部强制执行的产品研发安全基线,覆盖通用系统、安全功能、上传下载、API、三方件、数据、AI 七大安全分类共 76 项必选要求",
+  "categories_summary": {
+    "通用系统安全": 17,
+    "安全功能": 25,
+    "上传下载": 7,
+    "API安全": 1,
+    "三方件安全": 1,
+    "数据安全": 15,
+    "AI安全": 9
+  },
+  "affected_domains": ["APP", "IAM", "DATA", "AGENT", "INFRA", "SUPPLY", "GOV"],
+  "key_requirements_index": [
+    "KD-BL-GEN (通用系统安全 17 项)",
+    "KD-BL-FUNC (安全功能 25 项)",
+    "KD-BL-UPDOWN (上传下载 7 项)",
+    "KD-BL-API (API 安全 1 项)",
+    "KD-BL-COMP (三方件 1 项)",
+    "KD-BL-DATA (数据安全 15 项)",
+    "KD-BL-AI (AI 安全 9 项)"
+  ],
+  "supporting_artifacts": [
+    "01-特性风险预评估问卷 (8 个高风险判定)",
+    "02-安全需求识别问卷 (31 个识别问题)",
+    "03-产品研发安全汇总 (76 项必选要求)",
+    "附录-隐私合规 APP",
+    "附录-AI 安全问卷"
+  ]
+}

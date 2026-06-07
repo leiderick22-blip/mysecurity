@@ -1,0 +1,116 @@
+{
+  "vuln_class": "open-redirect",
+  "sinks": [
+    {
+      "pkg": "jakarta.ws.rs.core",
+      "class": "Response",
+      "method": "seeOther",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.core",
+      "class": "Response",
+      "method": "temporaryRedirect",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.awt",
+      "class": "Desktop",
+      "method": "browse",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.core",
+      "class": "Response",
+      "method": "seeOther",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.core",
+      "class": "Response",
+      "method": "temporaryRedirect",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.geogebra.web.full.main",
+      "class": "FileManager",
+      "method": "open",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "HttpResponses",
+      "method": "redirectTo",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "HttpResponses",
+      "method": "redirectTo",
+      "signature": "(int,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "sendRedirect2",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "sendRedirect",
+      "signature": "(int,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "sendRedirect",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "url-redirection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "open-redirect 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

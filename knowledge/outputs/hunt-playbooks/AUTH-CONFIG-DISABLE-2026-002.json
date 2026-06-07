@@ -1,0 +1,86 @@
+{
+  "id": "AUTH-CONFIG-DISABLE-2026-002",
+  "title": "鉴权可被配置关闭 (auth.enabled=false 类后门)",
+  "vuln_classes": [
+    "auth-bypass",
+    "config-vulnerability"
+  ],
+  "applicable_target_types": [
+    "repo+web",
+    "web",
+    "api"
+  ],
+  "applicable_tech_stack": [
+    "java-spring-boot",
+    "any-framework-with-config"
+  ],
+  "severity_typical": "high",
+  "cwe": [
+    "CWE-1188",
+    "CWE-732"
+  ],
+  "owasp_top10": [
+    "A05:2021-Security Misconfiguration"
+  ],
+  "detection": {
+    "static_indicators": [
+      "配置文件中含 auth.enabled / security.disabled / dev_mode 之类开关",
+      "if (config.auth_enabled) { ... } 这类条件鉴权",
+      "@ConditionalOnProperty(name='auth.enabled', havingValue='true', matchIfMissing=true) 上的 SecurityFilter",
+      "有 fallback 到 'allow all' 的逻辑分支"
+    ],
+    "dynamic_indicators": [
+      "扫描配置端点 /actuator/env, /api/config 看是否暴露开关",
+      "查 .yml/.properties 是否有 false 值",
+      "对照不同环境 (dev/test/uat/prod) 看响应差异"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. 静态找到所有 auth/security 开关变量",
+      "2. 跟踪每个开关的代码路径: 关闭后哪些端点能匿名",
+      "3. 对照实际部署的配置 (env vars / config map / yaml)",
+      "4. 如果发现 prod 也用了同套配置代码, 就是高危"
+    ],
+    "poc_template_ref": "hunt-poc-archive/auth-bypass/config-disable.md"
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "仅 dev profile 启用的不算 prod 漏洞",
+      "description": "@Profile('dev') 注解的代码 prod 不会加载, 除非配置错位"
+    },
+    {
+      "type": "false_negative",
+      "rule": "配置默认值很重要",
+      "description": "matchIfMissing=true 表示配置缺失时默认开启, 这种'安全'容易被覆盖"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "kdmanage-backend",
+      "finding_id": "vul-002",
+      "endpoint": "(配置触发的鉴权关闭)",
+      "verdict": "verified",
+      "discovered_at": "2026-05-29",
+      "severity": "high"
+    }
+  ],
+  "references": [
+    "https://cwe.mitre.org/data/definitions/1188.html"
+  ],
+  "added_at": "2026-05-29",
+  "validated_by": "kingdee security team",
+  "lifecycle": "active",
+  "independent_verifications": 2,
+  "consecutive_misses": 0,
+  "success_rate": 1.0,
+  "evidence_findings": [
+    "vul-002"
+  ],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "查找任何由环境变量/配置开关控制是否启用认证的 external/open 接口 (如 EXTERNAL_AUTH_ENABLED), 确认开关翻转后是否裸奔"
+  }
+}

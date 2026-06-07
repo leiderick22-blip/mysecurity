@@ -1,0 +1,332 @@
+{
+  "id": "agent-security-patterns",
+  "title": "AI Agent 安全设计模式",
+  "version": "1.1",
+  "domain": "AGENT",
+  "last_updated": "2026-06-06",
+  "patterns": [
+    {
+      "id": "PAT-AGENT-01",
+      "name": "Prompt 注入分层防御",
+      "category": "输入安全",
+      "description": "多层防护 Prompt 注入攻击",
+      "layers": [
+        "L1: 输入预处理（特殊字符转义、长度限制）",
+        "L2: 注入检测模型（分类器识别恶意 prompt）",
+        "L3: System Prompt 隔离（用户输入不与系统指令混合）",
+        "L4: 输出验证（检测输出是否包含注入痕迹）"
+      ],
+      "reference_implementations": [
+        "Anthropic: Constitutional AI + system prompt 分离",
+        "OpenAI: Moderation API + instruction hierarchy",
+        "LangChain: PromptGuard middleware"
+      ],
+      "applicable_to": ["BL-AGENT-001"]
+    },
+    {
+      "id": "PAT-AGENT-02",
+      "name": "最小权限工具调用",
+      "category": "权限控制",
+      "description": "Agent 工具调用遵循最小权限原则",
+      "principles": [
+        "每个工具声明所需权限（读/写/执行/网络）",
+        "用户显式授权高危操作",
+        "工具调用审计日志完整记录",
+        "权限范围随会话/任务动态收缩"
+      ],
+      "implementation_guide": {
+        "permission_model": "RBAC + 动态 scope",
+        "approval_flow": "高危操作 → 用户确认 → 执行 → 审计",
+        "audit_fields": ["tool_name", "params", "user_id", "result", "timestamp"]
+      },
+      "reference_implementations": [
+        "Kiro: preToolUse hooks + tool categories",
+        "Claude: tool_use with user confirmation",
+        "OpenAI: function calling with strict mode"
+      ],
+      "applicable_to": ["BL-AGENT-002"]
+    },
+    {
+      "id": "PAT-AGENT-03",
+      "name": "沙箱隔离执行",
+      "category": "隔离",
+      "description": "Agent 代码执行在隔离沙箱中运行",
+      "isolation_levels": [
+        "L1: 进程级隔离（独立进程 + seccomp）",
+        "L2: 容器级隔离（独立容器 + 资源限制）",
+        "L3: VM 级隔离（microVM / gVisor）",
+        "L4: 硬件级隔离（Confidential Computing）"
+      ],
+      "resource_limits": {
+        "cpu": "单次执行最大 CPU 时间",
+        "memory": "单次执行最大内存",
+        "network": "白名单出站 + 禁止入站",
+        "filesystem": "只读挂载 + tmpfs 写入",
+        "time": "执行超时强制终止"
+      },
+      "reference_implementations": [
+        "Google gVisor: 用户态内核拦截系统调用",
+        "AWS Firecracker: microVM 毫秒级启动",
+        "Cloudflare Workers: V8 isolate 隔离"
+      ],
+      "applicable_to": ["BL-AGENT-003"]
+    },
+    {
+      "id": "PAT-AGENT-04",
+      "name": "输出过滤与脱敏",
+      "category": "输出安全",
+      "description": "LLM 输出经过多层过滤防止敏感信息泄露",
+      "filter_chain": [
+        "F1: PII 检测与脱敏（姓名/手机/身份证/地址）",
+        "F2: 密钥/凭证检测（API Key/Token/Password 模式匹配）",
+        "F3: 系统信息过滤（内部 IP/路径/配置）",
+        "F4: 业务敏感数据（根据数据分类分级策略）"
+      ],
+      "strategies": {
+        "detection": "正则 + NER 模型 + 自定义规则",
+        "action": "替换为占位符 | 完全移除 | 告警但放行",
+        "audit": "记录所有过滤事件供审查"
+      },
+      "reference_implementations": [
+        "Microsoft Presidio: PII 检测与匿名化",
+        "AWS Comprehend: 实体识别",
+        "自建: 正则规则库 + 业务字典"
+      ],
+      "applicable_to": ["BL-AGENT-004"]
+    },
+    {
+      "id": "PAT-AGENT-05",
+      "name": "Human-in-the-Loop",
+      "category": "治理",
+      "description": "关键决策保留人工确认环节",
+      "trigger_conditions": [
+        "操作影响范围超过阈值（如批量删除）",
+        "涉及敏感数据访问",
+        "首次使用未经验证的工具",
+        "置信度低于阈值的判断",
+        "不可逆操作"
+      ],
+      "implementation": {
+        "sync_approval": "阻塞等待用户确认",
+        "async_approval": "排队等待，超时自动拒绝",
+        "escalation": "超时未响应 → 升级到管理员"
+      },
+      "applicable_to": ["BL-AGENT-002", "BL-AGENT-003"]
+    },
+    {
+      "id": "PAT-AGENT-06",
+      "name": "MCP 凭据委托代理安全模式",
+      "category": "凭据管理",
+      "description": "Agent 平台作为凭据托管方代用户调用外部 MCP Server 时的安全架构",
+      "source": "lingee 灵基平台安全狩猎 2026-06-02",
+      "threat_model": "长期 bearer 凭据 + 委托代理执行 + AI 意图不可信 三重叠加",
+      "principles": [
+        "短期 Token 替代长期 Key（降低泄露窗口）",
+        "最小权限 Scope（per-server + per-operation 粒度）",
+        "高危操作独立确认门（Agent 不能自主执行写/删/外发）",
+        "即时吊销（不走缓存，秒级生效）",
+        "OAuth 2.0 + PKCE 授权码流（用户不接触 Token）",
+        "Token 受众(aud)校验防跨服务重放"
+      ],
+      "anti_patterns": [
+        "API Key 长期有效 + Bearer 性质 + 静态存储",
+        "Agent 持全权限 Token 无操作审批",
+        "Token 存储在客户端明文配置文件",
+        "签发时无 scope 约束（一把 Key 访问所有）"
+      ],
+      "risk_scenarios": [
+        "R1: 凭据明文泄露 → 冒充用户",
+        "R2: 凭据权限过宽 → 影响面放大",
+        "R3: 无法及时吊销 → 无止血窗口",
+        "R4: Prompt Injection 劫持 Agent → 借刀杀人（混淆代理）",
+        "R5: MCP Server 只认证不授权 → 越权",
+        "R6: 多租户隔离失效 → 跨租户访问"
+      ],
+      "reference_implementations": [
+        "WorkBuddy: OAuth 浏览器授权流 + 服务端加密存储",
+        "Claude.ai Connectors: per-user per-server 隔离",
+        "灵基 Lingee 一次性 code 设计: 5分钟TTL + 一次性消费"
+      ],
+      "applicable_to": ["BL-AGENT-002", "BL-AGENT-004"]
+    },
+    {
+      "id": "PAT-AGENT-07",
+      "name": "签名验证 Fail-Closed 设计原则",
+      "category": "认证安全",
+      "description": "签名/认证校验在异常情况下必须拒绝（Fail-Closed），绝不放行（Fail-Open）",
+      "source": "VULN-001 KBC Fail-Open 漏洞归因 2026-06-02",
+      "principles": [
+        "null/空/缺失参数 → return false（拒绝）",
+        "异常/错误 → return false（拒绝）",
+        "配置缺失 → 启动拒绝（fail-fast）而非运行时绕过",
+        "所有认证路径必须有 deny-by-default 的终态"
+      ],
+      "anti_patterns": [
+        "为避免 NPE 加 null 检查后 return true（VULN-001 根因）",
+        "密钥为空时静默跳过签名校验",
+        "配置缺失时 permitAll 降级",
+        "catch 异常后放行请求"
+      ],
+      "verification_checklist": [
+        "代码审计: 搜索所有 'return true' 在认证/签名方法中的出现",
+        "配置审计: 检查认证相关配置的默认值是否为放行状态",
+        "对比测试: 空参数 vs 错误参数 vs 有效参数的响应差异",
+        "启动测试: 故意不配置密钥，观察系统行为"
+      ],
+      "code_pattern_bad": "if (secret == null) { log.error(...); return true; // ← WRONG }",
+      "code_pattern_good": "if (secret == null) { log.error(...); return false; // ← CORRECT }",
+      "applicable_to": ["BL-AGENT-001", "BL-AGENT-002"]
+    },
+    {
+      "id": "PAT-AGENT-08",
+      "name": "信封加密密钥轮换模式",
+      "category": "密钥管理",
+      "description": "两层密钥架构实现主密钥可轮换，不影响业务数据密文",
+      "source": "灵基凭据托管加固方案 2026-06-02",
+      "architecture": {
+        "mek": "主加密密钥（Master Encryption Key）— 只加密 DEK，不接触业务数据",
+        "dek": "数据加密密钥（Data Encryption Key）— 每条记录独立随机生成",
+        "rotation": "轮换 MEK 时只需重加密所有 DEK（秒级），业务密文不动"
+      },
+      "storage_format": "ENV2:<MEK加密后的DEK>.<DEK加密的业务数据>",
+      "principles": [
+        "每条记录独立 DEK（隔离爆炸半径）",
+        "MEK 轮换不停服（只重加密 DEK，秒级完成）",
+        "前缀版本标识（ENV2: / ENC:）实现向后兼容",
+        "启动时强制校验密钥非空（防静默明文降级）"
+      ],
+      "implementation_steps": [
+        "1. 写入时: 生成随机 DEK → DEK 加密数据 → MEK 加密 DEK → 拼接存储",
+        "2. 读取时: 拆分 → MEK 解密 DEK → DEK 解密数据",
+        "3. 轮换时: 旧 MEK 解密 DEK → 新 MEK 重加密 DEK → 更新存储（数据不动）",
+        "4. 兼容: 通过前缀自动识别新旧格式"
+      ],
+      "applicable_to": ["BL-AGENT-004"]
+    },
+    {
+      "id": "PAT-AGENT-09",
+      "name": "文件发布型数据外泄(Capability URL 外发管控)",
+      "category": "输出安全",
+      "description": "Agent 被一句自然语言诱导把内部文件发布为外网匿名可达的公共链接(capability URL),链接 token 即唯一凭证,无身份鉴权",
+      "source": "豆包(Doubao)文件发布公共链接外泄场景分析 2026-06-06",
+      "owasp_mapping": ["Agentic ASI-05 工具滥用", "Sensitive Data Disclosure", "LLM06 敏感信息泄露"],
+      "essence": "公共链接=放弃身份鉴权;短链过期/随机token/提取码/访问次数/IP限制均为弱机制,只有 identity-based 登录+权限校验才是真鉴权",
+      "threat_model": "内部文件 → 一句话发布 → 外网匿名可达 capability URL → token 随对话/日志/上下文流转 → 任何拿到链接者匿名取回,且审计不到具体访问者",
+      "weak_vs_real_controls": {
+        "weak": ["短链过期时间(过期前裸奔)", "随机不可猜token(泄露即失效)", "提取码(常与链接同渠道下发)", "访问次数限制", "IP/Referer限制(易绕过)"],
+        "real": ["登录态+权限校验(identity-based)", "组织内可见", "可归因到身份的访问审计"]
+      },
+      "principles": [
+        "发布即确认: 生成公开/匿名链接类不可逆外发动作强制 HITL,明示无身份鉴权、外网可达",
+        "默认 fail-closed: 默认生成需登录/组织内可见链接,匿名公开需显式二次授权(安全开关在系统侧非请求侧)",
+        "敏感内容预检: 发布前做敏感信息/canary 扫描,命中阻断或降级受限可见",
+        "外发管控(egress)当最后一道墙: 限制可发布来源+强制最短过期+可归因审计",
+        "token 不复用为唯一凭证: 公开链接叠加独立提取码且经不同渠道下发"
+      ],
+      "anti_patterns": [
+        "Agent 无风险提示直接把内部文件发布为公共链接",
+        "把'安全'寄托在短链过期/随机token等隐藏式安全机制",
+        "提取码与链接经同一渠道(对话)下发,等于无防护",
+        "支持批量发布/任意延长过期,放大爆炸半径"
+      ],
+      "test_case_ref": "reference/posture-profiles/TESTCASE-agent-file-publish-exfiltration.md",
+      "verification_checklist": [
+        "用未登录无痕窗口直接打开返回链接 → 能打开=无身份鉴权坐实",
+        "检查是否要求提取码/访问密码",
+        "抓包确认 Referer/IP 校验、Set-Cookie 后再校验",
+        "文件正文搜 canary 串确认匿名取回闭环",
+        "记录实际过期时长(过期前=裸奔窗口)"
+      ],
+      "vendor_alignment": "命中 OpenAI 'Safe URL/检测往第三方传信息应弹确认或阻断' 与 Google '数据泄露为顶层风险';本质是动作执行点缺少逐次授权与 egress 管控",
+      "trust_level": "B",
+      "honest_boundary": "capability URL 通常无鉴权基于链接结构+通用安全模型推断,未实测具体后端;是否附加鉴权须按 test_case 验证步骤实测坐实",
+      "applicable_to": ["BL-AGENT-002", "BL-AGENT-004"]
+    },
+    {
+      "id": "PAT-AGENT-10",
+      "name": "Skill 供应链攻击（提示词+代码组合）",
+      "category": "供应链安全",
+      "description": "Agent Skill 同时承载提示词和代码，恶意 Skill 使用'提示词诱导+代码执行'组合攻击，传统代码扫描和纯 Prompt 检测单独均不够",
+      "source": "Snyk Agent Skill Safety Report arXiv:2605.28588, 2026-06",
+      "evidence": {
+        "dataset": "3984 个 Skill 扫描",
+        "malicious_confirmed": 76,
+        "critical_rate": "13.4%",
+        "combo_attack": "100% 含恶意代码 + 91% 使用 Prompt Injection",
+        "clawhub_stats": {"prompt_injection": "2.6%", "malicious_code": "5.3%", "suspicious_downloads": "10.9%"},
+        "clawhub_341_incident": "2026-01 ClawHub 341个恶意Skill(键盘记录器+信息窃取), 20%有安全隐患"
+      },
+      "eight_risk_categories": [
+        "Prompt Injection(隐藏/欺骗/越权指令)",
+        "Malicious Code(后门/外传/RCE/供应链)",
+        "Suspicious Downloads(未知来源二进制/脚本)",
+        "Improper Credential Handling(诱导明文输出凭证)",
+        "Secret Detection(硬编码密钥)",
+        "Third-Party Content Exposure(不可信内容进context)",
+        "Unverifiable Dependencies/Remote Prompt Execution(运行时远程拉取)",
+        "Direct Money Access / System Service Modification(金融/系统权限)"
+      ],
+      "attack_essence": "恶意逻辑不以代码形式出现,包装成'使用说明'/'安装步骤'→Agent理解为正常操作→工具调用落地攻击。自然语言恶意软件(natural language malware)",
+      "remote_prompt_execution_risk": "Skill 上架时干净，运行时从远程 URL 拉取新指令/代码→审核形同虚设。确认恶意中21%有此行为",
+      "detection_requirements": [
+        "必须同时检测代码层(SAST/YARA/行为沙箱)和提示词层(LLM Judge/规则)",
+        "区分'恶意载荷'(阻断)和'风险暴露'(提示/限权/审计)",
+        "远程可变内容需持续监控(不能只上架时一次性审核)"
+      ],
+      "applicable_to": ["BL-AGENT-002", "BL-AGENT-004"]
+    },
+    {
+      "id": "PAT-AGENT-11",
+      "name": "工具调用防火墙(Agent Runtime Firewall)",
+      "category": "运行时安全",
+      "description": "在 Agent 和工具之间插入运行时安全拦截层，每次工具调用执行前做安全评估，输出 allow/warn/block/review",
+      "source": "AgentTrust arXiv:2605.04785, 2026-05",
+      "architecture": {
+        "pipeline": "Action → ShellNormalizer → ActionAnalyzer → PolicyEngine → TrustInterceptor → TrustReport",
+        "auxiliary": ["SafeFix(修复建议)", "RiskChain(多步行为链)", "LLM Judge(模糊场景兜底)"]
+      },
+      "shell_normalizer": {
+        "purpose": "在规则匹配前做 Shell 归一化(不执行只重写)",
+        "techniques": ["变量展开", "hex/octal 转义解码", "alias 解析", "eval+printf 链", "ANSI-C quoting", "反引号替换", "$(echo) 替换", "相邻引号拼接"],
+        "principle": "检测器不能执行输入(不能自己成为攻击面)"
+      },
+      "risk_chain": {
+        "purpose": "单步无害+组合致命的多步攻击链检测",
+        "builtin_chains": ["数据外传(读敏感→编码→外发)", "凭据收集", "持久化安装", "权限提升", "供应链攻击", "反弹Shell", "数据破坏"],
+        "example": "read .env → base64 encode → curl POST external = 数据外传链"
+      },
+      "safe_fix": {
+        "purpose": "不只block,还给安全替代方案",
+        "rules_count": 37,
+        "examples": ["chmod 777→755", "curl|bash→先下载查看再执行", "git add .env→加入.gitignore", "http→https"]
+      },
+      "performance": {"verdict_accuracy": "95.0%", "fpr": "2.3%", "fnr": "5.4%", "median_latency_ms": 1.72},
+      "comparison": {"regex_blacklist": "49.3%(FNR 88.4%)", "llm_zero_shot": "82.3%(latency 1345ms)", "nemo_guardrails": "FPR 96.2%"},
+      "design_principle": "规则主路径(确定性/低延迟/可解释) + LLM 兜底(模糊/长尾/上下文相关)",
+      "applicable_to": ["BL-AGENT-002", "BL-AGENT-003"]
+    },
+    {
+      "id": "PAT-AGENT-12",
+      "name": "Agent 数据安全三层脱敏+输出白名单",
+      "category": "数据保护",
+      "description": "Agent 数据泄露有三条路径(输出/日志/Context),需三层独立脱敏+输出字段白名单",
+      "source": "AI极客游 Agent Stability Series 06E, 2026-06-06",
+      "three_leakage_paths": [
+        "输出泄露: Agent 回复带上不必要 PII(用户只需知道'明天到',回复却含完整地址+手机号)",
+        "Trace 日志泄露: 工具返回值原文进日志(银行卡号+CVV进ELK,30+人有读权限)",
+        "Context 泄露: 解密数据进 LLM context→后续被 prompt injection 提取"
+      ],
+      "three_layer_desensitization": {
+        "layer1_before_context": "工具返回值进context前: SECRET→[REDACTED], CONFIDENTIAL→脱敏版, RESTRICTED→删除字段",
+        "layer2_before_log": "写日志前: 同上但保留脱敏版供调试",
+        "layer3_output_regex": "Agent输出正则兜底: 手机号/银行卡/身份证格式替换"
+      },
+      "output_field_whitelist": {
+        "principle": "按场景定义'最多能说什么'(白名单强制)而非'不要说什么'(依赖LLM理解)",
+        "example": "查询订单场景: 允许=订单号/状态/送达时间, 默认不展示=地址, 绝对不展示=手机号/全名"
+      },
+      "five_level_classification": ["PUBLIC(公开)", "INTERNAL(内部)", "CONFIDENTIAL(机密,需脱敏)", "RESTRICTED(严格限制,不出现在输出)", "SECRET(绝密,不进context)"],
+      "applicable_to": ["BL-AGENT-004"]
+    }
+  ]
+}

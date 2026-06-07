@@ -1,0 +1,13 @@
+{
+  "id": "xbow-——-自主渗透登顶-hackerone(纯黑盒规模化)",
+  "name": "XBOW —— 自主渗透登顶 HackerOne(纯黑盒规模化)",
+  "vuln_class": "xbow-——-自主渗透登顶-hackerone(纯黑盒规模化)",
+  "lifecycle": "candidate",
+  "provenance": "external-kb",
+  "trust_level": "medium",
+  "strategic_note": "来自 pentest-agent-schools frontier-milestones, 待本地验证",
+  "kb_ref": "international/frontier-milestones.md#XBOW —— 自主渗透登顶 HackerOne(纯黑盒规模化)",
+  "independent_verifications": 0,
+  "consecutive_misses": 0,
+  "evidence_findings": []
+}

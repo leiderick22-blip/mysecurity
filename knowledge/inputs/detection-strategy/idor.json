@@ -1,0 +1,49 @@
+{
+  "vuln_class": "idor",
+  "type": "IDOR / Broken Object Level Authz",
+  "cwe": "CWE-639",
+  "owasp": "A01:2021-Broken Access Control",
+  "severity_default": "high",
+  "principle": "对象 ID 直接来自请求参数, 服务端未校验该对象归属当前用户/租户, 越权访问他人数据。",
+  "exploitation": [
+    "改 ?id=N 遍历他人资源",
+    "改 path /users/{id} 越权",
+    "跨租户: 改 tenantId 读别家数据",
+    "批量遍历拖库"
+  ],
+  "detection": {
+    "primary": "structural",
+    "primary_reason": "IDOR 是'缺失归属校验'的逻辑缺陷 — 没有数据流污染特征, 污点分析抓不到; 要看代码结构: findById(reqId) 后有没有 ownerCheck/tenantFilter。",
+    "secondary": [
+      "dataflow"
+    ],
+    "secondary_reason": "dataflow 辅助看 reqId 是否直接进 DAO 查询而无中间归属校验。",
+    "method_chain": [
+      "1. structural: grep findById/getById/selectById, 看其 ID 参数是否来自 @PathVariable/@RequestParam",
+      "2. 语义判断(LOGIC 脑): 该查询有没有 WHERE tenant_id=currentTenant / ownerId=currentUser 约束",
+      "3. 动态验证: 用低权账号访问他人资源 ID (超管校准: 超管能访问≠越权)"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/idor.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "超管账号能访问是预期(超管校准)",
+    "查询已带 tenant_id/owner 过滤",
+    "ID 是当前用户自己的"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "服务端对象级授权(归属/租户校验)+ 强制 WHERE owner/tenant 约束",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "IDOR/越权属于业务逻辑授权缺陷, ATT&CK 无对应漏洞子类。"
+  }
+}

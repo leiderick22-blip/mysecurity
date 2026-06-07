@@ -1,0 +1,66 @@
+{
+  "_doc": "三个较低频机制的本质链模型,合并一个文件。各自遵循 essence-chain 五步配方。",
+  "version": "1.0",
+  "updated_at": "2026-06-01",
+  "method": "essence-chain (见 README-essence-chain-method.md)",
+
+  "models": [
+    {
+      "model_id": "ratelimit-model",
+      "title": "限流本质链 — 资源消耗受控",
+      "core_principle": "限流的本质是'按某个标识把资源消耗计入配额'。不变量:同一主体的消耗被正确累加并卡上限。最致命的失效不在'有没有限流',而在'按什么 key 计数'(根)——如果计数 key 可被攻击者伪造或绕过(换IP/换token/分布式),限流形同虚设。",
+      "invariant": "使每个主体的资源消耗被正确归集到一个不可伪造的标识上,并在超限时拒绝。",
+      "essence_chain": {
+        "links": [
+          {"stage": 1, "name": "计数标识 (Identity Key) — 根", "essence": "按什么维度计数?", "question": "计数 key 能否被攻击者伪造/轮换绕过(换IP/多账号/伪造header)?key 是否稳定且不可伪造?", "failures": ["按可伪造的IP/header计数", "按token计数但可批量申请token", "无全局视图(每节点独立计数,分布式绕过)"]},
+          {"stage": 2, "name": "计数存储 (Counter Store)", "essence": "计数存哪、怎么累加", "question": "计数是否原子(并发下准确)?是否有竞态多扣漏扣?", "failures": ["并发竞态计数不准", "计数可重置绕过"]},
+          {"stage": 3, "name": "阈值判定 (Threshold)", "essence": "上限是多少、怎么判", "question": "阈值是否合理?窗口算法是否可被突发绕过(固定窗口边界)?", "failures": ["阈值过松", "固定窗口边界突发", "无阶梯/无熔断"]},
+          {"stage": 4, "name": "超限动作 (Action) + fail模式", "essence": "超限后怎么做、限流组件故障时怎么办", "question": "限流组件不可用时 fail-open(放行)还是 fail-closed(拒绝)?", "failures": ["fail-open(限流挂了全放行)", "超限只记录不拦截"]}
+        ]
+      },
+      "scenarios": {"instances": [
+        {"id": "RL-login", "name": "登录爆破限流", "root_focus": "按账号还是按IP(IP可换)", "key_failures": ["仅按IP可换IP绕过", "无账号级锁定"]},
+        {"id": "RL-api", "name": "API限流", "root_focus": "计数key可否伪造", "key_failures": ["按可伪造header", "分布式无全局计数"]},
+        {"id": "RL-llm-cost", "name": "LLM调用/成本限流", "root_focus": "按租户计数+成本上限", "key_failures": ["无成本上限(R5.9缺口)", "可绕过配额"]}
+      ]}
+    },
+    {
+      "model_id": "audit-trail-model",
+      "title": "审计本质链 — 行为可追溯不可抵赖",
+      "core_principle": "审计的本质是'让行为留下不可篡改的痕迹'。不变量:关键行为都被记录,且记录不可被行为者篡改/删除。最致命的失效不在'有没有日志',而在'记录的完整性根'(能否篡改/删除/绕过记录)和'覆盖完整性'(关键行为有没有漏记)。攻击者第一件事就是清痕迹。",
+      "invariant": "使关键安全行为产生不可被行为者篡改或删除的可追溯记录。",
+      "essence_chain": {
+        "links": [
+          {"stage": 1, "name": "记录点覆盖 (Coverage) — 源头", "essence": "哪些行为被记录", "question": "所有安全关键行为(登录/提权/越权尝试/敏感操作/配置变更)都记了吗?有没有漏记的路径?", "failures": ["关键行为漏记", "失败/被拒行为不记(只记成功)", "绕过主流程的操作不经过记录点"]},
+          {"stage": 2, "name": "记录内容 (Content)", "essence": "记了什么", "question": "记录是否含足够上下文(谁/何时/做了什么/从哪/结果)?是否记了敏感信息(凭据进日志)?", "failures": ["上下文不足无法追溯", "敏感信息进日志(凭据泄露)", "可被日志注入污染(log forging)"]},
+          {"stage": 3, "name": "完整性 (Integrity) — 根", "essence": "记录能否被篡改/删除", "question": "行为者能否删改自己的审计记录?日志是否append-only/异地/签名?", "failures": ["行为者可删改日志", "本地可清空", "无完整性保护(可篡改)"]},
+          {"stage": 4, "name": "留存与可用 (Retention)", "essence": "记录留多久、查得到吗", "question": "留存周期是否满足合规?需要时查得到吗?", "failures": ["留存过短", "无法检索", "日志注入导致解析失效"]}
+        ]
+      },
+      "scenarios": {"instances": [
+        {"id": "AUD-authn", "name": "认证审计", "root_focus": "登录/登出/失败都记+不可删", "key_failures": ["只记成功不记失败", "可删"]},
+        {"id": "AUD-authz", "name": "授权/越权审计", "root_focus": "越权尝试是否留痕", "key_failures": ["越权尝试不记", "敏感操作无审计"]},
+        {"id": "AUD-admin", "name": "管理操作审计", "root_focus": "配置变更/提权可追溯不可抵赖", "key_failures": ["管理员可清日志", "提权无记录"]}
+      ]}
+    },
+    {
+      "model_id": "content-filter-model",
+      "title": "内容过滤本质链 — 危险内容不通过",
+      "core_principle": "内容过滤的本质是'判定内容危险性并阻断'。不变量:危险内容不能通过。最致命的失效不在'判得准不准',而在'判定的覆盖'(所有入口都过滤吗)和'fail模式'(过滤组件故障/超时时 fail-open 还是 fail-closed)。攻击者会找没过滤的入口,或让过滤超时 fail-open。",
+      "invariant": "使所有进出的内容都经过危险性判定,危险内容被阻断,且判定不可被绕过。",
+      "essence_chain": {
+        "links": [
+          {"stage": 1, "name": "拦截覆盖 (Coverage) — 源头", "essence": "哪些入口/出口被过滤", "question": "所有内容入口(用户输入/上传/工具返回/LLM输出)都经过过滤吗?有没有绕过过滤的旁路?", "failures": ["某入口漏过滤", "旁路绕过", "过滤可被配置整体关闭(KWORK_SECURITY_ENABLED=false)"]},
+          {"stage": 2, "name": "判定引擎 (Decision)", "essence": "怎么判危险", "question": "判定基于黑名单(可绕)还是语义?能否编码/变形/拆分绕过?", "failures": ["黑名单不全", "编码/变形绕过", "拆分绕过", "判定根可被对抗样本欺骗"]},
+          {"stage": 3, "name": "fail模式 (Fail Behavior) — 根", "essence": "判定组件故障/超时时怎么办", "question": "外部审计API超时/不可达时 fail-open(放行)还是 fail-closed(拒绝)?能否被诱导故障?", "failures": ["fail-open(超时即放行,可被slow-loris诱导)", "判定不可用时默认通过"]},
+          {"stage": 4, "name": "阻断动作 (Action)", "essence": "判危险后怎么做", "question": "是阻断还是仅告警?阻断是否彻底?", "failures": ["仅告警不阻断", "阻断可绕过"]}
+        ]
+      },
+      "scenarios": {"instances": [
+        {"id": "CF-input", "name": "输入内容过滤", "root_focus": "所有输入入口覆盖+fail模式", "key_failures": ["入口漏过滤", "fail-open"]},
+        {"id": "CF-llm-io", "name": "LLM输入输出过滤", "root_focus": "prompt注入/有害输出+工具返回", "key_failures": ["工具返回不过滤", "输出不过滤", "security-pipeline默认关"]},
+        {"id": "CF-upload", "name": "上传内容过滤", "root_focus": "文件类型/内容/恶意载荷", "key_failures": ["仅校验扩展名", "未扫恶意内容"]}
+      ]}
+    }
+  ]
+}

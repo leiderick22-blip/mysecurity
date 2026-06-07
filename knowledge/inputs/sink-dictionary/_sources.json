@@ -1,0 +1,3237 @@
+{
+  "vuln_class": "_sources",
+  "sources": [
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "call",
+      "out": "Parameter[0..3]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "delete",
+      "out": "Parameter[0..1]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "getType",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "insert",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "openAssetFile",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "openFile",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "openTypedAssetFile",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "query",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentInterface",
+      "method": "update",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "call",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "call",
+      "out": "Parameter[0..3]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "delete",
+      "out": "Parameter[0..1]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "delete",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "getType",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "insert",
+      "out": "Parameter[0..1]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "insert",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "openAssetFile",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "openAssetFile",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "openFile",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "openFile",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "openTypedAssetFile",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "openTypedAssetFile",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "query",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "query",
+      "out": "Parameter[0..4]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "query",
+      "out": "Parameter[0..4]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "update",
+      "out": "Parameter[0..2]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "update",
+      "out": "Parameter[0..3]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "Context",
+      "method": "getExternalCacheDir",
+      "out": "ReturnValue",
+      "kind": "android-external-storage-dir",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "Context",
+      "method": "getExternalCacheDirs",
+      "out": "ReturnValue",
+      "kind": "android-external-storage-dir",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "Context",
+      "method": "getExternalFilesDir",
+      "out": "ReturnValue",
+      "kind": "android-external-storage-dir",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "Context",
+      "method": "getExternalFilesDirs",
+      "out": "ReturnValue",
+      "kind": "android-external-storage-dir",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.os",
+      "class": "Environment",
+      "method": "getExternalStorageDirectory",
+      "out": "ReturnValue",
+      "kind": "android-external-storage-dir",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.os",
+      "class": "Environment",
+      "method": "getExternalStoragePublicDirectory",
+      "out": "ReturnValue",
+      "kind": "android-external-storage-dir",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeBooleanValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeCount",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeFloatValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeIntValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeListValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeNameResource",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeNamespace",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeResourceValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeUnsignedIntValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getAttributeValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getClassAttribute",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getIdAttribute",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getIdAttributeResourceValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getPositionDescription",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.util",
+      "class": "AttributeSet",
+      "method": "getStyleAttribute",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.webkit",
+      "class": "WebView",
+      "method": "getOriginalUrl",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.webkit",
+      "class": "WebView",
+      "method": "getUrl",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.widget",
+      "class": "EditText",
+      "method": "getText",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "androidx.slice",
+      "class": "SliceProvider",
+      "method": "onBindSlice",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "androidx.slice",
+      "class": "SliceProvider",
+      "method": "onCreatePermissionRequest",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "androidx.slice",
+      "class": "SliceProvider",
+      "method": "onMapIntentToUri",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "androidx.slice",
+      "class": "SliceProvider",
+      "method": "onSlicePinned",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "androidx.slice",
+      "class": "SliceProvider",
+      "method": "onSliceUnpinned",
+      "out": "Parameter[0]",
+      "kind": "contentprovider",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client.impl",
+      "class": "Frame",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client.impl",
+      "class": "Frame",
+      "method": "getPayload",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client.impl",
+      "class": "FrameHandler",
+      "method": "readFrame",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "Command",
+      "method": "getContentBody",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "Command",
+      "method": "getContentHeader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "Consumer",
+      "method": "handleDelivery",
+      "out": "Parameter[3]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "QueueingConsumer",
+      "method": "nextDelivery",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcClient",
+      "method": "doCall",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcClient",
+      "method": "mapCall",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcClient",
+      "method": "primitiveCall",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcClient",
+      "method": "responseCall",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcClient",
+      "method": "stringCall",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "handleCall",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "handleCall",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "handleCall",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "handleCast",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "handleCast",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "handleCast",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "postprocessReplyProperties",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "RpcServer",
+      "method": "preprocessReplyProperties",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.rabbitmq.client",
+      "class": "StringRpcServer",
+      "method": "handleStringCall",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.model",
+      "class": "Descriptor",
+      "method": "configure",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.model",
+      "class": "Descriptor",
+      "method": "newInstance",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "newInputStreamDenyingSymlinkAsNeeded",
+      "out": "ReturnValue",
+      "kind": "file",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "openInputStream",
+      "out": "ReturnValue",
+      "kind": "file",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "read",
+      "out": "ReturnValue",
+      "kind": "file",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "readFromOffset",
+      "out": "ReturnValue",
+      "kind": "file",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "readToString",
+      "out": "ReturnValue",
+      "kind": "file",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "Plugin",
+      "method": "configure",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "Plugin",
+      "method": "newInstance",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.jsonwebtoken",
+      "class": "SigningKeyResolver",
+      "method": "resolveSigningKey",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.jsonwebtoken",
+      "class": "SigningKeyResolverAdapter",
+      "method": "resolveSigningKeyBytes",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "ChannelInboundHandler",
+      "method": "channelRead",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "SimpleChannelInboundHandler",
+      "method": "channelRead0",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec.http2",
+      "class": "Http2FrameListener",
+      "method": "onDataRead",
+      "out": "Parameter[2]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec.http2",
+      "class": "Http2FrameListener",
+      "method": "onHeadersRead",
+      "out": "Parameter[2]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec.http2",
+      "class": "Http2FrameListener",
+      "method": "onPushPromiseRead",
+      "out": "Parameter[3]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec.http2",
+      "class": "Http2FrameListener",
+      "method": "onUnknownFrame",
+      "out": "Parameter[4]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "ByteToMessageDecoder",
+      "method": "callDecode",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "ByteToMessageDecoder",
+      "method": "decode",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "ByteToMessageDecoder",
+      "method": "decodeLast",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "ByteToMessageCodec",
+      "method": "decode",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "ByteToMessageCodec",
+      "method": "decodeLast",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "MessageToMessageDecoder",
+      "method": "acceptInboundMessage",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "MessageToMessageDecoder",
+      "method": "decode",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "MessageToMessageCodec",
+      "method": "acceptInboundMessage",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec",
+      "class": "MessageToMessageCodec",
+      "method": "decode",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestCookieMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestHeaderMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestHeaderValuesMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestParameterValuesMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestPathInfo",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getServletPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "Part",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "Part",
+      "method": "getName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "Part",
+      "method": "getContentType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "Part",
+      "method": "getHeader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "Part",
+      "method": "getHeaderNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "Part",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "Part",
+      "method": "getSubmittedFileName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getHeader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getHeaderNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameter",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameterValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getPathInfo",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getQueryString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getRemoteUser",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getRequestURI",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getRequestURL",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet",
+      "class": "ServletRequest",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet",
+      "class": "ServletRequest",
+      "method": "getParameter",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet",
+      "class": "ServletRequest",
+      "method": "getParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet",
+      "class": "ServletRequest",
+      "method": "getParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet",
+      "class": "ServletRequest",
+      "method": "getParameterValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.servlet",
+      "class": "ServletRequest",
+      "method": "getReader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getAcceptableLanguages",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getAcceptableMediaTypes",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getCookies",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getEntityStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getHeaderString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getLanguage",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getMediaType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getUriInfo",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.xml.bind.attachment",
+      "class": "AttachmentUnmarshaller",
+      "method": "getAttachmentAsDataHandler",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.xml.bind.attachment",
+      "class": "AttachmentUnmarshaller",
+      "method": "getAttachmentAsByteArray",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileInputStream",
+      "method": "FileInputStream",
+      "out": "Argument[this]",
+      "kind": "file",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "getenv",
+      "out": "ReturnValue",
+      "kind": "environment",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "getProperties",
+      "out": "ReturnValue",
+      "kind": "environment",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "getProperty",
+      "out": "ReturnValue",
+      "kind": "environment",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net.http",
+      "class": "WebSocket$Listener",
+      "method": "onText",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "Socket",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLConnection",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "ResultSet",
+      "method": "getString",
+      "out": "ReturnValue",
+      "kind": "database",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Properties",
+      "method": "get",
+      "out": "ReturnValue",
+      "kind": "environment",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Properties",
+      "method": "getProperty",
+      "out": "ReturnValue",
+      "kind": "environment",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestCookieMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestHeaderMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestHeaderValuesMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestParameterValuesMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.faces.context",
+      "class": "ExternalContext",
+      "method": "getRequestPathInfo",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "JMSConsumer",
+      "method": "receive",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "JMSConsumer",
+      "method": "receiveBody",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "JMSConsumer",
+      "method": "receiveBodyNoWait",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "JMSConsumer",
+      "method": "receiveNoWait",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "MessageConsumer",
+      "method": "receive",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "MessageConsumer",
+      "method": "receiveNoWait",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "MessageListener",
+      "method": "onMessage",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "QueueRequestor",
+      "method": "request",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.jms",
+      "class": "TopicRequestor",
+      "method": "request",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Cookie",
+      "method": "getComment",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Cookie",
+      "method": "getName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Cookie",
+      "method": "getValue",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getHeader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getHeaderNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameter",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getParameterValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getPathInfo",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getQueryString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getRemoteUser",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getRequestURI",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getRequestURL",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletRequest",
+      "method": "getServletPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Part",
+      "method": "getContentType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Part",
+      "method": "getHeader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Part",
+      "method": "getHeaderNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Part",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Part",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Part",
+      "method": "getName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "Part",
+      "method": "getSubmittedFileName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet",
+      "class": "ServletRequest",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet",
+      "class": "ServletRequest",
+      "method": "getParameter",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet",
+      "class": "ServletRequest",
+      "method": "getParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet",
+      "class": "ServletRequest",
+      "method": "getParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet",
+      "class": "ServletRequest",
+      "method": "getParameterValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet",
+      "class": "ServletRequest",
+      "method": "getReader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.validation",
+      "class": "ConstraintValidator",
+      "method": "isValid",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getAcceptableLanguages",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getAcceptableMediaTypes",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getCookies",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getEntityStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getHeaderString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getLanguage",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getMediaType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.container",
+      "class": "ContainerRequestContext",
+      "method": "getUriInfo",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.xml.bind.attachment",
+      "class": "AttachmentUnmarshaller",
+      "method": "getAttachmentAsDataHandler",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.xml.bind.attachment",
+      "class": "AttachmentUnmarshaller",
+      "method": "getAttachmentAsByteArray",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItem",
+      "method": "get",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItem",
+      "method": "getContentType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItem",
+      "method": "getFieldName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItem",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItem",
+      "method": "getName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItem",
+      "method": "getString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItem",
+      "method": "getString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItemStream",
+      "method": "getContentType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItemStream",
+      "method": "getFieldName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItemStream",
+      "method": "getName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.fileupload",
+      "class": "FileItemStream",
+      "method": "openStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "()",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "()",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String,FTPFileFilter)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "()",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "()",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String,FTPFileFilter)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String,OutputStream)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.net.ftp",
+      "class": "FTPClient",
+      "method": "(String)",
+      "out": "remote",
+      "kind": "df-manual",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io",
+      "class": "HttpRequestHandler",
+      "method": "handle",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io",
+      "class": "HttpServerRequestHandler",
+      "method": "handle",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http",
+      "class": "HttpEntity",
+      "method": "getContent",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http",
+      "class": "HttpMessage",
+      "method": "getParams",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.protocol",
+      "class": "HttpRequestHandler",
+      "method": "handle",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.shiro.authc",
+      "class": "AuthenticationToken",
+      "method": "getCredentials",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler.bind",
+      "class": "JavaScriptMethod",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler.json",
+      "class": "SubmittedForm",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler.json",
+      "class": "JsonBody",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getRequestURIWithQueryString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getRequestURLWithQueryString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getReferer",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getOriginalRequestURI",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getSubmittedForm",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getFileItem",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "bindParametersToList",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "bindParameters",
+      "out": "Argument[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "bindParameters",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "bindJSON",
+      "out": "Argument[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "bindJSON",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "bindJSONToList",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getParameter",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getParameterValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerRequest",
+      "method": "getRestOfPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "QueryParameter",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "Header",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "DataBoundConstructor",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "DataBoundSetter",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.lastaflute.web",
+      "class": "Execute",
+      "method": "",
+      "out": "Parameter",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.security.web.savedrequest",
+      "class": "SavedRequest",
+      "method": "getCookies",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.security.web.savedrequest",
+      "class": "SavedRequest",
+      "method": "getHeaderNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.security.web.savedrequest",
+      "class": "SavedRequest",
+      "method": "getHeaderValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.security.web.savedrequest",
+      "class": "SavedRequest",
+      "method": "getParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.security.web.savedrequest",
+      "class": "SavedRequest",
+      "method": "getParameterValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.security.web.savedrequest",
+      "class": "SavedRequest",
+      "method": "getRedirectUrl",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "exchange",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "getForEntity",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "postForEntity",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getDescription",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getHeader",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getHeaderNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getHeaderValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getParameter",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getParameterMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getParameterNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.context.request",
+      "class": "WebRequest",
+      "method": "getParameterValues",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartFile",
+      "method": "getBytes",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartFile",
+      "method": "getContentType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartFile",
+      "method": "getInputStream",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartFile",
+      "method": "getName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartFile",
+      "method": "getOriginalFilename",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartFile",
+      "method": "getResource",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartRequest",
+      "method": "getFile",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartRequest",
+      "method": "getFileMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartRequest",
+      "method": "getFileNames",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartRequest",
+      "method": "getFiles",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartRequest",
+      "method": "getMultiFileMap",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.multipart",
+      "class": "MultipartRequest",
+      "method": "getMultipartContentType",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket",
+      "class": "WebSocketHandler",
+      "method": "afterConnectionClosed",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket",
+      "class": "WebSocketHandler",
+      "method": "afterConnectionEstablished",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket",
+      "class": "WebSocketHandler",
+      "method": "handleMessage",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket",
+      "class": "WebSocketHandler",
+      "method": "handleMessage",
+      "out": "Parameter[1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket",
+      "class": "WebSocketHandler",
+      "method": "handleTransportError",
+      "out": "Parameter[0]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket.handler",
+      "class": "AbstractWebSocketHandler",
+      "method": "handleBinaryMessage",
+      "out": "Parameter[0..1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket.handler",
+      "class": "AbstractWebSocketHandler",
+      "method": "handlePongMessage",
+      "out": "Parameter[0..1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.socket.handler",
+      "class": "AbstractWebSocketHandler",
+      "method": "handleTextMessage",
+      "out": "Parameter[0..1]",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getLookupPathForRequest",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getOriginatingQueryString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getOriginatingRequestUri",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getPathWithinApplication",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getPathWithinServletMapping",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getRequestUri",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getResolvedLookupPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "getServletPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.util",
+      "class": "UrlPathHelper",
+      "method": "resolveAndCacheLookupPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.xmlpull.v1",
+      "class": "XmlPullParser",
+      "method": "getName",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.xmlpull.v1",
+      "class": "XmlPullParser",
+      "method": "getNamespace",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.xmlpull.v1",
+      "class": "XmlPullParser",
+      "method": "getText",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$Request",
+      "method": "body",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "cookie",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "cookies",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "getQueryString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "host",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "path",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "queryString",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "remoteAddress",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.mvc",
+      "class": "Http$RequestHeader",
+      "method": "uri",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getBody",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getContentLength",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getCookies",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getQuery",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getQueryParams",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getRawUri",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "getUri",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.core.http",
+      "class": "Request",
+      "method": "oneCookie",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.handling",
+      "class": "Context",
+      "method": "parse",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getBody",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getContentLength",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getCookies",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getHeaders",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getPath",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getQuery",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getQueryParams",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getRawUri",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "getUri",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "ratpack.http",
+      "class": "Request",
+      "method": "oneCookie",
+      "out": "ReturnValue",
+      "kind": "remote",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "污点源字典 (CodeQL MaD), 所有漏洞类共用"
+}

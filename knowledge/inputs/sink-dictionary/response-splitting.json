@@ -1,0 +1,46 @@
+{
+  "vuln_class": "response-splitting",
+  "sinks": [
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletResponse",
+      "method": "addCookie",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "response-splitting",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletResponse",
+      "method": "addHeader",
+      "signature": "",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "response-splitting",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.servlet.http",
+      "class": "HttpServletResponse",
+      "method": "setHeader",
+      "signature": "",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "response-splitting",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.core",
+      "class": "ResponseBuilder",
+      "method": "header",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "response-splitting",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "response-splitting 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

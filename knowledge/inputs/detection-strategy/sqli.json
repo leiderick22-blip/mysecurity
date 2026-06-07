@@ -1,0 +1,50 @@
+{
+  "vuln_class": "sqli",
+  "type": "SQL Injection",
+  "cwe": "CWE-89",
+  "owasp": "A03:2021-Injection",
+  "severity_default": "critical",
+  "principle": "用户输入未参数化直接拼接进 SQL 语句, 攻击者注入 SQL 语法改变查询逻辑, 实现拖库/绕过认证/写数据。本质是'数据被当成代码执行'。",
+  "exploitation": [
+    "布尔盲注: ' AND '1'='1 / ' AND '1'='2 看响应差异",
+    "时间盲注: ' AND SLEEP(5)-- 看延迟",
+    "报错注入: ' AND extractvalue(1,concat(0x7e,version()))--",
+    "UNION 注入: ' UNION SELECT username,password FROM users--",
+    "MyBatis ${} 拼接点 (vs #{} 预编译) 是 kwork 重点"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "SQL 注入是典型的'输入→sink'注入类: 不可信输入(source)流到 SQL 执行(sink)。完整 source→sink 数据流是高置信证据, 且能用 barrier 精确去误报。",
+    "secondary": ["structural", "regex"],
+    "secondary_reason": "structural 补 MyBatis XML 的 ${} 拼接(AST/文本结构); regex 快速定位 Statement.executeQuery 等 sink 调用点做初筛。",
+    "method_chain": [
+      "1. regex 初筛: sink-dict sqli --grep → grep_search 定位所有 executeQuery/execute/createQuery 调用",
+      "2. taint 确认: 对每个 sink, 反向追 tainted_arg(Argument[0]) 是否来自 source(getParameter/@RequestParam), 经 passthrough 链",
+      "3. barrier 去误报: 若中间被 PreparedStatement.setString/数值解析/参数化(neutral 清单) → 判 FP",
+      "4. structural 补点: MyBatis Mapper XML 找 ${...}(非 #{...}) 拼接"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/sqli.json",
+  "barrier_ref": "sink-dictionary/_barriers.json (PreparedStatement/参数化 → FP)",
+  "vuln_type_ref": "vulnerability-types/rce-command-injection.json (注入类通用)",
+  "fp_traps": [
+    "PreparedStatement 参数化的 setString 不是注入(neutral)",
+    "MyBatis #{} 是预编译占位符, 安全; 只有 ${} 是拼接",
+    "常量/枚举拼接的 SQL 不可控, 非注入"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射: 给 finding 报告挂'攻击手法(ATT&CK)+ AI 攻击(ATLAS)+ 防御对策(D3FEND)', 输出可审计合规证据链。CWE/OWASP 已在上方。ATT&CK 是对手行为框架(非漏洞分类), 故多数注入类映射到 T1190; 漏洞子类区分在 CWE。d3fend_id 仅在 MITRE 官方有对应技术时给出, 否则 null + countermeasure 文字(用于修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "Database Query String Analysis (运行时拦截 SQL 注入) + 参数化查询(PreparedStatement)",
+      "d3fend_id": "D3-DQSA"
+    },
+    "kill_chain": "exploitation",
+    "note": "SQLi 作为获取初始访问/数据外泄的手段; ATT&CK 不区分注入子类(在 CWE-89)。D3-DQSA 对应运行时 SQL 查询串分析。"
+  }
+}

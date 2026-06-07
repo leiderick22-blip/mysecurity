@@ -1,0 +1,39 @@
+{
+  "id": "history-dependency-cve",
+  "title": "历史提炼: dependency-cve 变体投影 (3 条历史 finding)",
+  "vuln_classes": [
+    "dependency-cve"
+  ],
+  "applicable_target_types": [
+    "repo",
+    "web",
+    "repo+web"
+  ],
+  "applicable_tech_stack": [],
+  "severity_typical": "critical",
+  "lifecycle": "active",
+  "provenance": "history-extraction",
+  "trust_level": "high",
+  "independent_verifications": 3,
+  "consecutive_misses": 0,
+  "evidence_findings": [
+    "find-d725ae764548",
+    "find-447ad79b6a87",
+    "find-fc672d511843"
+  ],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "grep_patterns": [],
+    "semantic_hint": "历史上在本目标发现过 3 条 dependency-cve 类漏洞。 典型表现: [供应链] org.springframework.boot:spring-boot 3.5.3 → CVE-2026-40973; [供应链] cn.hutool:hutool-all 5.8.20 → CVE-2023-24163; [D8供应链] hutool 5.8.20/5.8.21 命中 CVE-2023-24163 (SQL注入/RCE via aviator) 常见位置: org.springframework.boot:spring-boot:3.5.3; cn.hutool:hutool-all:5.8.20; tmanage+kdmanage pom.xml hutool.version 变体投影方向: 在代码库中搜索同模式的其他位置(不止历史报告的那几处)。"
+  },
+  "strategic_note": "从 3 条历史 finding 自动提炼,覆盖 target: unknown-dependency_scan, kwork",
+  "extraction_meta": {
+    "source_finding_count": 3,
+    "source_targets": [
+      "unknown-dependency_scan",
+      "kwork"
+    ],
+    "extracted_at": "2026-06-01T18:01:51.013055"
+  }
+}

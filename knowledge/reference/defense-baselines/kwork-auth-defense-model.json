@@ -1,0 +1,416 @@
+{
+  "id": "kwork-auth-defense-model",
+  "title": "kwork 平台认证防守模型",
+  "version": "1.0",
+  "last_updated": "2026-06-02",
+  "source": "lingee 安全狩猎 + Horosa-Web-App 代码审计",
+  "description": "基于 kwork 全平台 17 种认证机制的防守模型，定义攻击场景和防御基线",
+
+  "defense_scenarios": [
+    {
+      "id": "DS-01",
+      "name": "签名验证 Fail-Open 绕过",
+      "category": "认证绕过",
+      "severity": "CRITICAL",
+      "verified": true,
+      "description": "签名校验在配置参数缺失(null/空)时返回true(通过)而非false(拒绝)",
+      "affected_auth_types": ["AUTH-01 KBC HMAC", "AUTH-02 BackendAuth HMAC"],
+      "attack_vector": {
+        "precondition": "目标系统签名密钥配置缺失",
+        "steps": [
+          "1. 发送请求携带任意非空签名值",
+          "2. 签名校验方法检测到 secret=null",
+          "3. 进入异常处理分支 → return true",
+          "4. 请求绕过签名直接进入业务层"
+        ],
+        "complexity": "LOW",
+        "authentication_required": "NONE"
+      },
+      "defense_baseline": {
+        "principle": "Fail-Closed: 任何异常/缺失必须拒绝",
+        "implementation": [
+          "所有签名方法: null/空参数 → return false",
+          "启动校验: 签名密钥为空 → 拒绝启动 (fail-fast)",
+          "异常捕获: catch 块内 → return false",
+          "审计日志: 签名失败时记录源 IP + 参数摘要"
+        ],
+        "detection_rules": [
+          "代码搜索: 'return true' in verify/sign/auth methods",
+          "配置审计: 检查所有安全相关配置的默认值",
+          "对比测试: 空参数 vs 错误参数 vs 有效参数响应差异"
+        ]
+      },
+      "reference_vulns": ["VULN-001", "VULN-005"]
+    },
+    {
+      "id": "DS-02",
+      "name": "HMAC 签名材料不完整 — 身份伪造",
+      "category": "认证缺陷",
+      "severity": "HIGH",
+      "verified": false,
+      "description": "HMAC 签名仅包含 timestamp，不包含身份信息(tenantId/userId)，持有密钥者可冒充任意身份",
+      "affected_auth_types": ["AUTH-04 ManageAuth HMAC"],
+      "attack_vector": {
+        "precondition": "持有 HMAC 密钥 (KWORK_MANAGE_SECRET_KEY)",
+        "steps": [
+          "1. 计算 HMAC = HMAC-SHA256(secretKey, timestamp)",
+          "2. 在 X-Manage-Tenant-Id header 填写目标租户 ID",
+          "3. 在 X-Manage-User-Id header 填写目标用户 ID",
+          "4. 签名校验通过（因为签名不绑定身份信息）",
+          "5. 后续业务层信任 header 中的身份 → 冒充成功"
+        ],
+        "complexity": "LOW (持有密钥后)",
+        "authentication_required": "需 secretKey"
+      },
+      "defense_baseline": {
+        "principle": "签名必须覆盖所有安全相关参数",
+        "implementation": [
+          "签名材料 = timestamp + tenantId + userId + nonce + requestBody",
+          "验证时从签名材料中提取身份，不从未签名 header 读取",
+          "或: 身份信息从已签名 JWT 中提取（不信任外部 header）"
+        ],
+        "detection_rules": [
+          "代码审计: 找出 computeHmac 的参数列表",
+          "确认: 所有从 header 读取的安全相关值是否在签名材料内",
+          "测试: 修改未签名 header 观察是否影响业务行为"
+        ]
+      },
+      "reference_vulns": ["VULN-003"]
+    },
+    {
+      "id": "DS-03",
+      "name": "跨租户越权 — 请求参数不与 Token 绑定身份对齐",
+      "category": "授权绕过",
+      "severity": "HIGH",
+      "verified": false,
+      "description": "Controller 从请求参数读取 tenantId，不与 Token 内绑定的 tenantId 对比校验",
+      "affected_auth_types": ["AUTH-03 TenantUserToken JWT"],
+      "attack_vector": {
+        "precondition": "持有任一租户的合法 TENANT_USER Token",
+        "steps": [
+          "1. 用自己租户的 Token 通过 @TokenVerify 校验",
+          "2. 在请求参数中填写目标租户的 tenantId",
+          "3. Controller 直接使用 @RequestParam tenantId",
+          "4. 不与 TenantContext(从Token解析) 对比",
+          "5. 下游 Mapper 标注 @IgnoreAllInterceptors 绕过租户拦截器"
+        ],
+        "complexity": "LOW",
+        "authentication_required": "任一租户的 TENANT_USER token"
+      },
+      "defense_baseline": {
+        "principle": "请求参数中的身份标识必须与认证凭据中的身份对齐",
+        "implementation": [
+          "Controller 入口: RequestParam.tenantId == TenantContext.getTenantCode()",
+          "全局 Filter: 自动注入 + 强制对齐校验",
+          "下游 Mapper: 慎用 @IgnoreAllInterceptors，需有替代校验"
+        ],
+        "detection_rules": [
+          "搜索: @RequestParam 包含 tenantId/userId 的方法",
+          "确认: 是否与认证上下文对比",
+          "搜索: @IgnoreAllInterceptors 下游是否有补偿校验"
+        ]
+      },
+      "reference_vulns": ["VULN-002"]
+    },
+    {
+      "id": "DS-04",
+      "name": "凭据明文存储 — 脱库即冒充",
+      "category": "密钥管理",
+      "severity": "HIGH",
+      "verified": true,
+      "description": "关键凭据(appSecret/MCP Token)在数据库或缓存中明文存储，脱库后攻击者可直接使用",
+      "affected_auth_types": ["AUTH-06 MCP Token", "AUTH-07 Session Token"],
+      "attack_vector": {
+        "precondition": "获取 DB 读取权限 或 Redis 访问权限",
+        "steps": [
+          "1. 读取 t_cluster_connector.app_secret (明文)",
+          "2. 或读取 Redis session 的 mcpTokens 字段 (明文JSON)",
+          "3. 直接使用凭据冒充灵基平台调用 MC 集群",
+          "4. 或直接使用 MCP Token 调用外部服务"
+        ],
+        "complexity": "MEDIUM (需 DB/Redis 访问)",
+        "authentication_required": "DB/Redis 访问凭据"
+      },
+      "defense_baseline": {
+        "principle": "静态存储的凭据必须加密，且支持密钥轮换",
+        "implementation": [
+          "DB 层: 使用 CryptoUtil.encryptApiKey (AES-256-GCM) 加密",
+          "Redis 层: 存入前加密，读取后解密",
+          "信封加密: ENV2 格式支持 MEK 轮换（秒级）",
+          "启动校验: 加密密钥为空 → 拒绝启动"
+        ],
+        "detection_rules": [
+          "DB 审计: 搜索包含 secret/token/key/password 的列是否加密",
+          "Redis 审计: 检查 session 中敏感字段是否明文",
+          "代码审计: 写入 DB/Redis 前是否调用加密方法"
+        ]
+      },
+      "reference_vulns": []
+    },
+    {
+      "id": "DS-05",
+      "name": "超长 Token 有效期 — 永久凭据",
+      "category": "凭据生命周期",
+      "severity": "HIGH",
+      "verified": true,
+      "description": "Token 有效期过长(99年/1年)等同永久凭据，泄露后无止血窗口",
+      "affected_auth_types": ["AUTH-03 TenantUserToken JWT", "AUTH-12 UUID Token"],
+      "attack_vector": {
+        "precondition": "获取一个长期有效 Token",
+        "steps": [
+          "1. 通过任意途径获取 Token (日志泄露/中间人/社工)",
+          "2. Token 有效期 99年/1年 → 几乎永不过期",
+          "3. 长期持有并使用，无需再次认证",
+          "4. 无吊销机制 或 吊销不即时 → 无法止血"
+        ],
+        "complexity": "LOW (持有Token后)",
+        "authentication_required": "获取一次即可永久使用"
+      },
+      "defense_baseline": {
+        "principle": "短期 Token + 自动刷新 + 即时吊销",
+        "implementation": [
+          "Access Token: 12小时有效期",
+          "Refresh Token: 30天有效期",
+          "半生命期自动刷新机制",
+          "提供即时吊销 API（不走缓存）",
+          "异常检测: Token 使用模式异常自动失效"
+        ],
+        "detection_rules": [
+          "代码审计: 搜索 Token TTL 设置 > 24h 的位置",
+          "配置审计: 检查 JWT exp claim 的值",
+          "测试: 吊销 Token 后验证是否即时失效"
+        ]
+      },
+      "reference_vulns": []
+    },
+    {
+      "id": "DS-06",
+      "name": "弱密码哈希 — 彩虹表/碰撞攻击",
+      "category": "密码安全",
+      "severity": "MEDIUM",
+      "verified": true,
+      "description": "使用 MD5 + 固定 salt 存储密码，易受彩虹表和碰撞攻击",
+      "affected_auth_types": ["AUTH-12 UUID Token (Horosa)"],
+      "attack_vector": {
+        "precondition": "获取密码哈希值 + 已知固定 salt",
+        "steps": [
+          "1. 从 DB 获取 MD5(password + 'as') 哈希",
+          "2. salt 固定为 'as'（代码中硬编码）",
+          "3. 使用预计算彩虹表或 GPU 暴力破解",
+          "4. MD5 无迭代，破解速度极快(>10^10/sec)"
+        ],
+        "complexity": "LOW (现代硬件)",
+        "authentication_required": "DB 读取权限"
+      },
+      "defense_baseline": {
+        "principle": "使用现代密码哈希算法（bcrypt/scrypt/Argon2）",
+        "implementation": [
+          "替换 MD5 → bcrypt (cost=12) 或 Argon2id",
+          "per-user 随机 salt (不用固定 salt)",
+          "渐进迁移: 登录时检测旧格式 → 重哈希写回"
+        ],
+        "detection_rules": [
+          "代码搜索: MD5Utility/MessageDigest.getInstance(\"MD5\")",
+          "检查: salt 是否硬编码/固定",
+          "确认: 是否有迭代(key stretching)"
+        ]
+      },
+      "reference_vulns": []
+    },
+    {
+      "id": "DS-07",
+      "name": "路径穿越 — 净化先于解码",
+      "category": "输入验证",
+      "severity": "HIGH",
+      "verified": false,
+      "description": "URL 路径校验(checkUrl)在 URLDecoder.decode() 之前执行，编码后的../可绕过",
+      "affected_auth_types": ["AUTH-14 RBAC (Horosa)", "fileserver preview"],
+      "attack_vector": {
+        "precondition": "可控的 URL/路径参数",
+        "steps": [
+          "1. 构造 URL 编码的路径穿越: %2e%2e%2f = ../",
+          "2. checkUrl() 检查明文不含 '../' → 通过",
+          "3. URLDecoder.decode() 解码为 ../",
+          "4. 拼接路径 → 读取/写入任意文件"
+        ],
+        "complexity": "LOW",
+        "authentication_required": "视端点而定"
+      },
+      "defense_baseline": {
+        "principle": "先解码/规范化，再校验",
+        "implementation": [
+          "顺序: decode → canonicalize → validate → use",
+          "使用 java.nio.file.Path.normalize() 规范化",
+          "校验规范化后的路径是否在允许的根目录内",
+          "拒绝包含 null byte 的路径"
+        ],
+        "detection_rules": [
+          "代码搜索: checkUrl/validatePath 之后是否有 decode/URLDecoder",
+          "确认: 所有文件路径拼接前是否经过规范化",
+          "测试: 发送 %2e%2e%2f 编码观察是否被拦截"
+        ]
+      },
+      "reference_vulns": ["VULN-004"]
+    },
+    {
+      "id": "DS-08",
+      "name": "MCP 凭据委托代理攻击（混淆代理）",
+      "category": "Agent 安全",
+      "severity": "HIGH",
+      "verified": false,
+      "description": "Agent 持有用户 MCP 凭据执行操作，攻击者通过 Prompt Injection 劫持 Agent 意图",
+      "affected_auth_types": ["AUTH-06 MCP Token", "AUTH-03 TenantUserToken"],
+      "attack_vector": {
+        "precondition": "能影响 Agent 输入（间接注入）",
+        "steps": [
+          "1. 在网页/文档/工具返回中植入恶意指令",
+          "2. Agent 读取该内容（间接注入）",
+          "3. Agent 以为是用户要求，调用 MCP 工具",
+          "4. 使用用户的凭据执行攻击者的意图",
+          "5. 数据窃取/篡改/删除"
+        ],
+        "complexity": "MEDIUM",
+        "authentication_required": "能影响 Agent 输入"
+      },
+      "defense_baseline": {
+        "principle": "高危操作独立确认 + 最小权限 + 意图溯源",
+        "implementation": [
+          "高危 MCP 操作(写/删/外发) → 弹用户确认",
+          "per-server per-operation scope 限制",
+          "意图溯源标记: 记录触发链(用户消息→推理→调用)",
+          "异常检测: 短时间大量敏感调用告警"
+        ],
+        "detection_rules": [
+          "确认: 高危操作是否有审批门",
+          "确认: Token scope 是否最小化",
+          "确认: 是否有异常调用模式检测"
+        ]
+      },
+      "reference_vulns": []
+    },
+    {
+      "id": "DS-09",
+      "name": "Super Token / Super App 绕过",
+      "category": "权限提升",
+      "severity": "MEDIUM",
+      "verified": true,
+      "description": "硬编码的 superToken 和 superApp 列表可绕过所有安全检查",
+      "affected_auth_types": ["AUTH-12 UUID Token", "AUTH-13 TransCode ACL"],
+      "attack_vector": {
+        "precondition": "获取 superToken 值 或 知道 superApp 标识",
+        "steps": [
+          "1. 从配置文件/代码获取 superToken (tokentrans.json)",
+          "2. 或伪造 ClientApp header 为 superApp 列表中的值",
+          "3. UserTokenInterceptor: superToken → 直接设置用户身份",
+          "4. TransCodeAppAuthInterceptor: superApp → 跳过所有 ACL"
+        ],
+        "complexity": "LOW (获取配置后)",
+        "authentication_required": "知道 superToken/superApp 值"
+      },
+      "defense_baseline": {
+        "principle": "消除硬编码绕过，用正式权限系统替代",
+        "implementation": [
+          "移除 superToken 机制，用 admin 角色替代",
+          "superApp 权限用数据库配置替代硬编码",
+          "配置文件不包含生产用密钥/Token",
+          "审计日志: 记录所有 super 权限使用"
+        ],
+        "detection_rules": [
+          "代码搜索: 'super' in auth/token/permission files",
+          "配置审计: 检查 JSON 配置中的特权绕过列表",
+          "确认: 是否有变更审批流程"
+        ]
+      },
+      "reference_vulns": []
+    },
+    {
+      "id": "DS-10",
+      "name": "可预测的访问控制（日期口令）",
+      "category": "认证绕过",
+      "severity": "MEDIUM",
+      "verified": true,
+      "description": "全局 MCP 配置的保护机制使用当天日期(yyyyMMdd)作为口令，任何人都能预测",
+      "affected_auth_types": ["AUTH-06 MCP Token"],
+      "attack_vector": {
+        "precondition": "知道端点存在",
+        "steps": [
+          "1. 构造当天日期字符串: 如 '20260602'",
+          "2. 作为 X-Global-Mcp-Passcode header 发送",
+          "3. hasValidGlobalMcpPasscode() 对比通过",
+          "4. 获得全局 MCP 配置修改权限"
+        ],
+        "complexity": "LOW",
+        "authentication_required": "无（日期人人知道）"
+      },
+      "defense_baseline": {
+        "principle": "访问控制不能依赖可预测的秘密",
+        "implementation": [
+          "替换日期口令为 RBAC 权限控制",
+          "仅 admin 角色可修改全局 MCP 配置",
+          "或使用标准 Bearer Token + scope 限制",
+          "操作审计: 记录所有配置变更"
+        ],
+        "detection_rules": [
+          "代码搜索: LocalDate.now/Calendar.getInstance in auth context",
+          "确认: 是否有用时间相关值作为密钥/口令的模式",
+          "测试: 用当天日期尝试访问受保护端点"
+        ]
+      },
+      "reference_vulns": []
+    }
+  ],
+
+  "defense_principles": [
+    {
+      "id": "DP-01",
+      "name": "Fail-Closed",
+      "description": "所有认证/授权路径在异常情况下必须拒绝（deny），绝不放行（allow）"
+    },
+    {
+      "id": "DP-02",
+      "name": "签名材料完整性",
+      "description": "HMAC/签名必须覆盖所有影响安全决策的参数（身份、时间、操作、数据）"
+    },
+    {
+      "id": "DP-03",
+      "name": "身份参数对齐",
+      "description": "请求参数中的身份标识必须与认证凭据（Token/Session）中解析的身份一致"
+    },
+    {
+      "id": "DP-04",
+      "name": "凭据最短生命期",
+      "description": "Token/Key 有效期应尽可能短，配合自动刷新机制和即时吊销能力"
+    },
+    {
+      "id": "DP-05",
+      "name": "静态存储加密",
+      "description": "任何持久化的凭据/密钥必须加密存储，且支持密钥轮换（信封加密）"
+    },
+    {
+      "id": "DP-06",
+      "name": "先解码后校验",
+      "description": "输入验证必须在所有解码/规范化步骤之后执行，防止编码绕过"
+    },
+    {
+      "id": "DP-07",
+      "name": "消除硬编码绕过",
+      "description": "不使用 superToken/superApp 等硬编码特权通道，用正式 RBAC 替代"
+    },
+    {
+      "id": "DP-08",
+      "name": "不可预测秘密",
+      "description": "任何安全控制不能依赖可预测的值（日期、序列号、固定字符串）"
+    }
+  ],
+
+  "audit_checklist": [
+    "✅ 所有 verify/auth 方法中搜索 'return true'，确认无 fail-open",
+    "✅ 所有 HMAC 签名确认材料是否包含身份信息",
+    "✅ 所有 @RequestParam 中的身份参数是否与 Context 对齐",
+    "✅ 所有 Token TTL > 24h 的位置评估合理性",
+    "✅ 所有 DB/Redis 中的 secret/token/key 列是否加密存储",
+    "✅ 所有输入校验是否在解码之后执行",
+    "✅ 所有 'super'/'admin'/'bypass' 机制是否有审计日志",
+    "✅ 所有密码存储是否使用现代算法(bcrypt/Argon2)"
+  ]
+}

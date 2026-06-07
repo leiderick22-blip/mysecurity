@@ -1,0 +1,50 @@
+{
+  "id": "history-command-injection",
+  "title": "历史提炼: command-injection 变体投影 (34 条历史 finding)",
+  "vuln_classes": [
+    "command-injection"
+  ],
+  "applicable_target_types": [
+    "repo",
+    "web",
+    "repo+web"
+  ],
+  "applicable_tech_stack": [],
+  "severity_typical": "critical",
+  "lifecycle": "active",
+  "provenance": "history-extraction",
+  "trust_level": "high",
+  "independent_verifications": 34,
+  "consecutive_misses": 0,
+  "evidence_findings": [
+    "find-7e1c492bacf5",
+    "find-4ac3589f6bdc",
+    "find-31f980717394",
+    "find-ce6cf8e12967",
+    "find-330f9e270b0a",
+    "find-3230c6f71062",
+    "find-421493a1faae",
+    "find-ce528f303daa",
+    "find-07a3e05b843f",
+    "find-663add618c95"
+  ],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "grep_patterns": [
+      "execute"
+    ],
+    "semantic_hint": "历史上在本目标发现过 34 条 command-injection 类漏洞。 典型表现: [D6 LLM06] build agent 默认 '*':allow, LLM 可自主 bash/write/fetch 无确认; LangChain Experimental: SymbolicMathChain 任意代码执行; 示例 CVE 占位 - 替换为真实 CVE 常见位置: kwork-opencode/.../agent/agent.ts:60 变体投影方向: 在代码库中搜索同模式的其他位置(不止历史报告的那几处)。"
+  },
+  "strategic_note": "从 34 条历史 finding 自动提炼,覆盖 target: harness, kwork, kdmanage-backend",
+  "extraction_meta": {
+    "source_finding_count": 34,
+    "source_targets": [
+      "harness",
+      "kwork",
+      "kdmanage-backend",
+      "unknown"
+    ],
+    "extracted_at": "2026-06-01T18:01:51.001244"
+  }
+}

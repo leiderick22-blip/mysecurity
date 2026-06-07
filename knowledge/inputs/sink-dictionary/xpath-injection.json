@@ -1,0 +1,286 @@
+{
+  "vuln_class": "xpath-injection",
+  "sinks": [
+    {
+      "pkg": "javax.xml.xpath",
+      "class": "XPath",
+      "method": "compile",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.xml.xpath",
+      "class": "XPath",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.xml.xpath",
+      "class": "XPath",
+      "method": "evaluateExpression",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "XPathUtils",
+      "method": "getValue",
+      "signature": "(String,Node,QName)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "XPathUtils",
+      "method": "getValueList",
+      "signature": "(String,Node)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "XPathUtils",
+      "method": "getValueNode",
+      "signature": "(String,Node)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "XPathUtils",
+      "method": "getValueString",
+      "signature": "(String,Node)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.helpers",
+      "class": "XPathUtils",
+      "method": "isExist",
+      "signature": "(String,Node,QName)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentFactory",
+      "method": "createPattern",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentFactory",
+      "method": "createXPath",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentFactory",
+      "method": "createXPathFilter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentHelper",
+      "method": "createPattern",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentHelper",
+      "method": "createXPath",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentHelper",
+      "method": "createXPathFilter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentHelper",
+      "method": "selectNodes",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "DocumentHelper",
+      "method": "sort",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "Node",
+      "method": "createXPath",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "Node",
+      "method": "matches",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "Node",
+      "method": "numberValueOf",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "Node",
+      "method": "selectNodes",
+      "signature": "",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "Node",
+      "method": "selectObject",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "Node",
+      "method": "selectSingleNode",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j",
+      "class": "Node",
+      "method": "valueOf",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j.tree",
+      "class": "AbstractNode",
+      "method": "createPattern",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j.tree",
+      "class": "AbstractNode",
+      "method": "createXPathFilter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j.util",
+      "class": "ProxyDocumentFactory",
+      "method": "createPattern",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j.util",
+      "class": "ProxyDocumentFactory",
+      "method": "createXPath",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.dom4j.util",
+      "class": "ProxyDocumentFactory",
+      "method": "createXPathFilter",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "xpath-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "xpath-injection 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

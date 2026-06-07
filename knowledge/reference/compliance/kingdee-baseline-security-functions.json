@@ -1,0 +1,262 @@
+{
+  "id": "kingdee-baseline-security-functions",
+  "category": "安全功能",
+  "source_doc": "kingdee-internal-baseline-v1",
+  "trust_level": "high",
+  "control_level": "必选",
+  "domain": "IAM",
+  "items": [
+    {
+      "req_id": "KD-BL-FUNC-01",
+      "subcategory": "注册-用户枚举",
+      "requirement": "提交注册信息时返回的出错信息模糊化",
+      "details": [
+        "防止枚举已注册用户(姓名/卡号/手机号)",
+        "不使用序列化、可猜测的 ID"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"],
+      "maps_to_vuln_types": ["auth-bypass", "user-enumeration"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-02",
+      "subcategory": "注册-手机号验证",
+      "requirement": "采集客户手机号码应确认手机号合法性",
+      "details": ["短信验证码验证手机号码"],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-03",
+      "subcategory": "注册-越权",
+      "requirement": "防止越权重置他人账号密码",
+      "details": ["设置密码时防止用户修改用户名"],
+      "maps_to_baseline": ["BL-IAM-002"],
+      "maps_to_vuln_types": ["auth-bypass"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-04",
+      "subcategory": "注册-恶意注册",
+      "requirement": "防止任意用户注册",
+      "details": [
+        "手机号验证(一号一账号,不可重复注册)",
+        "多因素认证 (双因素 + CAPTCHA)"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-05",
+      "subcategory": "注册-弱口令",
+      "requirement": "密码复杂度校验,防止弱口令",
+      "details": [
+        "长度 ≥8 位,至少包含大小写字母/数字/特殊字符等两类",
+        "不能与用户名相同",
+        "避免默认口令,首次登录强制改密",
+        "强制定期更改密码",
+        "新密码不能与原密码、前 N 次密码一致"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-06",
+      "subcategory": "注册-密码加密存储",
+      "requirement": "密码等身份凭证使用安全算法加密保存",
+      "details": [
+        "禁止明文存储",
+        "推荐 SM3/SM4/SHA256/SHA512",
+        "禁用 MD5/DES/CBC/SHA1",
+        "PBKDF2 或更强算法加密"
+      ],
+      "maps_to_baseline": ["BL-DATA-001", "BL-IAM-003"],
+      "maps_to_vuln_types": ["credential-hardcoded", "weak-crypto"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-07",
+      "subcategory": "注册-敏感数据传输",
+      "requirement": "密码、手机号、身份证等敏感数据加密传输",
+      "details": [
+        "使用 SM3/SM4/SHA256/SHA512 等安全算法",
+        "禁用 MD5/DES/CBC/SHA1"
+      ],
+      "maps_to_baseline": ["BL-DATA-002"],
+      "maps_to_vuln_types": ["sensitive-data-exposure"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-08",
+      "subcategory": "注册-账号枚举接口",
+      "requirement": "避免批量获取账号信息接口",
+      "details": ["业务必需时添加图形验证码或其他安全措施"],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-09",
+      "subcategory": "登录-鉴权",
+      "requirement": "禁止匿名访问,每次访问请求必须鉴权",
+      "details": [
+        "未登录用户访问页面统一跳转登录页",
+        "应用服务端鉴权 + 安全校验",
+        "验证 Session 是否未过期"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"],
+      "maps_to_vuln_types": ["unauthorized-access"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-10",
+      "subcategory": "登录-暴力破解",
+      "requirement": "防止暴力破解",
+      "details": [
+        "图形验证码",
+        "多次失败锁定账号 (3 分钟 20 次失败,锁定 30 分钟)",
+        "通用错误提示(账号或密码错误)",
+        "指纹/刷脸双因素认证"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-11",
+      "subcategory": "登录-禁用记住密码",
+      "requirement": "密码填写框禁用记住密码功能",
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-12",
+      "subcategory": "登录-用户枚举",
+      "requirement": "防止用户枚举",
+      "details": [
+        "登录失败返回信息一致(账号或密码错误)",
+        "支持注销功能",
+        "支持账户锁定"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-13",
+      "subcategory": "密码策略配置",
+      "requirement": "支持密码策略个性化配置",
+      "details": [
+        "包含密码规则、失效规则、控制规则",
+        "首次登录强制修改初始密码",
+        "管理面提供检测口令复杂度功能",
+        "禁止使用第三方/开源软件缺省口令"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-14",
+      "subcategory": "密码修改-越权",
+      "requirement": "防止用户修改用户名进行任意原密码重置",
+      "details": [
+        "前后端双重验证",
+        "执行关键操作前验证用户身份",
+        "禁止从客户端参数获取用户标识"
+      ],
+      "maps_to_baseline": ["BL-IAM-002"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-15",
+      "subcategory": "密码修改-弱口令",
+      "requirement": "密码复杂度校验",
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-16",
+      "subcategory": "密码修改-认证绕过",
+      "requirement": "防止认证绕过",
+      "details": [
+        "双因子认证(证件/密码/短信验证码)",
+        "认证标识与用户绑定,使用一次后立即失效"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-17",
+      "subcategory": "密码修改-原密码校验",
+      "requirement": "修改密码时必须校验原密码",
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-18",
+      "subcategory": "密码修改-会话退出",
+      "requirement": "密码修改后强制 session/token/cookie 过期",
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-19",
+      "subcategory": "密码修改-次数限制",
+      "requirement": "原密码输入次数限制(如 5 次)",
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-20",
+      "subcategory": "密码修改-禁用记住密码",
+      "requirement": "密码填写框禁用记住密码功能",
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-21",
+      "subcategory": "密码找回-逻辑校验",
+      "requirement": "严格逻辑校验,不允许跳过身份校验环节",
+      "details": [
+        "服务器认证",
+        "避免弱因子认证",
+        "不直接回传 token 给用户",
+        "认证凭证加密 + 防伪造",
+        "认证操作排序",
+        "短信码绑定手机号校验",
+        "认证码有限访问时间和次数",
+        "认证码复杂度要求"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-22",
+      "subcategory": "邮箱手机绑定",
+      "requirement": "绑定操作需用户确认(手工输入验证码)",
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-23",
+      "subcategory": "验证码安全",
+      "requirement": "防止验证码被破解/绕过",
+      "details": [
+        "图形验证码后端生成 + 后端校验",
+        "图形验证码足够随机 + 干扰元素",
+        "有效期 + 错误次数过期立即失效",
+        "短信/邮箱验证码每次新生成",
+        "短信/邮箱验证码限频(单位时间发送频率)",
+        "请求获取短信接口添加图形验证码",
+        "短信内容由系统内部定义"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-24",
+      "subcategory": "权限控制",
+      "requirement": "基于用户及角色的权限最小化控制",
+      "details": [
+        "支持功能权限和数据访问权限",
+        "默认权限最小化",
+        "支持权限有效期设置",
+        "按角色控制用户页面/数据访问权限",
+        "功能维度权限校验",
+        "数据维度校验"
+      ],
+      "maps_to_baseline": ["BL-IAM-002"]
+    },
+    {
+      "req_id": "KD-BL-FUNC-25",
+      "subcategory": "日志与审计",
+      "requirement": "完整的日志与审计能力",
+      "details": [
+        "记录用户 ID/时间/事件类型/资源/IP/结果",
+        "登录日志/业务重要操作日志/管理员操作日志",
+        "留存期不低于 6 个月",
+        "禁止手动删除/修改,只能追加",
+        "支持按时间/关键字追溯查询",
+        "异常登录通知用户",
+        "日志中不记录密码/密钥/银行隐私信息",
+        "审计用户外其他人不能修改/删除日志",
+        "禁止保存在 Web 可访问目录"
+      ],
+      "maps_to_baseline": ["BL-INFRA-002", "BL-OPS-001"]
+    }
+  ]
+}

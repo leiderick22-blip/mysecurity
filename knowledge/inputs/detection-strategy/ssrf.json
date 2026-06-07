@@ -1,0 +1,50 @@
+{
+  "vuln_class": "ssrf",
+  "type": "SSRF",
+  "cwe": "CWE-918",
+  "owasp": "A10:2021-SSRF",
+  "severity_default": "high",
+  "principle": "服务端用用户可控 URL 发起请求, 攻击者指向内网/云元数据(169.254.169.254)/localhost, 越过网络边界。",
+  "exploitation": [
+    "http://169.254.169.254/latest/meta-data/ 拿云凭据",
+    "http://127.0.0.1:内部端口",
+    "file:// 读本地",
+    "重定向/DNS rebinding 绕过校验",
+    "gopher:// 打内网服务"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "用户 URL(source)→ HTTP 客户端(sink) 的数据流; barrier=URL 白名单/内网 IP 拦截。",
+    "secondary": [
+      "structural"
+    ],
+    "secondary_reason": "structural 查是否缺少 SSRF 防护(无内网 IP 黑名单/无 allowlist)。",
+    "method_chain": [
+      "1. regex: sink-dict ssrf --grep → grep HttpGet/RestTemplate/URL.openConnection/webfetch",
+      "2. taint: 追 URL 参数是否用户可控",
+      "3. structural: 检查有无 169.254/private-IP/loopback 黑名单(借鉴 agent webfetch 盲区)"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/ssrf.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "URL 来自固定配置非用户输入",
+    "已有内网 IP allowlist 校验",
+    "SSRF 防护库已包裹"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "出站流量过滤 + 内网IP/云元数据(169.254.169.254)黑名单 + URL allowlist",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "SSRF 常用于访问云实例元数据 API(对应 ATT&CK T1552.005 Cloud Instance Metadata API)。"
+  }
+}

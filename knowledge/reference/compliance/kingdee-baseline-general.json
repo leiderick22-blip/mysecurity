@@ -1,0 +1,242 @@
+{
+  "id": "kingdee-baseline-general",
+  "category": "通用系统安全",
+  "source_doc": "kingdee-internal-baseline-v1",
+  "trust_level": "high",
+  "control_level": "必选",
+  "domain": "APP",
+  "items": [
+    {
+      "req_id": "KD-BL-GEN-01",
+      "subcategory": "未公开访问接口",
+      "threat": "禁止存在后门访问接口",
+      "requirement": "禁止未公开接口,防止后门",
+      "details": [
+        "禁止在代码中留置后门",
+        "任何系统禁止存在可以直接执行 SQL 语句或者直接执行系统命令的非业务功能/接口",
+        "禁止违反或绕过系统安全机制(认证/权限控制/日志记录)的入口",
+        "禁止隐秘访问方式(隐藏账号/口令/无鉴权命令/调测端口)",
+        "禁止未文档化的命令/参数/端口接入方式",
+        "禁止存留可被质疑的组件(网络嗅探、调试工具、调测密钥等)",
+        "禁止包含未公开的公网地址(IP/URL/邮箱)",
+        "禁止破坏 OS 等系统原有安全框架"
+      ],
+      "maps_to_baseline": ["BL-IAM-002", "BL-APP-001"],
+      "maps_to_vuln_types": ["unauthorized-access", "backdoor"]
+    },
+    {
+      "req_id": "KD-BL-GEN-02",
+      "subcategory": "输入验证",
+      "threat": "防止注入及恶意命令执行",
+      "requirement": "对所有用户或客户端提交的对象进行验证",
+      "details": [
+        "防止 SQL 注入、XPath 注入、LDAP 注入、命令/代码注入、CRLF 注入",
+        "防止跨站脚本攻击 XSS",
+        "防止恶意文件执行(本地/远程文件包含)",
+        "包括用户名、口令、URL 地址栏、下拉框、文本输入框等所有输入"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["sql-injection", "xss", "rce-command-injection", "path-traversal"]
+    },
+    {
+      "req_id": "KD-BL-GEN-03",
+      "subcategory": "SQL注入漏洞预防",
+      "threat": "SQL注入漏洞",
+      "requirement": "使用参数化查询防止 SQL 注入",
+      "details": [
+        "用 prepareStatement 参数化查询,只用 ? 占位符",
+        "严禁拼接 SQL 语句",
+        "严格输入验证(类型/长度/内容)",
+        "特殊字符过滤(filter 方式)",
+        "限制 DB 运行账号最小权限"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["sql-injection"]
+    },
+    {
+      "req_id": "KD-BL-GEN-04",
+      "subcategory": "XSS 跨站脚本攻击",
+      "threat": "XSS 跨站脚本攻击",
+      "requirement": "防 XSS 跨站脚本攻击",
+      "details": [
+        "客户端及服务器端双向输入验证",
+        "黑名单过滤危险标签和事件属性",
+        "输出编码 (HTML/URL/JavaScript/CSS 编码)",
+        "认证类 Cookie 设置 HttpOnly + Secure",
+        "富文本白名单过滤标签和属性"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["xss"]
+    },
+    {
+      "req_id": "KD-BL-GEN-05",
+      "subcategory": "XXE",
+      "threat": "XXE (XML 外部实体注入) 漏洞",
+      "requirement": "禁用 XML 外部实体和 DTD 解析",
+      "details": [
+        "java 配置 DocumentBuilderFactory / SAXParserFactory 禁用外部实体和 DTD 解析",
+        "白名单正则进行输入验证和过滤",
+        "XML 和 XSL 文件上传使用 XSD 验证"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["xxe"]
+    },
+    {
+      "req_id": "KD-BL-GEN-06",
+      "subcategory": "CSRF",
+      "threat": "CSRF 跨站请求伪造",
+      "requirement": "参数随机化(不可猜解),防止 CSRF",
+      "details": [
+        "参数随机化(不可猜解)",
+        "重要操作表单增加一次性 token 验证",
+        "重要操作增加验证码或二次密码验证"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["csrf"]
+    },
+    {
+      "req_id": "KD-BL-GEN-07",
+      "subcategory": "Java 反序列化",
+      "threat": "Java 反序列化漏洞",
+      "requirement": "反序列化类校验",
+      "details": [
+        "Hook resolveClass 校验反序列化类",
+        "使用 contrast-r00 防御反序列化攻击",
+        "使用 ValidatingObjectInputStream + 允许列表",
+        "使用 ObjectInputFilter 校验反序列化类"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["deserialization"]
+    },
+    {
+      "req_id": "KD-BL-GEN-08",
+      "subcategory": "会话安全",
+      "threat": "会话安全漏洞攻击",
+      "requirement": "防止存在重放或会话固定漏洞",
+      "details": [
+        "会话 token/session 设置合理超时",
+        "每次会话生成不同的 token/session,且足够随机",
+        "登录成功后强制更新会话 ID",
+        "Cookie 设置 HttpOnly + Secure"
+      ],
+      "maps_to_baseline": ["BL-IAM-001"],
+      "maps_to_vuln_types": ["auth-bypass", "session-management"]
+    },
+    {
+      "req_id": "KD-BL-GEN-09",
+      "subcategory": "逻辑漏洞",
+      "threat": "设计缺陷/逻辑错误",
+      "requirement": "防止逻辑错误漏洞",
+      "details": [
+        "进行业务流程分析",
+        "避免约束条件、流程节点绕过可控"
+      ],
+      "maps_to_baseline": ["BL-APP-002"],
+      "maps_to_vuln_types": ["business-logic"]
+    },
+    {
+      "req_id": "KD-BL-GEN-10",
+      "subcategory": "密码算法",
+      "threat": "不安全加密机制",
+      "requirement": "使用安全的密码算法实现加解密",
+      "details": [
+        "推荐: AES≥256bits / SM4 / RSA≥3072bits / SM2 / SHA256+ / SM3",
+        "禁用: DES / RC2 / RC4 / MD5 / SHA1 / RIPEMD",
+        "使用 TLS 1.2+,禁用 SSL 2.0/3.0/TLS 1.0/1.1",
+        "加密密钥不能保存在程序中",
+        "生产环境与测试环境严格分离"
+      ],
+      "maps_to_baseline": ["BL-DATA-002"],
+      "maps_to_vuln_types": ["weak-crypto"]
+    },
+    {
+      "req_id": "KD-BL-GEN-11",
+      "subcategory": "公网访问安全",
+      "threat": "服务器被攻击",
+      "requirement": "访问公网限制",
+      "details": [
+        "未通过安全评估的应用/服务器禁止访问公网",
+        "仅开放需要的业务端口(80, 443)",
+        "禁止对互联网开放敏感端口(22, 3306, 6379 等)"
+      ],
+      "maps_to_baseline": ["BL-INFRA-001"],
+      "maps_to_vuln_types": ["network-exposure"]
+    },
+    {
+      "req_id": "KD-BL-GEN-12",
+      "subcategory": "管理后台访问",
+      "threat": "管控后台恶意攻击",
+      "requirement": "管理后台安全防护",
+      "details": [
+        "限制互联网直接访问 (VPN 或 IP 白名单)",
+        "强密码 + 禁止弱密码",
+        "验证码限制暴力破解",
+        "删除测试账号",
+        "无法从用户面直接登录管理接口"
+      ],
+      "maps_to_baseline": ["BL-IAM-001", "BL-APP-002"],
+      "maps_to_vuln_types": ["unauthorized-access", "auth-bypass"]
+    },
+    {
+      "req_id": "KD-BL-GEN-13",
+      "subcategory": "防拒绝服务及资源滥用",
+      "threat": "拒绝服务攻击及资源恶意消耗",
+      "requirement": "限制大流量资源访问,防止 DoS 及资源恶意消耗",
+      "details": [
+        "超大文件上传限制",
+        "短信发送次数限制",
+        "大量数据查询频率限制",
+        "防范资源消耗攻击 / 拒绝服务攻击",
+        "限制最大并发连接等资源配额"
+      ],
+      "maps_to_baseline": ["BL-APP-002"],
+      "maps_to_vuln_types": ["dos"]
+    },
+    {
+      "req_id": "KD-BL-GEN-14",
+      "subcategory": "系统和数据完整性",
+      "threat": "篡改",
+      "requirement": "对外发布软件提供完整性校验机制",
+      "details": [
+        "包含软件包/补丁包必须提供完整性校验",
+        "在安装、升级过程中对软件进行完整性验证"
+      ],
+      "maps_to_baseline": ["BL-INFRA-002"],
+      "maps_to_vuln_types": ["integrity"]
+    },
+    {
+      "req_id": "KD-BL-GEN-15",
+      "subcategory": "反编译反调试",
+      "threat": "程序被反编译/反调试",
+      "requirement": "应具备安全机制防止程序被反编译、反调试",
+      "details": ["代码混淆", "反调试机制"],
+      "maps_to_baseline": ["BL-APP-002"],
+      "maps_to_vuln_types": ["code-protection"]
+    },
+    {
+      "req_id": "KD-BL-GEN-16",
+      "subcategory": "防病毒木马",
+      "threat": "产品软件存在病毒木马",
+      "requirement": "产品软件禁止存在病毒、木马",
+      "details": [
+        "禁止存在病毒、木马",
+        "禁止发送恶意广告、吸费、恶意消耗流量等行为"
+      ],
+      "maps_to_baseline": ["BL-INFRA-002"],
+      "maps_to_vuln_types": ["malware"]
+    },
+    {
+      "req_id": "KD-BL-GEN-17",
+      "subcategory": "上线前检查",
+      "threat": "产品发布后存在安全漏洞",
+      "requirement": "产品发布前不存在严重、高危漏洞",
+      "details": [
+        "满足安全发布标准要求",
+        "完成 SAST 扫描",
+        "完成渗透测试"
+      ],
+      "maps_to_baseline": ["BL-OPS-001", "BL-GOV-001"],
+      "maps_to_vuln_types": ["pre-release-check"]
+    }
+  ]
+}

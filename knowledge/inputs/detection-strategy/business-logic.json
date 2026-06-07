@@ -1,0 +1,58 @@
+{
+  "vuln_class": "business-logic",
+  "type": "Business Logic Flaw",
+  "cwe": "CWE-840",
+  "owasp": "A04:2021-Insecure Design",
+  "severity_default": "high",
+  "principle": "业务规则可被打破: 状态机跳步、自审自批、金额负数、一次性 token 重放、信任假设错误。无技术注入特征, 纯逻辑。",
+  "exploitation": [
+    "审批流自己批自己",
+    "支付金额改负数退款",
+    "验证码无失败次数限制爆破",
+    "状态跳步(未支付→已发货)"
+  ],
+  "detection": {
+    "primary": "structural",
+    "primary_reason": "业务逻辑漏洞是'语义/状态'缺陷 — 污点/正则/数据流全抓不到, 必须读源码+懂业务推理信任假设。这是 LOGIC 脑唯一主战场。",
+    "secondary": [],
+    "secondary_reason": "无现成弹药, 靠 Kiro 语义推理 + 业务文档。",
+    "method_chain": [
+      "1. structural+语义(LOGIC 脑): 读业务流程代码, 问'开发者的信任假设是什么'",
+      "2. 找状态机/审批/金额/token 的约束缺失",
+      "3. 构造打破假设的 PoC 验证"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/business-logic.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "业务上预期的行为(需读文档确认)",
+    "有补偿/对账机制兜底",
+    "状态校验其实存在"
+  ],
+  "self_dos_subpattern": {
+    "_doc": "引擎自身硬闸族的复发逻辑子模式(2026-06 两次命中): '硬闸前置的声明/兑现生命周期与受保护对象的真实状态解耦 → 反向自 DoS'。属 business-logic(impossibility/completeness 假设破)。",
+    "name": "gate-precondition-lifecycle-decoupling",
+    "principle": "每加一道硬闸前置(声明X→校验X→兑现X), 若'声明'或'兑现'的生命周期与被保护对象的真实通道/状态解耦, 会在 deny/降级分支留下孤儿副作用, 把闸反向变成永久拒绝(self-DoS)。",
+    "instances": [
+      {"finding": "find-d30bc8983eec", "phase": "write-gate(闸2)", "desc": "升 main 需先声明 sync_plan, 但 finding_id 函数内生成调用方无法预知 → main 恒拒", "status": "fixed"},
+      {"finding": "find-8802c692ecc2", "phase": "completion-gate(闸3)", "desc": "修复上条后, plan_sync 在闸2前无条件调用; 降级 candidate 时留 committed=0 孤儿 → 闸3 sync_uncommitted 恒拒", "status": "candidate/latent"}
+    ],
+    "detection_heuristic": "审任何硬闸/前置校验变更时, 必查三点: (1)前置的'声明'是否早于且独立于闸决策? (2)deny/降级分支是否回滚了已产生的副作用(DB行/状态)? (3)前置的'兑现'是否有生产调用方(非仅测试)?",
+    "fix_principle": "前置副作用应与放行决策同生命周期: 放行成功后才声明, 或 deny 分支显式回滚, 或兑现检查按真实通道过滤孤儿。"
+  },
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "服务端状态机校验 + 关键操作二次确认/对账 + 一次性 token 防重放",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "业务逻辑滥用是对预期功能的滥用, ATT&CK 无对应漏洞子类(映射 T1190 为占位)。"
+  }
+}

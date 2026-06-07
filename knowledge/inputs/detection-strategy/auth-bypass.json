@@ -1,0 +1,59 @@
+{
+  "vuln_class": "auth-bypass",
+  "type": "Authentication Bypass",
+  "cwe": "CWE-287",
+  "owasp": "A07:2021-Auth Failures",
+  "severity_default": "critical",
+  "principle": "认证机制可被绕过: dev/debug 后门端点、鉴权开关可关、信任可伪造 header、权限注解失效。本质'信任建立环节有缺口'。",
+  "exploitation": [
+    "dev-login/test-token 后门匿名访问",
+    "auth.enabled=false 关鉴权",
+    "伪造 X-User-Id/X-Tenant header",
+    "类级权限注解被切面忽略",
+    "HMAC 只签时间戳可重放",
+    "签名方法 null/empty 参数 → return true (fail-open)",
+    "密钥配置缺失时静默跳过签名校验",
+    "superToken/superApp 硬编码绕过全部认证",
+    "可预测口令(日期/序列号)作为访问控制"
+  ],
+  "detection": {
+    "primary": "structural",
+    "primary_reason": "认证绕过是'缺失/错误的防护结构'逻辑缺陷 — permitAll 列表、缺 @PreAuthorize、@Profile('dev') 分支、null检查return true。无数据流特征, 必须看结构+语义。",
+    "secondary": [
+      "regex"
+    ],
+    "secondary_reason": "regex 快速定位 dev/debug/test 前缀端点 + permitAll + @Profile + return true in verify methods。",
+    "method_chain": [
+      "1. regex: grep dev-login/debug/test-token + permitAll + @Profile('dev')",
+      "2. regex: 搜索所有 verify/sign/auth 方法中的 'return true'(fail-open 检测)",
+      "3. regex: 搜索 isEmpty()/isBlank()/== null 后跟 return true 的模式",
+      "4. structural: 检查鉴权切面作用域(类级注解是否生效)、信任 header 是否校验",
+      "5. structural: 检查 HMAC 签名材料是否包含所有安全相关参数(身份/操作)",
+      "6. structural: 检查 superToken/superApp 等硬编码绕过机制",
+      "7. 动态: 匿名/伪造身份访问, 看 biz_code 是否 401(超管校准)",
+      "8. 动态: 对比测试 — 空签名(应被拦截) vs 任意非空签名(不应通过)"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/auth-bypass.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "HTTP200+biz_code401 是防护生效非 bypass",
+    "超管账号能访问",
+    "端点本就设计公开(logout/oauth callback)",
+    "签名校验方法中的 return true 可能是正常路径(需确认分支条件)"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Defense Evasion",
+      "technique_id": "T1078",
+      "technique": "Valid Accounts"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "服务端强制鉴权(@PreAuthorize)+ 移除 dev/test 后门 + 信任 header 校验",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation"
+  }
+}

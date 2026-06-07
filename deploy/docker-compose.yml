@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  sechunter-mcp:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../knowledge:/data/knowledge:ro
+      - findings_data:/data/findings
+    environment:
+      - SECHUNTER_KNOWLEDGE_DIR=/data/knowledge
+      - SECHUNTER_DATA_DIR=/data/findings
+      - SECHUNTER_AUTH_TOKEN=${SECHUNTER_AUTH_TOKEN:-changeme}
+      - SECHUNTER_HOST=0.0.0.0
+      - SECHUNTER_PORT=8080
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  findings_data:

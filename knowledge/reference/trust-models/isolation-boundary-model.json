@@ -1,0 +1,71 @@
+{
+  "model_id": "isolation-boundary-model",
+  "version": "1.0",
+  "title": "隔离本质链模型 — 边界的强制与不可跨越",
+  "core_principle": "隔离的本质是'维持一条边界不被跨越'(租户间/会话间/容器与宿主/进程间)。不变量是边界的完整性。最致命的失效不在'有没有边界',而在'边界由谁强制(enforcement point)'和'强制是否覆盖所有路径'。只要有一条路径绕过了强制点,边界形同虚设。隔离失效 = 越权(横向)或逃逸(纵向)。",
+  "invariant": "维持一条隔离边界,使一侧的主体无法访问/影响另一侧的资源(数据/进程/能力)。",
+  "method": "essence-chain",
+  "updated_at": "2026-06-01",
+
+  "essence_chain": {
+    "_doc": "边界从定义到强制到维持的生命周期。根/源头在 stage2(强制点)— 边界定义得再清楚,没有强制点或强制点可绕,就没有隔离。",
+    "links": [
+      {
+        "stage": 1,
+        "name": "边界定义 (Boundary Definition)",
+        "essence": "隔离的边界划在哪?哪些资源属于哪一侧?",
+        "question": "边界是否清晰?有没有'模糊地带'(共享资源/全局命名空间)既不属于A也不属于B?",
+        "failures": ["边界模糊(共享缓存/全局单例)", "命名空间扁平(权限ID/sessionID全局唯一可枚举)", "未定义边界(默认全局可见)"]
+      },
+      {
+        "stage": 2,
+        "name": "强制点 (Enforcement Point) — 根",
+        "essence": "谁来强制这条边界?在哪个代码点检查?(根/源头 — 没有强制点 = 没有隔离)",
+        "question": "每次跨边界访问都经过强制点吗?强制点能否被绕过(直连/另一条路径/缺检查的接口)?强制是'默认拒绝'还是'默认允许'?",
+        "anchor_types": [
+          {"type": "code-level-check", "desc": "代码里每次访问校验归属(WHERE tenant_id)", "root_risk": "漏一个查询就漏一处隔离(list有detail无)"},
+          {"type": "framework-interceptor", "desc": "全局拦截器/切面统一强制", "root_risk": "拦截器作用域不覆盖 / 可被特定路径绕过"},
+          {"type": "os-kernel", "desc": "OS/容器内核强制(namespace/cgroup/seccomp)", "root_risk": "配置缺失(缺seccomp/特权容器/挂载宿主)→ 逃逸"},
+          {"type": "network-position", "desc": "靠网络隔离(内网/VPC)", "root_risk": "最脆弱 — SSRF/直连即跨界"}
+        ],
+        "failures": ["无强制点(默认可访问)", "强制点不覆盖所有路径(某接口漏检)", "强制点可绕过(直连/SSRF)", "默认允许而非默认拒绝", "强制点可关闭(配置开关)"]
+      },
+      {
+        "stage": 3,
+        "name": "身份基准 (Identity Basis)",
+        "essence": "强制点判断'你属于哪一侧'依据什么?",
+        "question": "强制点用来判断归属的身份(tenant_id/owner/uid)是可信的吗?能否被伪造?(依赖认证信任根)",
+        "failures": ["身份可伪造(信任根塌 → 见 auth 模型)", "身份来自客户端可控值", "超管身份绕过所有隔离(超管校准盲区)"]
+      },
+      {
+        "stage": 4,
+        "name": "边界维持 (Maintenance over time)",
+        "essence": "边界在状态变化/并发/多步操作中是否持续有效?",
+        "question": "会话生命周期/状态转换/并发请求中,边界会不会出现时间窗失效(TOCTOU/竞态/状态机跳步)?",
+        "failures": ["竞态绕过(权限队列race)", "状态机跳步越界", "TOCTOU", "缓存跨边界复用(MCP连接按tenant缓存但header动态)"]
+      }
+    ]
+  },
+
+  "scenarios": {
+    "_doc": "隔离类型 = 本质链的边界实例。横向跨界=越权,纵向跨界=逃逸。",
+    "instances": [
+      {"id": "ISO-tenant", "name": "租户隔离", "typical_root": "code-level-check(WHERE tenant_id)", "root_focus": "每个查询是否强制租户约束;强制点覆盖list+detail+update+delete全部", "key_failures": ["findById无租户校验(IDOR)", "list有过滤detail无", "x-tenant-id可伪造"]},
+      {"id": "ISO-session", "name": "会话隔离", "typical_root": "code-level-check(sessionID归属)", "root_focus": "按sessionID访问是否校验归属;sessionID是否可枚举", "key_failures": ["/session/:id无归属校验", "sessionID可枚举", "跨会话kill/读取"]},
+      {"id": "ISO-container", "name": "容器/沙箱隔离", "typical_root": "os-kernel(namespace/seccomp/cgroup)", "root_focus": "四道防线(namespace/seccomp/capabilities/挂载)是否齐全;preflight能否绕过", "key_failures": ["特权容器", "挂载宿主目录", "缺seccomp", "sandbox preflight静态名匹配可绕(import别名/getattr)"]},
+      {"id": "ISO-user-cross", "name": "用户间隔离", "typical_root": "code-level-check(owner)", "root_focus": "对象归属校验+权限ID命名空间", "key_failures": ["权限队列跨用户审批(requestId全局可枚举)", "对象owner不校验"]},
+      {"id": "ISO-network", "name": "网络隔离", "typical_root": "network-position", "root_focus": "内部接口能否被SSRF/直连触达", "key_failures": ["内网裸奔", "SSRF穿透", "端口暴露绕过网关"]}
+    ]
+  },
+
+  "audit_method": {
+    "steps": [
+      "1. 枚举边界:目标有哪些隔离边界(租户/会话/容器/用户/网络)?",
+      "2. 定位强制点:每条边界由谁强制?在哪个代码点?(根)",
+      "3. 查覆盖:强制点是否覆盖所有跨界路径?重点找'漏检的那条路径'(list有detail无)。",
+      "4. 查身份基准:强制点依赖的身份可信吗?(链到 auth 信任根)",
+      "5. 查维持:并发/状态变化下边界是否失效(竞态/跳步)。",
+      "6. 记录现状写入 security-profile。"
+    ]
+  }
+}

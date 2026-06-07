@@ -1,0 +1,3896 @@
+{
+  "vuln_class": "ssrf",
+  "sinks": [
+    {
+      "pkg": "com.jcraft.jsch",
+      "class": "JSch",
+      "method": "getSession",
+      "signature": "(String,String,int)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.zaxxer.hikari",
+      "class": "HikariConfig",
+      "method": "HikariConfig",
+      "signature": "(Properties)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.zaxxer.hikari",
+      "class": "HikariConfig",
+      "method": "setJdbcUrl",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.cli",
+      "class": "FullDuplexHttpStream",
+      "method": "FullDuplexHttpStream",
+      "signature": "(URL,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.cli",
+      "class": "FullDuplexHttpStream",
+      "method": "FullDuplexHttpStream",
+      "signature": "(URL,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.model",
+      "class": "DownloadService",
+      "method": "loadJSON",
+      "signature": "(URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.model",
+      "class": "DownloadService",
+      "method": "loadJSONHTML",
+      "signature": "(URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.model",
+      "class": "UpdateCenter$UpdateCenterConfiguration",
+      "method": "download",
+      "signature": "(UpdateCenter$DownloadJob,URL)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "installIfNecessaryFrom",
+      "signature": "(URL,TaskListener,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.bootstrap",
+      "class": "Bootstrap",
+      "method": "connect",
+      "signature": "(InetAddress,int)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.bootstrap",
+      "class": "Bootstrap",
+      "method": "connect",
+      "signature": "(SocketAddress)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.bootstrap",
+      "class": "Bootstrap",
+      "method": "connect",
+      "signature": "(String,int)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "Channel$Unsafe",
+      "method": "connect",
+      "signature": "(SocketAddress,SocketAddress,ChannelPromise)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "ChannelDuplexHandler",
+      "method": "connect",
+      "signature": "(ChannelHandlerContext,SocketAddress,SocketAddress,ChannelPromise)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "ChannelOutboundHandlerAdapter",
+      "method": "connect",
+      "signature": "(ChannelHandlerContext,SocketAddress,SocketAddress,ChannelPromise)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "ChannelOutboundInvoker",
+      "method": "connect",
+      "signature": "(SocketAddress,ChannelPromise)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "ChannelOutboundInvoker",
+      "method": "connect",
+      "signature": "(SocketAddress,SocketAddress,ChannelPromise)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "ChannelOutboundInvoker",
+      "method": "connect",
+      "signature": "(SocketAddress)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "DefaultChannelPipeline",
+      "method": "connect",
+      "signature": "(SocketAddress,ChannelPromise)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "DefaultChannelPipeline",
+      "method": "connect",
+      "signature": "(SocketAddress,SocketAddress,ChannelPromise)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.channel",
+      "class": "DefaultChannelPipeline",
+      "method": "connect",
+      "signature": "(SocketAddress,SocketAddress)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec.http",
+      "class": "DefaultFullHttpRequest",
+      "method": "DefaultFullHttpRequest",
+      "signature": "(HttpVersion,HttpMethod,String,ByteBuf)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec.http",
+      "class": "DefaultHttpRequest",
+      "method": "DefaultHttpRequest",
+      "signature": "(HttpVersion,HttpMethod,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.handler.codec.http",
+      "class": "HttpRequest",
+      "method": "setUri",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "io.netty.util.internal",
+      "class": "SocketUtils",
+      "method": "connect",
+      "signature": "(Socket,SocketAddress,int)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.activation",
+      "class": "URLDataSource",
+      "method": "URLDataSource",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.ws.rs.client",
+      "class": "Client",
+      "method": "target",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net.http",
+      "class": "HttpClient",
+      "method": "send",
+      "signature": "(HttpRequest,HttpResponse$BodyHandler)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net.http",
+      "class": "HttpRequest",
+      "method": "newBuilder",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net.http",
+      "class": "HttpRequest$Builder",
+      "method": "uri",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "DatagramPacket",
+      "method": "DatagramPacket",
+      "signature": "(byte[],int,InetAddress,int)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "DatagramPacket",
+      "method": "DatagramPacket",
+      "signature": "(byte[],int,int,InetAddress,int)",
+      "tainted_arg": "Argument[3]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "DatagramPacket",
+      "method": "DatagramPacket",
+      "signature": "(byte[],int,SocketAddress,int)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "DatagramPacket",
+      "method": "DatagramPacket",
+      "signature": "(byte[],int,int,SocketAddress,int)",
+      "tainted_arg": "Argument[3]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "DatagramPacket",
+      "method": "setAddress",
+      "signature": "(InetAddress)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "DatagramPacket",
+      "method": "setSocketAddress",
+      "signature": "(SocketAddress)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "DatagramSocket",
+      "method": "connect",
+      "signature": "(SocketAddress)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "Socket",
+      "method": "Socket",
+      "signature": "(String,int)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "getContent",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "openConnection",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "openConnection",
+      "signature": "(Proxy)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "openStream",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(String,URL[],ClassLoader)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(String,URL[],ClassLoader,URLStreamHandlerFactory)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(URL[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(URL[],ClassLoader)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(URL[],ClassLoader,URLStreamHandlerFactory)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "newInstance",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(String,URL[],ClassLoader,URLStreamHandlerFactory)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(String,URL[],ClassLoader)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(URL[],ClassLoader,URLStreamHandlerFactory)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(URL[],ClassLoader)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URLClassLoader",
+      "method": "URLClassLoader",
+      "signature": "(URL[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "FileSystems",
+      "method": "newFileSystem",
+      "signature": "(URI,Map)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Driver",
+      "method": "connect",
+      "signature": "(String,Properties)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "DriverManager",
+      "method": "getConnection",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "DriverManager",
+      "method": "getConnection",
+      "signature": "(String,Properties)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "DriverManager",
+      "method": "getConnection",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javafx.scene.web",
+      "class": "WebEngine",
+      "method": "load",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.activation",
+      "class": "URLDataSource",
+      "method": "URLDataSource",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.ws.rs.client",
+      "class": "Client",
+      "method": "target",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "okhttp3",
+      "class": "OkHttpClient",
+      "method": "newCall",
+      "signature": "(Request)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "okhttp3",
+      "class": "OkHttpClient",
+      "method": "newWebSocket",
+      "signature": "(Request,WebSocketListener)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "okhttp3",
+      "class": "Request",
+      "method": "Request",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "okhttp3",
+      "class": "Request$Builder",
+      "method": "url",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jelly",
+      "class": "JellyContext",
+      "method": "JellyContext",
+      "signature": "(JellyContext,URL,URL)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jelly",
+      "class": "JellyContext",
+      "method": "JellyContext",
+      "signature": "(JellyContext,URL,URL)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jelly",
+      "class": "JellyContext",
+      "method": "JellyContext",
+      "signature": "(JellyContext,URL)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jelly",
+      "class": "JellyContext",
+      "method": "JellyContext",
+      "signature": "(URL,URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jelly",
+      "class": "JellyContext",
+      "method": "JellyContext",
+      "signature": "(URL,URL)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.jelly",
+      "class": "JellyContext",
+      "method": "JellyContext",
+      "signature": "(URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.catalog",
+      "class": "OASISCatalogManager",
+      "method": "loadCatalog",
+      "signature": "(URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.common.classloader",
+      "class": "ClassLoaderUtils",
+      "method": "getURLClassLoader",
+      "signature": "(URL[],ClassLoader)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.common.classloader",
+      "class": "ClassLoaderUtils",
+      "method": "getURLClassLoader",
+      "signature": "(List,ClassLoader)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "ExtendedURIResolver",
+      "method": "resolve",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "URIResolver",
+      "method": "URIResolver",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "URIResolver",
+      "method": "URIResolver",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "URIResolver",
+      "method": "URIResolver",
+      "signature": "(String,String,Class)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.resource",
+      "class": "URIResolver",
+      "method": "resolve",
+      "signature": "(String,String,Class)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "create",
+      "signature": "(Method,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "create",
+      "signature": "(Method,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "create",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "create",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "create",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "delete",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "get",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "head",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "options",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "patch",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "post",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "put",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "trace",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "BasicHttpRequests",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "ConfigurableHttpRequest",
+      "method": "ConfigurableHttpRequest",
+      "signature": "(String,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "ConfigurableHttpRequest",
+      "method": "ConfigurableHttpRequest",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "SimpleHttpRequest",
+      "signature": "(Method,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "SimpleHttpRequest",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "SimpleHttpRequest",
+      "signature": "(String,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "SimpleHttpRequest",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "create",
+      "signature": "(Method,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "create",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "create",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequest",
+      "method": "create",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "create",
+      "signature": "(Method,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "create",
+      "signature": "(Method,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "create",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "create",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "create",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "delete",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "get",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "head",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "options",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "patch",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "post",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "put",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "trace",
+      "signature": "(HttpHost,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleHttpRequests",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.async.methods",
+      "class": "SimpleRequestBuilder",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "create",
+      "signature": "(Method,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "create",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "create",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "create",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "ClassicHttpRequests",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpDelete",
+      "method": "HttpDelete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpDelete",
+      "method": "HttpDelete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpGet",
+      "method": "HttpGet",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpGet",
+      "method": "HttpGet",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpHead",
+      "method": "HttpHead",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpHead",
+      "method": "HttpHead",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpOptions",
+      "method": "HttpOptions",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpOptions",
+      "method": "HttpOptions",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpPatch",
+      "method": "HttpPatch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpPatch",
+      "method": "HttpPatch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpPost",
+      "method": "HttpPost",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpPost",
+      "method": "HttpPost",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpPut",
+      "method": "HttpPut",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpPut",
+      "method": "HttpPut",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpTrace",
+      "method": "HttpTrace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpTrace",
+      "method": "HttpTrace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.classic.methods",
+      "class": "HttpUriRequestBase",
+      "method": "HttpUriRequestBase",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "create",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "create",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "create",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.fluent",
+      "class": "Request",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.benchmark",
+      "class": "BenchmarkConfig$Builder",
+      "method": "setUri",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.impl.bootstrap",
+      "class": "HttpAsyncRequester",
+      "method": "connect",
+      "signature": "(HttpHost,Timeout)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.impl.bootstrap",
+      "class": "HttpAsyncRequester",
+      "method": "connect",
+      "signature": "(HttpHost,Timeout,Object,FutureCallback)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.io.support",
+      "class": "ClassicRequestBuilder",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicClassicHttpRequest",
+      "method": "BasicClassicHttpRequest",
+      "signature": "(Method,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicClassicHttpRequest",
+      "method": "BasicClassicHttpRequest",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicClassicHttpRequest",
+      "method": "BasicClassicHttpRequest",
+      "signature": "(String,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicClassicHttpRequest",
+      "method": "BasicClassicHttpRequest",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicHttpRequest",
+      "method": "BasicHttpRequest",
+      "signature": "(Method,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicHttpRequest",
+      "method": "BasicHttpRequest",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicHttpRequest",
+      "method": "BasicHttpRequest",
+      "signature": "(String,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.message",
+      "class": "BasicHttpRequest",
+      "method": "BasicHttpRequest",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http",
+      "class": "HttpRequest",
+      "method": "setUri",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http",
+      "class": "HttpRequestFactory",
+      "method": "newHttpRequest",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http",
+      "class": "HttpRequestFactory",
+      "method": "newHttpRequest",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "AsyncRequestBuilder",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(Method,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(Method,HttpHost,String,AsyncEntityProducer)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(Method,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(Method,URI,AsyncEntityProducer)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(String,HttpHost,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(String,HttpHost,String,AsyncEntityProducer)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(String,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.nio.support",
+      "class": "BasicRequestProducer",
+      "method": "BasicRequestProducer",
+      "signature": "(String,URI,AsyncEntityProducer)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "AbstractRequestBuilder",
+      "method": "setHttpHost",
+      "signature": "(HttpHost)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "AbstractRequestBuilder",
+      "method": "setUri",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "AbstractRequestBuilder",
+      "method": "setUri",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.core5.http.support",
+      "class": "BasicRequestBuilder",
+      "method": "trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Delete",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Delete",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Get",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Get",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Head",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Head",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Options",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Options",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Patch",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Patch",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Post",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Post",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Put",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Put",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Trace",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.fluent",
+      "class": "Request",
+      "method": "Trace",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpDelete",
+      "method": "HttpDelete",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpGet",
+      "method": "HttpGet",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpHead",
+      "method": "HttpHead",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpOptions",
+      "method": "HttpOptions",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpPatch",
+      "method": "HttpPatch",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpPost",
+      "method": "HttpPost",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpPut",
+      "method": "HttpPut",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpRequestBase",
+      "method": "setURI",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpRequestWrapper",
+      "method": "setURI",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "HttpTrace",
+      "method": "HttpTrace",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "delete",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "get",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "head",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "options",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "patch",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "post",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "put",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "setUri",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client.methods",
+      "class": "RequestBuilder",
+      "method": "trace",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client",
+      "class": "HttpClient",
+      "method": "execute",
+      "signature": "(HttpUriRequest,HttpContext)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client",
+      "class": "HttpClient",
+      "method": "execute",
+      "signature": "(HttpUriRequest,ResponseHandler,HttpContext)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.client",
+      "class": "HttpClient",
+      "method": "execute",
+      "signature": "(HttpUriRequest)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.impl.client",
+      "class": "RequestWrapper",
+      "method": "setURI",
+      "signature": "(URI)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.message",
+      "class": "BasicHttpEntityEnclosingRequest",
+      "method": "BasicHttpEntityEnclosingRequest",
+      "signature": "(RequestLine)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.message",
+      "class": "BasicHttpEntityEnclosingRequest",
+      "method": "BasicHttpEntityEnclosingRequest",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.message",
+      "class": "BasicHttpEntityEnclosingRequest",
+      "method": "BasicHttpEntityEnclosingRequest",
+      "signature": "(String,String,ProtocolVersion)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.message",
+      "class": "BasicHttpRequest",
+      "method": "BasicHttpRequest",
+      "signature": "(RequestLine)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.message",
+      "class": "BasicHttpRequest",
+      "method": "BasicHttpRequest",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http.message",
+      "class": "BasicHttpRequest",
+      "method": "BasicHttpRequest",
+      "signature": "(String,String,ProtocolVersion)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.http",
+      "class": "HttpRequestFactory",
+      "method": "newHttpRequest",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "hq-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.codehaus.cargo.container.installer",
+      "class": "ZipURLInstaller",
+      "method": "ZipURLInstaller",
+      "signature": "(URL,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.eclipse.jetty.client",
+      "class": "HttpClient",
+      "method": "GET",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.eclipse.jetty.client",
+      "class": "HttpClient",
+      "method": "newRequest",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.influxdb",
+      "class": "InfluxDBFactory",
+      "method": "connect",
+      "signature": "(String,String,String,OkHttpClient$Builder)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jdbi.v3.core",
+      "class": "Jdbi",
+      "method": "create",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jdbi.v3.core",
+      "class": "Jdbi",
+      "method": "create",
+      "signature": "(String,Properties)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jdbi.v3.core",
+      "class": "Jdbi",
+      "method": "create",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jdbi.v3.core",
+      "class": "Jdbi",
+      "method": "open",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jdbi.v3.core",
+      "class": "Jdbi",
+      "method": "open",
+      "signature": "(String,Properties)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jdbi.v3.core",
+      "class": "Jdbi",
+      "method": "open",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "HttpResponses",
+      "method": "staticResource",
+      "signature": "(URL)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "HttpResponses",
+      "method": "staticResource",
+      "signature": "(URL,long)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.kohsuke.stapler",
+      "class": "StaplerResponse",
+      "method": "reverseProxyTo",
+      "signature": "(URL,StaplerRequest)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.boot.jdbc",
+      "class": "DataSourceBuilder",
+      "method": "url",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.core.io",
+      "class": "ResourceLoader",
+      "method": "getResource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "RequestEntity",
+      "signature": "(HttpMethod,URI)",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "RequestEntity",
+      "signature": "(MultiValueMap,HttpMethod,URI)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "RequestEntity",
+      "signature": "(Object,HttpMethod,URI)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "RequestEntity",
+      "signature": "(Object,HttpMethod,URI,Type)",
+      "tainted_arg": "Argument[2]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "RequestEntity",
+      "signature": "(Object,MultiValueMap,HttpMethod,URI)",
+      "tainted_arg": "Argument[3]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "RequestEntity",
+      "signature": "(Object,MultiValueMap,HttpMethod,URI,Type)",
+      "tainted_arg": "Argument[3]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "delete",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "get",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "head",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "method",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "options",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "patch",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "post",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.http",
+      "class": "RequestEntity",
+      "method": "put",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.datasource",
+      "class": "AbstractDriverBasedDataSource",
+      "method": "setUrl",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.datasource",
+      "class": "DriverManagerDataSource",
+      "method": "DriverManagerDataSource",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.datasource",
+      "class": "DriverManagerDataSource",
+      "method": "DriverManagerDataSource",
+      "signature": "(String,Properties)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.datasource",
+      "class": "DriverManagerDataSource",
+      "method": "DriverManagerDataSource",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "delete",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "doExecute",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "exchange",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "getForEntity",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "getForObject",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "headForHeaders",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "optionsForAllow",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "patchForObject",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "postForEntity",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "postForLocation",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "postForObject",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.client",
+      "class": "RestTemplate",
+      "method": "put",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.reactive.function.client",
+      "class": "WebClient",
+      "method": "create",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.web.reactive.function.client",
+      "class": "WebClient$Builder",
+      "method": "baseUrl",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.libs.ws",
+      "class": "WSClient",
+      "method": "url",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "play.libs.ws",
+      "class": "StandaloneWSClient",
+      "method": "url",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "retrofit2",
+      "class": "Retrofit$Builder",
+      "method": "baseUrl",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "request-forgery",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "ssrf 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

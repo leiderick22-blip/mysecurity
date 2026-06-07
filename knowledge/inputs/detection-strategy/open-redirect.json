@@ -1,0 +1,48 @@
+{
+  "vuln_class": "open-redirect",
+  "type": "Open Redirect",
+  "cwe": "CWE-601",
+  "owasp": "A01:2021-Broken Access Control",
+  "severity_default": "medium",
+  "principle": "重定向目标 URL 用户可控且未白名单校验, 钓鱼/OAuth token 窃取。",
+  "exploitation": [
+    "?redirect=//evil.com",
+    "OAuth redirect_uri 未白名单",
+    "//evil.com 协议相对绕过"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "用户 URL→重定向 sink 数据流; barrier=URL 白名单校验。",
+    "secondary": [
+      "structural"
+    ],
+    "secondary_reason": "structural 查 redirect_uri 有无 allowlist。",
+    "method_chain": [
+      "1. regex: grep sendRedirect/redirect:/Location header",
+      "2. taint: 目标 URL 是否用户可控",
+      "3. structural: 有无白名单校验"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/open-redirect.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "重定向目标白名单校验",
+    "仅站内相对路径",
+    "固定配置 URL"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1566.002",
+      "technique": "Phishing: Spearphishing Link"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "重定向目标 allowlist + 仅允许站内相对路径",
+      "d3fend_id": null
+    },
+    "kill_chain": "delivery",
+    "note": "开放重定向常作为钓鱼链路/OAuth token 窃取的跳板。"
+  }
+}

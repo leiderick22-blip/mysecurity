@@ -7,14 +7,18 @@ from typing import Any
 
 
 def _find_knowledge_root() -> Path:
-    """Locate sechunter knowledge directory (sibling to mcp-server/)."""
+    """Locate knowledge directory. Priority: internal > sibling sechunter."""
     here = Path(__file__).resolve().parent
-    # mcp-server/src/sechunter_mcp/ → ../../.. = sechunter/
+    # 优先：mcp-server/knowledge/（打包在仓库内的）
+    internal = here.parent.parent / "knowledge"
+    if internal.is_dir() and any(internal.iterdir()):
+        return internal
+    # 备选：../../knowledge/（本地开发时，sechunter 同级）
     sechunter_root = here.parent.parent.parent
-    knowledge = sechunter_root / "knowledge"
-    if knowledge.is_dir():
-        return knowledge
-    raise FileNotFoundError(f"Knowledge directory not found at {knowledge}")
+    sibling = sechunter_root / "knowledge"
+    if sibling.is_dir():
+        return sibling
+    raise FileNotFoundError(f"Knowledge directory not found (tried {internal} and {sibling})")
 
 
 KNOWLEDGE_ROOT = _find_knowledge_root()

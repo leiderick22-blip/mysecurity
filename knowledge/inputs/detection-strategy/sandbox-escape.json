@@ -1,0 +1,49 @@
+{
+  "vuln_class": "sandbox-escape",
+  "type": "Sandbox Escape",
+  "cwe": "CWE-693",
+  "owasp": "LLM05:2025 Improper Output Handling",
+  "severity_default": "critical",
+  "principle": "受限执行环境(code sandbox/容器)的能力剥夺不彻底, 通过 deny-list 缺口/名称解析绕过/fail-open 逃逸出沙箱。",
+  "exploitation": [
+    "import os as _o; _o.system() 别名绕过 deny-list",
+    "ctypes.CDLL/exec 缺失项",
+    "非 remote 后端跳过 preflight",
+    "ld.so.preload/bind mount 逃逸"
+  ],
+  "detection": {
+    "primary": "structural",
+    "primary_reason": "沙箱逃逸是'防护机制完备性'问题 — 看 deny-list 的名称解析是否可绕过(别名/getattr)、是否 fail-open、是否所有路径都过 preflight。无传统 sink 数据流。",
+    "secondary": [
+      "regex"
+    ],
+    "secondary_reason": "regex 列出 deny-list 条目与危险调用做差集(找缺失项)。",
+    "method_chain": [
+      "1. structural: 读 preflight/deny-list 实现, 检查名称解析(别名/getattr/字符串拼接)能否绕过",
+      "2. 检查 fail-open(异常时 allow)+ 所有 backend 路径是否都跑 preflight",
+      "3. regex: 危险调用全集 - deny-list 已覆盖 = 缺失项"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/sandbox-escape.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "AST 规范化已处理别名",
+    "deny-list 完整且 fail-closed",
+    "已有运行时容器隔离兜底"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Privilege Escalation",
+      "technique_id": "T1611",
+      "technique": "Escape to Host"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "deny-list 名称解析规范化(防别名) + fail-closed + 全后端路径过 preflight + 容器隔离兜底",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "agent code sandbox 逃逸; ATT&CK T1611(逃逸到宿主)是最近的对应。"
+  }
+}

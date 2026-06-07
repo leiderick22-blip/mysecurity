@@ -1,0 +1,69 @@
+{
+  "model_id": "data-exposure-flow-model",
+  "version": "1.0",
+  "title": "敏感数据暴露本质链模型 — 数据流向控制(注入的对偶)",
+  "core_principle": "数据暴露的本质是'敏感数据流到了不该到的出口'。它是注入的对偶:注入是'不可信数据→可信执行点',暴露是'敏感数据→不可信出口'。同一套污点机制,方向相反。不变量:敏感数据的可见范围受控。最致命的失效不在'有没有脱敏',而在'敏感源识别不全'(漏标了一个敏感字段)和'出口未覆盖'(某条到 response/log/外部的路径上没脱敏)。Fortify 最大的非注入桶(Information Leak/Privacy Violation/Password in Config)全在这条链上。",
+  "invariant": "使敏感数据(凭据/PII/内部信息/密钥)只在授权范围内可见,不流向未授权的出口。",
+  "method": "essence-chain (见 README-essence-chain-method.md)",
+  "detection_mechanism_note": "Fortify/CodeQL 检测此类用的是 dataflow 分析(与 taint 同机制,方向相反):标记 sensitive source → 追传播 → 看是否到 leak sink 而未经 redaction barrier。本质链的 4 环就是这个分析的语义。",
+  "updated_at": "2026-06-01",
+
+  "essence_chain": {
+    "_doc": "敏感数据从产生到出口的生命周期。根/源头在 stage1(敏感源识别)— 漏标一个敏感字段,它的所有泄露路径都看不到。",
+    "links": [
+      {
+        "stage": 1,
+        "name": "敏感源识别 (Sensitive Source) — 根/源头",
+        "essence": "哪些数据是敏感的?(根 — 漏标一个,它怎么泄都发现不了)",
+        "question": "所有敏感数据(凭据/token/密钥/PII/内部错误/堆栈/内部接口结构)都被标记为敏感了吗?有没有'看起来普通其实敏感'的字段被漏标(内部ID/路径/版本)?",
+        "code_hints": ["搜 password/secret/token/key/apiKey/credential 字段", "搜 PII: phone/idcard/email/address/bankcard", "搜内部信息: stacktrace/exception/internal path/version/debug"],
+        "failures": ["漏标敏感字段(尤其PII和内部信息)", "把'内部数据'默认当不敏感", "新型敏感:LLM上下文/系统提示词/历史漏洞细节漏标"]
+      },
+      {
+        "stage": 2,
+        "name": "传播追踪 (Propagation)",
+        "essence": "敏感数据怎么流动?",
+        "question": "敏感值经过哪些赋值/拷贝/序列化传播?整个对象(含敏感字段)是否被整体序列化输出?",
+        "code_hints": ["对象整体 toJSON/序列化(带出敏感字段)", "日志打印整个 request/object", "DTO 未过滤直接返回 entity"],
+        "failures": ["整对象序列化带出敏感字段", "DTO=entity 未裁剪", "深拷贝/克隆传播"]
+      },
+      {
+        "stage": 3,
+        "name": "脱敏/裁剪 (Redaction barrier)",
+        "essence": "敏感数据到出口前有没有被脱敏/裁剪?(关键防线)",
+        "question": "这条路径上有没有 redaction(脱敏/掩码/字段裁剪/最小化返回)?脱敏是否彻底(部分掩码仍可推断)?",
+        "code_hints": ["@JsonIgnore/序列化白名单", "日志脱敏过滤器", "返回字段白名单 vs 黑名单(黑名单易漏)"],
+        "failures": ["无脱敏(裸返回)", "黑名单脱敏不全", "脱敏可逆/部分掩码可推断", "错误响应带内部细节"]
+      },
+      {
+        "stage": 4,
+        "name": "出口 (Exposure Sink)",
+        "essence": "数据最终流到哪个出口?谁能看到?",
+        "question": "出口是什么(HTTP response/log/外部API/缓存/前端/错误页)?该出口的可见范围是否超出授权(返给越权方/进日志被运维看/发给第三方)?",
+        "code_hints": ["HTTP response body", "logger.info(敏感)", "外发第三方/webhook", "前端可见的内部字段", "异常堆栈返回前端"],
+        "failures": ["敏感数据进 response 返给无权方", "凭据/PII 进日志", "外发第三方泄露", "错误堆栈暴露内部结构", "调试接口暴露全量"]
+      }
+    ]
+  },
+
+  "scenarios": {
+    "_doc": "暴露类型 = 本质链的(敏感源 × 出口)实例。",
+    "instances": [
+      {"id": "EXP-credential", "name": "凭据泄露", "typical_root": "凭据源识别", "root_focus": "凭据是否进 response/log/config/git", "key_failures": ["凭据明文返回", "凭据进日志", "硬编码凭据被读取暴露", "token 回显"]},
+      {"id": "EXP-pii", "name": "PII泄露", "typical_root": "PII源识别", "root_focus": "PII 是否脱敏后返回", "key_failures": ["PII 裸返回", "越权读他人PII", "PII 进日志"]},
+      {"id": "EXP-internal-info", "name": "内部信息泄露", "typical_root": "内部信息源识别", "root_focus": "错误/堆栈/版本/内部结构是否对外", "key_failures": ["异常堆栈返回前端", "内部路径/版本暴露", "debug 接口暴露", "内部API结构通过错误信息泄露"]},
+      {"id": "EXP-system-prompt", "name": "系统提示词/Agent上下文泄露", "typical_root": "LLM上下文源识别", "root_focus": "系统提示词/工具定义/历史记忆是否可被诱导吐出", "key_failures": ["prompt 泄露", "工具定义泄露", "跨会话记忆泄露(链到 agent memory 模型)"]}
+    ]
+  },
+
+  "audit_method": {
+    "steps": [
+      "1. 枚举出口:目标有哪些数据出口(response/log/外发/错误页)?",
+      "2. 反向标敏感源:从出口反推,哪些敏感数据可能流到这?重点找'漏标的敏感字段'。",
+      "3. 逐环审脱敏:这条 敏感源→出口 路径上有无完整脱敏?",
+      "4. 重点盯源头:根因多在'漏标了一个敏感字段'(内部信息/新型敏感最易漏)。",
+      "5. 与 auth/isolation 联动:'返给无权方'同时是 authz 问题(越权读),交叉验证。",
+      "6. 记录现状写入 security-profile。"
+    ]
+  }
+}

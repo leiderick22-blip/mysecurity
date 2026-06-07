@@ -1,0 +1,1316 @@
+{
+  "vuln_class": "sqli",
+  "sinks": [
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "delete",
+      "signature": "(Uri,String,String[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "query",
+      "signature": "(Uri,String[],String,String[],String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "query",
+      "signature": "(Uri,String[],String,String[],String,CancellationSignal)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentProvider",
+      "method": "update",
+      "signature": "(Uri,ContentValues,String,String[])",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentResolver",
+      "method": "delete",
+      "signature": "(Uri,String,String[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentResolver",
+      "method": "query",
+      "signature": "(Uri,String[],String,String[],String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentResolver",
+      "method": "query",
+      "signature": "(Uri,String[],String,String[],String,CancellationSignal)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.content",
+      "class": "ContentResolver",
+      "method": "update",
+      "signature": "(Uri,ContentValues,String,String[])",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database",
+      "class": "DatabaseUtils",
+      "method": "blobFileDescriptorForQuery",
+      "signature": "(SQLiteDatabase,String,String[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database",
+      "class": "DatabaseUtils",
+      "method": "createDbFromSqlStatements",
+      "signature": "(Context,String,int,String)",
+      "tainted_arg": "Argument[3]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database",
+      "class": "DatabaseUtils",
+      "method": "longForQuery",
+      "signature": "(SQLiteDatabase,String,String[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database",
+      "class": "DatabaseUtils",
+      "method": "queryNumEntries",
+      "signature": "(SQLiteDatabase,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database",
+      "class": "DatabaseUtils",
+      "method": "queryNumEntries",
+      "signature": "(SQLiteDatabase,String,String)",
+      "tainted_arg": "Argument[1..2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database",
+      "class": "DatabaseUtils",
+      "method": "queryNumEntries",
+      "signature": "(SQLiteDatabase,String,String,String[])",
+      "tainted_arg": "Argument[1..2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database",
+      "class": "DatabaseUtils",
+      "method": "stringForQuery",
+      "signature": "(SQLiteDatabase,String,String[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "compileStatement",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "delete",
+      "signature": "(String,String,String[])",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "execPerConnectionSQL",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "execSQL",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "execSQL",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(String,String[],String,String[],String,String,String)",
+      "tainted_arg": "Argument[0..2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(String,String[],String,String[],String,String,String)",
+      "tainted_arg": "Argument[4..6]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[4..7]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[3]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[5..8]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[3]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "query",
+      "signature": "(boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[5..8]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[3]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[4]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[6..9]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[3]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[4]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "queryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,boolean,String,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[6..9]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "rawQuery",
+      "signature": "(String,String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "rawQuery",
+      "signature": "(String,String[],CancellationSignal)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "rawQueryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,String,String[],String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "rawQueryWithFactory",
+      "signature": "(SQLiteDatabase$CursorFactory,String,String[],String,CancellationSignal)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "update",
+      "signature": "(String,ContentValues,String,String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "update",
+      "signature": "(String,ContentValues,String,String[])",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "updateWithOnConflict",
+      "signature": "(String,ContentValues,String,String[],int)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteDatabase",
+      "method": "updateWithOnConflict",
+      "signature": "(String,ContentValues,String,String[],int)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "delete",
+      "signature": "(SQLiteDatabase,String,String[])",
+      "tainted_arg": "Argument[this]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "delete",
+      "signature": "(SQLiteDatabase,String,String[])",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "insert",
+      "signature": "(SQLiteDatabase,ContentValues)",
+      "tainted_arg": "Argument[this]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String)",
+      "tainted_arg": "Argument[this]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String)",
+      "tainted_arg": "Argument[4..6]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[this]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String)",
+      "tainted_arg": "Argument[4..7]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[this]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "query",
+      "signature": "(SQLiteDatabase,String[],String,String[],String,String,String,String,CancellationSignal)",
+      "tainted_arg": "Argument[4..7]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "update",
+      "signature": "(SQLiteDatabase,ContentValues,String,String[])",
+      "tainted_arg": "Argument[this]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "android.database.sqlite",
+      "class": "SQLiteQueryBuilder",
+      "method": "update",
+      "signature": "(SQLiteDatabase,ContentValues,String,String[])",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.alibaba.druid.sql.repository",
+      "class": "SchemaRepository",
+      "method": "console",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.persistence",
+      "class": "EntityManager",
+      "method": "createNativeQuery",
+      "signature": "(String,Class)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "jakarta.persistence",
+      "class": "EntityManager",
+      "method": "createQuery",
+      "signature": "(CriteriaDelete)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Connection",
+      "method": "prepareCall",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Connection",
+      "method": "prepareStatement",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "DatabaseMetaData",
+      "method": "getColumns",
+      "signature": "(String,String,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "DatabaseMetaData",
+      "method": "getPrimaryKeys",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Statement",
+      "method": "addBatch",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Statement",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Statement",
+      "method": "executeLargeUpdate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Statement",
+      "method": "executeQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Statement",
+      "method": "executeUpdate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "liquibase.database.jvm",
+      "class": "JdbcConnection",
+      "method": "prepareStatement",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "liquibase.statement.core",
+      "class": "RawSqlStatement",
+      "method": "RawSqlStatement",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.hive.metastore.api",
+      "class": "DefaultConstraintsRequest",
+      "method": "DefaultConstraintsRequest",
+      "signature": "(String,String,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.hive.metastore",
+      "class": "ObjectStore",
+      "method": "updatePartitionColumnStatistics",
+      "signature": "(ColumnStatistics,List,String,long)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hadoop.hive.metastore",
+      "class": "ObjectStore",
+      "method": "updatePartitionColumnStatistics",
+      "signature": "(ColumnStatistics,List)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hive.hcatalog.templeton",
+      "class": "HcatDelegator",
+      "method": "addOneColumn",
+      "signature": "(String,String,String,ColumnDesc)",
+      "tainted_arg": "Argument[3]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.ibatis.jdbc",
+      "class": "SqlRunner",
+      "method": "delete",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.ibatis.jdbc",
+      "class": "SqlRunner",
+      "method": "insert",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.ibatis.jdbc",
+      "class": "SqlRunner",
+      "method": "run",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.ibatis.jdbc",
+      "class": "SqlRunner",
+      "method": "selectAll",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.ibatis.jdbc",
+      "class": "SqlRunner",
+      "method": "selectOne",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.ibatis.jdbc",
+      "class": "SqlRunner",
+      "method": "update",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate",
+      "class": "Session",
+      "method": "createQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate",
+      "class": "Session",
+      "method": "createSQLQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate",
+      "class": "SharedSessionContract",
+      "method": "createQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate",
+      "class": "SharedSessionContract",
+      "method": "createSQLQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate.query",
+      "class": "QueryProducer",
+      "method": "createNativeQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate.query",
+      "class": "QueryProducer",
+      "method": "createNativeMutationQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate.query",
+      "class": "QueryProducer",
+      "method": "createQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate.query",
+      "class": "QueryProducer",
+      "method": "createMutationQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate.query",
+      "class": "QueryProducer",
+      "method": "createSelectionQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.hibernate.query",
+      "class": "QueryProducer",
+      "method": "createSQLQuery",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.jooq",
+      "class": "PlainSQL",
+      "method": "",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.keycloak.models.map.storage",
+      "class": "MapStorage",
+      "method": "delete",
+      "signature": "(QueryParameters)",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "batchUpdate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "batchUpdate",
+      "signature": "(String[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "query",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "queryForList",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "queryForMap",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "queryForObject",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "queryForRowSet",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "queryForStream",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core",
+      "class": "JdbcTemplate",
+      "method": "update",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "batchUpdate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "execute",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "query",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "queryForList",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "queryForMap",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "queryForObject",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "queryForRowSet",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "queryForStream",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.core.namedparam",
+      "class": "NamedParameterJdbcOperations",
+      "method": "update",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "BatchSqlUpdate",
+      "method": "BatchSqlUpdate",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "MappingSqlQuery",
+      "method": "MappingSqlQuery",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "MappingSqlQueryWithParameters",
+      "method": "MappingSqlQueryWithParameters",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "RdbmsOperation",
+      "method": "setSql",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "SqlCall",
+      "method": "SqlCall",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "SqlFunction",
+      "method": "SqlFunction",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "SqlQuery",
+      "method": "SqlQuery",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "SqlUpdate",
+      "method": "SqlUpdate",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jdbc.object",
+      "class": "UpdatableSqlQuery",
+      "method": "UpdatableSqlQuery",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "sql-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "sqli 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

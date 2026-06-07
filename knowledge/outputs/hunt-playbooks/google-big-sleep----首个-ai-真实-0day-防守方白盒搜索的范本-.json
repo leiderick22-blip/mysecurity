@@ -1,0 +1,13 @@
+{
+  "id": "google-big-sleep-——-首个-ai-真实-0day(防守方白盒搜索的范本)",
+  "name": "Google Big Sleep —— 首个 AI 真实 0day(防守方白盒搜索的范本)",
+  "vuln_class": "google-big-sleep-——-首个-ai-真实-0day(防守方白盒搜索的范本)",
+  "lifecycle": "candidate",
+  "provenance": "external-kb",
+  "trust_level": "medium",
+  "strategic_note": "来自 pentest-agent-schools frontier-milestones, 待本地验证",
+  "kb_ref": "international/frontier-milestones.md#Google Big Sleep —— 首个 AI 真实 0day(防守方白盒搜索的范本)",
+  "independent_verifications": 0,
+  "consecutive_misses": 0,
+  "evidence_findings": []
+}

@@ -1,0 +1,96 @@
+{
+  "vuln_class": "xslt-injection",
+  "sinks": [
+    {
+      "pkg": "javax.xml.transform",
+      "class": "Transformer",
+      "method": "transform",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "net.sf.saxon.s9api",
+      "class": "Xslt30Transformer",
+      "method": "applyTemplates",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "net.sf.saxon.s9api",
+      "class": "Xslt30Transformer",
+      "method": "callFunction",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "net.sf.saxon.s9api",
+      "class": "Xslt30Transformer",
+      "method": "callTemplate",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "net.sf.saxon.s9api",
+      "class": "Xslt30Transformer",
+      "method": "transform",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "net.sf.saxon.s9api",
+      "class": "XsltTransformer",
+      "method": "transform",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.transform",
+      "class": "XSLTUtils",
+      "method": "transform",
+      "signature": "(Templates,InputStream)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.transform",
+      "class": "XSLTUtils",
+      "method": "transform",
+      "signature": "(Templates,Reader)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.cxf.transform",
+      "class": "XSLTUtils",
+      "method": "transform",
+      "signature": "(Templates,Document)",
+      "tainted_arg": "Argument[0]",
+      "kind": "xslt-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "xslt-injection 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

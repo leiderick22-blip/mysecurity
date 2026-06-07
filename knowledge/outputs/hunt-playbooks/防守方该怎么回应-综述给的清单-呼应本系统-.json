@@ -1,0 +1,13 @@
+{
+  "id": "防守方该怎么回应(综述给的清单,呼应本系统)",
+  "name": "防守方该怎么回应(综述给的清单,呼应本系统)",
+  "vuln_class": "防守方该怎么回应(综述给的清单,呼应本系统)",
+  "lifecycle": "candidate",
+  "provenance": "external-kb",
+  "trust_level": "medium",
+  "strategic_note": "来自 pentest-agent-schools frontier-milestones, 待本地验证",
+  "kb_ref": "international/frontier-milestones.md#防守方该怎么回应(综述给的清单,呼应本系统)",
+  "independent_verifications": 0,
+  "consecutive_misses": 0,
+  "evidence_findings": []
+}

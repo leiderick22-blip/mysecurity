@@ -1,0 +1,49 @@
+{
+  "vuln_class": "sensitive-leak",
+  "type": "Sensitive Data Exposure",
+  "cwe": "CWE-200",
+  "owasp": "A02:2021-Cryptographic Failures",
+  "severity_default": "high",
+  "principle": "敏感数据(密码/手机/身份证/密钥)未脱敏就返回响应/写日志, 或接口过度暴露字段。",
+  "exploitation": [
+    "接口返回明文密码/client_secret",
+    "日志打印 token/验证码",
+    "脱敏开关可被 header 关闭",
+    "list 接口批量泄露 PII"
+  ],
+  "detection": {
+    "primary": "dataflow",
+    "primary_reason": "敏感数据泄露是'敏感值→输出'的值流向问题(非不可信输入污染): 追 password/secret 字段是否流到 response/log 而未脱敏。",
+    "secondary": [
+      "structural",
+      "regex"
+    ],
+    "secondary_reason": "structural 查脱敏拦截器是否覆盖该路径; regex 定位 log.info(...password) / 返回实体含敏感字段。",
+    "method_chain": [
+      "1. regex: grep log.*(password|token|secret|code) + 返回 DTO 含 passwordHash/clientSecret",
+      "2. dataflow: 敏感字段是否流到 response body / logger 而无 mask",
+      "3. structural: 脱敏拦截器(UnmaskHeaderInterceptor)是否对该路径生效 + 能否被 X-Unmask header 关闭"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/sensitive-leak.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "已脱敏(***)",
+    "字段在 mapCatalogRow 里被注释掉不返回",
+    "仅 DEBUG 级日志(生产不输出)"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Collection",
+      "technique_id": "T1213",
+      "technique": "Data from Information Repositories"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "字段级脱敏/加密 + 响应体白名单 + 日志敏感字段过滤",
+      "d3fend_id": null
+    },
+    "kill_chain": "actions-on-objectives"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "AUTH-BYPASS-DEV-LOGIN-2026-001",
+  "title": "OAuth2 dev-login 后门端点匿名访问",
+  "vuln_classes": [
+    "auth-bypass"
+  ],
+  "applicable_target_types": [
+    "repo+web",
+    "web",
+    "api"
+  ],
+  "applicable_tech_stack": [
+    "java-spring-boot",
+    "spring-security",
+    "oauth2"
+  ],
+  "severity_typical": "critical",
+  "cwe": [
+    "CWE-489",
+    "CWE-1007"
+  ],
+  "owasp_top10": [
+    "A07:2021-Identification and Authentication Failures"
+  ],
+  "detection": {
+    "static_indicators": [
+      "Controller 中存在 path 包含 'dev', 'debug', 'test', 'mock' 的端点",
+      "OAuth2 配置类 PermitAll 列表包含开发态端点",
+      "代码中出现 #if-debug, @Profile('dev'), if(env=='dev') 类条件分支访问鉴权",
+      "Spring Security 配置 .antMatchers(...).permitAll() 包含可疑路径"
+    ],
+    "dynamic_indicators": [
+      "无 token 直接 GET/POST 端点返回 200 而非 401",
+      "/api/v1/oauth2/dev-login, /auth/test-token, /debug/login 类路径可达",
+      "响应 body 含完整 token / userInfo 但请求无认证头"
+    ],
+    "langfuse_indicators": [
+      "trace 中出现 user_id=test/admin/dev 但无关联认证流程",
+      "短时间内大量不同 user_id 的 dev-login 调用"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. 收集端点: 爬虫 + Burp 历史 + 反编译 jar 找 @RequestMapping",
+      "2. 用 PathFinder 关键字过滤: /dev, /debug, /test, /mock, /internal",
+      "3. 对每个候选端点匿名 (无 token / 空 token / 伪造 token) 各发一次",
+      "4. 比对响应: 200 + biz_code 0 = 真 bypass; 200 + biz_code 401 = 防护生效",
+      "5. 拿到 token 后用 /api/v1/users 看是否拿到真实用户列表 (确认是否能横向)"
+    ],
+    "poc_template_ref": "hunt-poc-archive/auth-bypass/oauth2-dev-login.md"
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "biz_code 401 的 bypass 不算",
+      "description": "HTTP 200 + biz_code 401 表示业务层防护生效, 不是 bypass"
+    },
+    {
+      "type": "false_positive",
+      "rule": "测试账号是否本就是 SUPER_ADMIN",
+      "description": "如果测试账号本身有最高权限, '能访问'是预期行为, 不是 bypass; 必须用匿名/低权账号验证"
+    },
+    {
+      "type": "false_negative",
+      "rule": "404 也可能是 bypass 的伪装",
+      "description": "某些后端配 disable-when-unauth=404 而不是 401, 看响应头/body 长度差异"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "kdmanage-backend",
+      "finding_id": "vul-001",
+      "endpoint": "/kdmanage/api/v1/oauth2/dev-login",
+      "verdict": "verified",
+      "discovered_at": "2026-05-29",
+      "report_ref": "repos/kdmanage-backend-feature_sit/kdmanage-backend/vuln-report/REAL_vulns_2026-05-29.md"
+    }
+  ],
+  "references": [
+    "https://cwe.mitre.org/data/definitions/489.html",
+    "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/"
+  ],
+  "added_at": "2026-05-29",
+  "validated_by": "kingdee security team",
+  "lifecycle": "active",
+  "independent_verifications": 2,
+  "consecutive_misses": 0,
+  "success_rate": 1.0,
+  "evidence_findings": [
+    "vul-001"
+  ],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "查找任何 dev/debug/test/mock 前缀的认证端点, 或 Spring Security permitAll 列表中的开发态路径, 或 @Profile('dev') 条件下绕过鉴权的分支"
+  }
+}

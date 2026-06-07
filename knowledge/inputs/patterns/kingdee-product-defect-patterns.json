@@ -1,0 +1,116 @@
+{
+  "id": "kingdee-product-defect-patterns",
+  "title": "金蝶产品线安全缺陷统计模式（2025H1-2026Q1）",
+  "version": "1.0",
+  "domain": "PRODUCT_SECURITY",
+  "last_updated": "2026-06-07",
+  "source": "内部安全测试结果 4份产品线缺陷清单(苍穹星瀚/星空旗舰/小微/星空企业&标准)",
+  "data_window": "2025-01 ~ 2026-03",
+  "total_defects": 6643,
+  "patterns": [
+    {
+      "id": "PAT-DEFECT-01",
+      "name": "越权家族主导型缺陷分布",
+      "category": "漏洞分布模式",
+      "description": "越权类漏洞（纵向+横向+通用+权限缺失+绕过）合计占比37%，是绝对主力漏洞类型",
+      "evidence": {
+        "纵向越权": 812,
+        "越权访问_通用": 794,
+        "权限未绑定_缺失": 404,
+        "权限绕过_未授权": 391,
+        "横向越权": 55,
+        "合计": 2456,
+        "占比": "37%"
+      },
+      "detection_implication": "优先建立权限绑定缺失的structural检测规则（按钮/接口无@RequirePermission注解）",
+      "maps_detection_strategy": ["auth-bypass.json", "idor.json"]
+    },
+    {
+      "id": "PAT-DEFECT-02",
+      "name": "信息泄露高频模式",
+      "category": "漏洞分布模式",
+      "description": "信息泄露占17.3%，大量接口响应回显敏感字段，脱敏机制未全面落地",
+      "evidence": {
+        "数量": 1148,
+        "占比": "17.3%",
+        "典型关键词": ["接口返回敏感信息", "明文", "回显", "脱敏"]
+      },
+      "detection_implication": "Response 字段扫描：idCard/phone/password/bankAccount 等字段未脱敏",
+      "maps_detection_strategy": ["sensitive-leak.json"]
+    },
+    {
+      "id": "PAT-DEFECT-03",
+      "name": "高危注入低频但致命",
+      "category": "漏洞分布模式",
+      "description": "SQL注入+命令注入+反序列化合计164条仅占2.5%，但单条均为Critical级",
+      "evidence": {
+        "SQL注入": 107,
+        "命令注入_RCE": 47,
+        "反序列化": 10,
+        "合计": 164,
+        "占比": "2.5%"
+      },
+      "detection_implication": "低频但需taint分析全覆盖，PostgreSQL特有语法绕过需专项规则",
+      "maps_detection_strategy": ["sqli.json", "command-injection.json", "deserialization.json"]
+    },
+    {
+      "id": "PAT-DEFECT-04",
+      "name": "小微产品高危密度异常",
+      "category": "产品线风险模式",
+      "description": "小微产品的高优先级(P0/紧急)占比16.7%，远超苍穹星瀚(3.9%)和星空旗舰(8.1%)",
+      "evidence": {
+        "小微_P0比例": "16.7% (114/684)",
+        "星空旗舰_P0比例": "8.1% (82/1011)",
+        "星空企业标准_P0比例": "6.3% (17/268)",
+        "苍穹星瀚_P0比例": "3.9% (185/4680)"
+      },
+      "detection_implication": "小微产品安全基线较弱，狩猎时应提高该产品线的覆盖优先级",
+      "risk_assessment": "安全成熟度与产品体量呈负相关——小产品更容易缺乏安全投入"
+    },
+    {
+      "id": "PAT-DEFECT-05",
+      "name": "开发服务云热区效应",
+      "category": "模块风险模式",
+      "description": "开发服务云独占24.8%缺陷（1647条），平台框架代码攻击面大",
+      "evidence": {
+        "开发服务云": 1647,
+        "财务云": 483,
+        "AI服务云": 381,
+        "占比": "开发服务云占24.8%"
+      },
+      "detection_implication": "平台框架层的权限模型设计缺陷影响所有上层业务云",
+      "maps_detection_strategy": ["auth-bypass.json"]
+    },
+    {
+      "id": "PAT-DEFECT-06",
+      "name": "PostgreSQL主力数据库SQL注入特化",
+      "category": "技术栈风险模式",
+      "description": "PostgreSQL占61.5%为主力数据库，SQL注入检测需覆盖PG特有语法",
+      "evidence": {
+        "PostgreSQL": "2294 (61.5%)",
+        "MySQL_5_7": "1164 (31.2%)",
+        "SQL_Server": "268 (7.2%)"
+      },
+      "detection_implication": "sink-dictionary需包含PG特有函数（string_agg/array_agg/$$引用/copy to等）",
+      "maps_detection_strategy": ["sqli.json"]
+    },
+    {
+      "id": "PAT-DEFECT-07",
+      "name": "集中测试峰值月份模式",
+      "category": "时序模式",
+      "description": "2025-06出现1221条峰值（是均值的2.5倍），对应集中安全测试/渗透活动",
+      "evidence": {
+        "峰值月": "2025-06: 1221条",
+        "月均": "~443条",
+        "次峰值": "2025-08: 594, 2025-12: 562"
+      },
+      "detection_implication": "安全测试活动可能存在周期性盲区，非测试月份发现量下降不代表风险下降"
+    }
+  ],
+  "hunt_priority_guidance": {
+    "top_targets_by_volume": ["权限绑定缺失", "纵向越权", "信息泄露"],
+    "top_targets_by_severity": ["SQL注入", "命令注入/RCE", "反序列化"],
+    "high_risk_modules": ["开发服务云", "财务云", "AI服务云", "集成服务云"],
+    "high_risk_teams": ["云架构项目组", "Agent平台项目组", "基础服务项目组"]
+  }
+}

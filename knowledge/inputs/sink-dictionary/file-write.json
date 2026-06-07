@@ -1,0 +1,356 @@
+{
+  "vuln_class": "file-write",
+  "sinks": [
+    {
+      "pkg": "com.google.common.io",
+      "class": "Files",
+      "method": "write",
+      "signature": "(byte[],File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson",
+      "class": "FilePath",
+      "method": "write",
+      "signature": "(String,String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "hudson.util",
+      "class": "TextFile",
+      "method": "write",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileOutputStream",
+      "method": "write",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "append",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "format",
+      "signature": "(Locale,String,Object[])",
+      "tainted_arg": "Argument[1..2]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "format",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "print",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "printf",
+      "signature": "(Locale,String,Object[])",
+      "tainted_arg": "Argument[1..2]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "printf",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "println",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "write",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintStream",
+      "method": "writeBytes",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "format",
+      "signature": "(Locale,String,Object[])",
+      "tainted_arg": "Argument[1..2]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "format",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "print",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "printf",
+      "signature": "(Locale,String,Object[])",
+      "tainted_arg": "Argument[1..2]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "printf",
+      "signature": "(String,Object[])",
+      "tainted_arg": "Argument[0..1]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "PrintWriter",
+      "method": "println",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "RandomAccessFile",
+      "method": "write",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "RandomAccessFile",
+      "method": "writeBytes",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "RandomAccessFile",
+      "method": "writeChars",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "RandomAccessFile",
+      "method": "writeUTF",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "Writer",
+      "method": "append",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "Writer",
+      "method": "write",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.channels",
+      "class": "FileChannel",
+      "method": "write",
+      "signature": "(ByteBuffer,long)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.channels",
+      "class": "FileChannel",
+      "method": "write",
+      "signature": "(ByteBuffer)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "copy",
+      "signature": "(InputStream,Path,CopyOption[])",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "write",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "writeString",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "file-content-store",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.zip",
+      "class": "ZipOutputStream",
+      "method": "putNextEntry",
+      "signature": "(ZipEntry)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "writeLines",
+      "signature": "(File,String,Collection,String)",
+      "tainted_arg": "Argument[3]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "writeStringToFile",
+      "signature": "(File,String,Charset,boolean)",
+      "tainted_arg": "Argument[1]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "copyInputStreamToFile",
+      "signature": "(InputStream,File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.commons.io",
+      "class": "FileUtils",
+      "method": "copyToFile",
+      "signature": "(InputStream,File)",
+      "tainted_arg": "Argument[0]",
+      "kind": "file-content-store",
+      "provenance": "ai-manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "file-write 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

@@ -1,0 +1,5966 @@
+{
+  "vuln_class": "_neutral",
+  "neutral": [
+    {
+      "pkg": "java.io",
+      "class": "Closeable",
+      "method": "close",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "DataOutput",
+      "method": "writeBoolean",
+      "signature": "(boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "delete",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "exists",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "isFile",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "length",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "isDirectory",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "listFiles",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "mkdirs",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileInputStream",
+      "method": "FileInputStream",
+      "signature": "(File)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileInputStream",
+      "method": "FileInputStream",
+      "signature": "(FileDescriptor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "FileInputStream",
+      "method": "FileInputStream",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "InputStream",
+      "method": "close",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "OutputStream",
+      "method": "flush",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.io",
+      "class": "File",
+      "method": "compareTo",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang.invoke",
+      "class": "MethodHandles",
+      "method": "lookup",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "AbstractStringBuilder",
+      "method": "indexOf",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "AbstractStringBuilder",
+      "method": "indexOf",
+      "signature": "(String,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "AbstractStringBuilder",
+      "method": "lastIndexOf",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "AbstractStringBuilder",
+      "method": "lastIndexOf",
+      "signature": "(String,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "AbstractStringBuilder",
+      "method": "length",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "AbstractStringBuilder",
+      "method": "setCharAt",
+      "signature": "(int,char)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "AbstractStringBuilder",
+      "method": "setLength",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Boolean",
+      "method": "booleanValue",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Boolean",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Boolean",
+      "method": "parseBoolean",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Boolean",
+      "method": "valueOf",
+      "signature": "(boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "CharSequence",
+      "method": "length",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "forName",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "getCanonicalName",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "getClassLoader",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "getName",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "getResource",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "getResourceAsStream",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "getSimpleName",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "isAssignableFrom",
+      "signature": "(Class)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "isInstance",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Class",
+      "method": "toString",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "findResource",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getDefinedPackage",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getDefinedPackage",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getName",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getParent",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getResource",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getResourceAsStream",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getSystemResource",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "getUnnamedModule",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "loadClass",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "loadClass",
+      "signature": "(String,boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "setClassAssertionStatus",
+      "signature": "(String,boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ClassLoader",
+      "method": "setPackageAssertionStatus",
+      "signature": "(String,boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Comparable",
+      "method": "compareTo",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Enum",
+      "method": "Enum",
+      "signature": "(String,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Enum",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Enum",
+      "method": "hashCode",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Enum",
+      "method": "name",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Enum",
+      "method": "ordinal",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Enum",
+      "method": "toString",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Integer",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Long",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Object",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Object",
+      "method": "getClass",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Object",
+      "method": "hashCode",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Runtime",
+      "method": "getRuntime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "compareTo",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "contains",
+      "signature": "(CharSequence)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "endsWith",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "equalsIgnoreCase",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "hashCode",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "indexOf",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "indexOf",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "isEmpty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "lastIndexOf",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "lastIndexOf",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "length",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "startsWith",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "valueOf",
+      "signature": "(boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "String",
+      "method": "valueOf",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "currentTimeMillis",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "exit",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "getenv",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "identityHashCode",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "lineSeparator",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "System",
+      "method": "nanoTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Thread",
+      "method": "currentThread",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Thread",
+      "method": "getContextClassLoader",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Thread",
+      "method": "interrupt",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Thread",
+      "method": "sleep",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Thread",
+      "method": "start",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "addSuppressed",
+      "signature": "(Throwable)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "fillInStackTrace",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "getStackTrace",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "getSuppressed",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "printStackTrace",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "printStackTrace",
+      "signature": "(PrintStream)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "printStackTrace",
+      "signature": "(PrintWriter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "Throwable",
+      "method": "setStackTrace",
+      "signature": "(StackTraceElement[])",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang.reflect",
+      "class": "Constructor",
+      "method": "newInstance",
+      "signature": "(Object[])",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang.reflect",
+      "class": "Field",
+      "method": "get",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang.reflect",
+      "class": "Method",
+      "method": "getName",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang.reflect",
+      "class": "Method",
+      "method": "invoke",
+      "signature": "(Object,Object[])",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ScopedValue",
+      "method": "newInstance",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.lang",
+      "class": "ScopedValue",
+      "method": "isBound",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.math",
+      "class": "BigDecimal",
+      "method": "compareTo",
+      "signature": "(BigDecimal)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "Socket",
+      "method": "getOutputStream",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "Socket",
+      "method": "connect",
+      "signature": "(SocketAddress)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "Socket",
+      "method": "connect",
+      "signature": "(SocketAddress,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "getContent",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "getDefaultPort",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "getPort",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "getProtocol",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "openConnection",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.net",
+      "class": "URL",
+      "method": "openStream",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.charset",
+      "class": "Charset",
+      "method": "name",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "copy",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createDirectories",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createDirectory",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createFile",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createLink",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createSymbolicLink",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createTempDirectory",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "createTempFile",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "delete",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "deleteIfExists",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "getFileStore",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "exists",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "lines",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "move",
+      "signature": "",
+      "neutral_kind": "df-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "newBufferedReader",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "newBufferedWriter",
+      "signature": "",
+      "neutral_kind": "df-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "newInputStream",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "newOutputStream",
+      "signature": "",
+      "neutral_kind": "df-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "notExists",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "probeContentType",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "readAllBytes",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "readAllLines",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "readString",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "write",
+      "signature": "",
+      "neutral_kind": "df-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "writeString",
+      "signature": "",
+      "neutral_kind": "df-manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "getLastModifiedTime",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "getOwner",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "getPosixFilePermissions",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isDirectory",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isExecutable",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isHidden",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isReadable",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isRegularFile",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isSameFile",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isSymbolicLink",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "isWritable",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "setLastModifiedTime",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file",
+      "class": "Files",
+      "method": "size",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file.spi",
+      "class": "FileSystemProvider",
+      "method": "isHidden",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio.file.spi",
+      "class": "FileSystemProvider",
+      "method": "isSameFile",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio",
+      "class": "Buffer",
+      "method": "position",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio",
+      "class": "Buffer",
+      "method": "remaining",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.nio",
+      "class": "ByteBuffer",
+      "method": "allocate",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "CertificateFactory",
+      "signature": "(CertificateFactorySpi,Provider,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "generateCertificate",
+      "signature": "(InputStream)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "generateCertificates",
+      "signature": "(InputStream)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "generateCertPath",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "generateCRL",
+      "signature": "(InputStream)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "generateCRLs",
+      "signature": "(InputStream)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "getCertPathEncodings",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "getInstance",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "getProvider",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertificateFactory",
+      "method": "getType",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "CertStore",
+      "signature": "(CertStoreSpi,Provider,String,CertStoreParameters)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "getCertificates",
+      "signature": "(CertSelector)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "getCertStoreCertificates",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "getCRLs",
+      "signature": "(CRLSelector)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "getDefaultType",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "getInstance",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "getProvider",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "CertStore",
+      "method": "getType",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "PKIXParameters",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "addCertPathChecker",
+      "signature": "(PKIXCertPathChecker)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "addCertStore",
+      "signature": "(CertStore)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getCertPathCheckers",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getCertStores",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getDate",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getInitialPolicies",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getPolicyQualifiersRejected",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getSigProvider",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getTargetCertConstraints",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "getTrustAnchors",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "setAnyPolicyInhibited",
+      "signature": "(boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "setCertPathCheckers",
+      "signature": "(List)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "setCertStores",
+      "signature": "(List)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "setDate",
+      "signature": "(Date)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "setSigProvider",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "setTargetConstraints",
+      "signature": "(CertSelector)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security.cert",
+      "class": "PKIXParameters",
+      "method": "setTrustAnchors",
+      "signature": "(Set)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security",
+      "class": "MessageDigest",
+      "method": "digest",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security",
+      "class": "MessageDigest",
+      "method": "digest",
+      "signature": "(byte[])",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.security",
+      "class": "MessageDigest",
+      "method": "digest",
+      "signature": "(byte[],int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Connection",
+      "method": "createStatement",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "PreparedStatement",
+      "method": "executeUpdate",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "PreparedStatement",
+      "method": "executeQuery",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "PreparedStatement",
+      "method": "setInt",
+      "signature": "(int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "PreparedStatement",
+      "method": "setLong",
+      "signature": "(int,long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "PreparedStatement",
+      "method": "setString",
+      "signature": "(int,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "ResultSet",
+      "method": "next",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.sql",
+      "class": "Statement",
+      "method": "close",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.text",
+      "class": "Collator",
+      "method": "compare",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.text",
+      "class": "Collator",
+      "method": "equals",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.text",
+      "class": "RuleBasedCollator",
+      "method": "compare",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoZonedDateTime",
+      "method": "toInstant",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "atTime",
+      "signature": "(LocalTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "atTime",
+      "signature": "(LocalTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "getChronology",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "getEra",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDate",
+      "method": "until",
+      "signature": "(ChronoLocalDate)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDateTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDateTime",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoLocalDateTime",
+      "method": "getChronology",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoPeriod",
+      "method": "between",
+      "signature": "(ChronoLocalDate,ChronoLocalDate)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoPeriod",
+      "method": "getChronology",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoPeriod",
+      "method": "minus",
+      "signature": "(TemporalAmount)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoPeriod",
+      "method": "negated",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoPeriod",
+      "method": "plus",
+      "signature": "(TemporalAmount)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoZonedDateTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoZonedDateTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoZonedDateTime",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoZonedDateTime",
+      "method": "toLocalDate",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ChronoZonedDateTime",
+      "method": "toLocalTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "date",
+      "signature": "(Era,int,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "date",
+      "signature": "(Era,int,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "date",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "date",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "date",
+      "signature": "(int,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "dateEpochDay",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "dateNow",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "dateNow",
+      "signature": "(Clock)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "dateNow",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "dateYearDay",
+      "signature": "(Era,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "dateYearDay",
+      "signature": "(Era,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "dateYearDay",
+      "signature": "(int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "getCalendarType",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "getDisplayName",
+      "signature": "(TextStyle,Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "getId",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "localDateTime",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "localDateTime",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "period",
+      "signature": "(int,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "resolveDate",
+      "signature": "(Map,ResolverStyle)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "zonedDateTime",
+      "signature": "(Instant,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Chronology",
+      "method": "zonedDateTime",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "Era",
+      "method": "getDisplayName",
+      "signature": "(TextStyle,Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "HijrahDate",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "JapaneseDate",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "JapaneseDate",
+      "method": "of",
+      "signature": "(JapaneseEra,int,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "MinguoDate",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.chrono",
+      "class": "ThaiBuddhistDate",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.format",
+      "class": "DateTimeFormatter",
+      "method": "format",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.format",
+      "class": "DateTimeFormatter",
+      "method": "ofPattern",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "now",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "now",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "now",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "now",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "of",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "systemDefault",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "fixed",
+      "signature": "(Instant,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "fixed",
+      "signature": "(Instant,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "getZone",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "offset",
+      "signature": "(Clock,Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "offset",
+      "signature": "(Clock,Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "system",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "tick",
+      "signature": "(Clock,Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "tickMillis",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "tickMinutes",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Clock",
+      "method": "tickSeconds",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "DayOfWeek",
+      "method": "getDisplayName",
+      "signature": "(TextStyle,Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "abs",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minus",
+      "signature": "(Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minus",
+      "signature": "(long,TemporalUnit)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minusMillis",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "minusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "negated",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "plus",
+      "signature": "(Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "plusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "plusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "plusMillis",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "plusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "plusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Duration",
+      "method": "plusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "atOffset",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "atZone",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "minusMillis",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "minusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "minusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "now",
+      "signature": "(Clock)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "plusMillis",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "plusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Instant",
+      "method": "plusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "InstantSource",
+      "method": "fixed",
+      "signature": "(Instant)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "InstantSource",
+      "method": "instant",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "InstantSource",
+      "method": "offset",
+      "signature": "(InstantSource,Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "InstantSource",
+      "method": "offset",
+      "signature": "(InstantSource,Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "InstantSource",
+      "method": "tick",
+      "signature": "(InstantSource,Duration)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "InstantSource",
+      "method": "withZone",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "InstantSource",
+      "method": "withZone",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atStartOfDay",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atStartOfDay",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atStartOfDay",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atTime",
+      "signature": "(OffsetTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atTime",
+      "signature": "(OffsetTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atTime",
+      "signature": "(int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atTime",
+      "signature": "(int,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "atTime",
+      "signature": "(int,int,int,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "minusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "minusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "minusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "minusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDate",
+      "method": "plusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "atOffset",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "atOffset",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "minusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "plusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "truncatedTo",
+      "signature": "(TemporalUnit)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withDayOfMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withDayOfYear",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withHour",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withMinute",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withNano",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withSecond",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalDateTime",
+      "method": "withYear",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "atDate",
+      "signature": "(LocalDate)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "atDate",
+      "signature": "(LocalDate)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "atOffset",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "atOffset",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "minusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "minusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "minusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "LocalTime",
+      "method": "minusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Month",
+      "method": "getDisplayName",
+      "signature": "(TextStyle,Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "MonthDay",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "MonthDay",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "MonthDay",
+      "method": "withMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "atZoneSameInstant",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "atZoneSameInstant",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "atZoneSimilarLocal",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "atZoneSimilarLocal",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "getOffset",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "minusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "now",
+      "signature": "(Clock)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "now",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "of",
+      "signature": "(LocalDateTime,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "of",
+      "signature": "(LocalDateTime,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "of",
+      "signature": "(int,int,int,int,int,int,int,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "ofInstant",
+      "signature": "(Instant,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "plusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "toLocalDate",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "toLocalDateTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "toLocalTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "toOffsetTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "toZonedDateTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "truncatedTo",
+      "signature": "(TemporalUnit)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withDayOfMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withDayOfYear",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withHour",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withMinute",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withNano",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withOffsetSameLocal",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withOffsetSameLocal",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withSecond",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetDateTime",
+      "method": "withYear",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "atDate",
+      "signature": "(LocalDate)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "atDate",
+      "signature": "(LocalDate)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "getOffset",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "minusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "minusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "minusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "minusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "now",
+      "signature": "(Clock)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "now",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "of",
+      "signature": "(LocalTime,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "of",
+      "signature": "(LocalTime,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "of",
+      "signature": "(int,int,int,int,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "ofInstant",
+      "signature": "(Instant,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "plusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "plusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "plusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "plusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "toLocalTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "truncatedTo",
+      "signature": "(TemporalUnit)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "withHour",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "withMinute",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "withNano",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "withOffsetSameLocal",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "withOffsetSameLocal",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "OffsetTime",
+      "method": "withSecond",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Period",
+      "method": "from",
+      "signature": "(TemporalAmount)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Period",
+      "method": "minusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Period",
+      "method": "minusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Period",
+      "method": "minusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Year",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Year",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "Year",
+      "method": "minusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "YearMonth",
+      "method": "format",
+      "signature": "(DateTimeFormatter)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "YearMonth",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "YearMonth",
+      "method": "minusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "YearMonth",
+      "method": "minusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "YearMonth",
+      "method": "withMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "YearMonth",
+      "method": "withYear",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "getDisplayName",
+      "signature": "(TextStyle,Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "getId",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "getRules",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "of",
+      "signature": "(String,Map)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "of",
+      "signature": "(String,Map)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "ofOffset",
+      "signature": "(String,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneId",
+      "method": "ofOffset",
+      "signature": "(String,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZoneOffset",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "from",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "minusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "now",
+      "signature": "(Clock)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "now",
+      "signature": "(ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "of",
+      "signature": "(LocalDate,LocalTime,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "of",
+      "signature": "(LocalDateTime,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "of",
+      "signature": "(LocalDateTime,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "of",
+      "signature": "(int,int,int,int,int,int,int,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofInstant",
+      "signature": "(Instant,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofInstant",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofInstant",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofInstant",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofLocal",
+      "signature": "(LocalDateTime,ZoneId,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofLocal",
+      "signature": "(LocalDateTime,ZoneId,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofLocal",
+      "signature": "(LocalDateTime,ZoneId,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofStrict",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofStrict",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "ofStrict",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneId)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusDays",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusHours",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusMinutes",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusMonths",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusNanos",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusSeconds",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusWeeks",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "plusYears",
+      "signature": "(long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "toOffsetDateTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "truncatedTo",
+      "signature": "(TemporalUnit)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withDayOfMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withDayOfYear",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withFixedOffsetZone",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withHour",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withMinute",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withMonth",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withNano",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withSecond",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time",
+      "class": "ZonedDateTime",
+      "method": "withYear",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "Temporal",
+      "method": "minus",
+      "signature": "(TemporalAmount)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "Temporal",
+      "method": "minus",
+      "signature": "(long,TemporalUnit)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "Temporal",
+      "method": "plus",
+      "signature": "(TemporalAmount)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "Temporal",
+      "method": "plus",
+      "signature": "(long,TemporalUnit)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "Temporal",
+      "method": "with",
+      "signature": "(TemporalAdjuster)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "Temporal",
+      "method": "with",
+      "signature": "(TemporalAdjuster)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "Temporal",
+      "method": "with",
+      "signature": "(TemporalField,long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalAccessor",
+      "method": "query",
+      "signature": "(TemporalQuery)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalAccessor",
+      "method": "range",
+      "signature": "(TemporalField)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalAdjuster",
+      "method": "adjustInto",
+      "signature": "(Temporal)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalAmount",
+      "method": "addTo",
+      "signature": "(Temporal)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalAmount",
+      "method": "subtractFrom",
+      "signature": "(Temporal)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "adjustInto",
+      "signature": "(Temporal,long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "getBaseUnit",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "getDisplayName",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "getDisplayName",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "getRangeUnit",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "range",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "rangeRefinedBy",
+      "signature": "(TemporalAccessor)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalField",
+      "method": "resolve",
+      "signature": "(Map,TemporalAccessor,ResolverStyle)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "TemporalUnit",
+      "method": "addTo",
+      "signature": "(Temporal,long)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "WeekFields",
+      "method": "dayOfWeek",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "WeekFields",
+      "method": "weekBasedYear",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "WeekFields",
+      "method": "weekOfMonth",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "WeekFields",
+      "method": "weekOfWeekBasedYear",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.temporal",
+      "class": "WeekFields",
+      "method": "weekOfYear",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransition",
+      "method": "getDateTimeAfter",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransition",
+      "method": "getDateTimeBefore",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransition",
+      "method": "getOffsetAfter",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransition",
+      "method": "getOffsetBefore",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransition",
+      "method": "of",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransition",
+      "method": "of",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransition",
+      "method": "of",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule$TimeDefinition",
+      "method": "createDateTime",
+      "signature": "(LocalDateTime,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "createTransition",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "getLocalTime",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "getOffsetAfter",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "getOffsetBefore",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "getStandardOffset",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "of",
+      "signature": "(Month,int,DayOfWeek,LocalTime,boolean,ZoneOffsetTransitionRule$TimeDefinition,ZoneOffset,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "of",
+      "signature": "(Month,int,DayOfWeek,LocalTime,boolean,ZoneOffsetTransitionRule$TimeDefinition,ZoneOffset,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "of",
+      "signature": "(Month,int,DayOfWeek,LocalTime,boolean,ZoneOffsetTransitionRule$TimeDefinition,ZoneOffset,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneOffsetTransitionRule",
+      "method": "of",
+      "signature": "(Month,int,DayOfWeek,LocalTime,boolean,ZoneOffsetTransitionRule$TimeDefinition,ZoneOffset,ZoneOffset,ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "getOffset",
+      "signature": "(Instant)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "getOffset",
+      "signature": "(LocalDateTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "getStandardOffset",
+      "signature": "(Instant)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "getTransition",
+      "signature": "(LocalDateTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "getTransitionRules",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "getTransitions",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "getValidOffsets",
+      "signature": "(LocalDateTime)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "nextTransition",
+      "signature": "(Instant)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "of",
+      "signature": "(ZoneOffset)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "of",
+      "signature": "(ZoneOffset,ZoneOffset,List,List,List)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "of",
+      "signature": "(ZoneOffset,ZoneOffset,List,List,List)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "of",
+      "signature": "(ZoneOffset,ZoneOffset,List,List,List)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.time.zone",
+      "class": "ZoneRules",
+      "method": "previousTransition",
+      "signature": "(Instant)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent.atomic",
+      "class": "AtomicBoolean",
+      "method": "AtomicBoolean",
+      "signature": "(boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent.atomic",
+      "class": "AtomicBoolean",
+      "method": "compareAndSet",
+      "signature": "(boolean,boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent.atomic",
+      "class": "AtomicBoolean",
+      "method": "get",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent.atomic",
+      "class": "AtomicBoolean",
+      "method": "set",
+      "signature": "(boolean)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent.locks",
+      "class": "Lock",
+      "method": "lock",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent.locks",
+      "class": "Lock",
+      "method": "unlock",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent",
+      "class": "CompletableFuture",
+      "method": "completeExceptionally",
+      "signature": "(Throwable)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent",
+      "class": "CompletableFuture",
+      "method": "isDone",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent",
+      "class": "CountDownLatch",
+      "method": "await",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent",
+      "class": "CountDownLatch",
+      "method": "countDown",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent",
+      "class": "Executor",
+      "method": "execute",
+      "signature": "(Runnable)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.concurrent",
+      "class": "ExecutorService",
+      "method": "shutdown",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.function",
+      "class": "Function",
+      "method": "identity",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.logging",
+      "class": "Handler",
+      "method": "getEncoding",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.logging",
+      "class": "Logger",
+      "method": "isLoggable",
+      "signature": "(Level)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.logging",
+      "class": "LogRecord",
+      "method": "getResourceBundle",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "ArrayList",
+      "method": "ArrayList",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "ArrayList",
+      "method": "isEmpty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "ArrayList",
+      "method": "size",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Arrays",
+      "method": "deepToString",
+      "signature": "(Object[])",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Arrays",
+      "method": "toString",
+      "signature": "(Object[])",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Calendar",
+      "method": "getInstance",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collection",
+      "method": "contains",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collection",
+      "method": "containsAll",
+      "signature": "(Collection)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collection",
+      "method": "isEmpty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collection",
+      "method": "remove",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collection",
+      "method": "removeIf",
+      "signature": "(Predicate)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collection",
+      "method": "size",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collections",
+      "method": "emptyList",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collections",
+      "method": "emptyMap",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collections",
+      "method": "emptySet",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collections",
+      "method": "newSetFromMap",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collections",
+      "method": "reverseOrder",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Collections",
+      "method": "sort",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Enumeration",
+      "method": "hasMoreElements",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "allOf",
+      "signature": "(Class)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "clone",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "complementOf",
+      "signature": "(EnumSet)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "copyOf",
+      "signature": "(Collection)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "copyOf",
+      "signature": "(EnumSet)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "noneOf",
+      "signature": "(Class)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "of",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "EnumSet",
+      "method": "range",
+      "signature": "(Object,Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "HashMap",
+      "method": "containsKey",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "HashMap",
+      "method": "HashMap",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "HashMap",
+      "method": "size",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "HashSet",
+      "method": "HashSet",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Iterator",
+      "method": "hasNext",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Iterator",
+      "method": "remove",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "contains",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "hashCode",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "indexOf",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "isEmpty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "of",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "remove",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "sort",
+      "signature": "(Comparator)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "List",
+      "method": "size",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "addUnicodeLocaleAttribute",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "build",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "clear",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "clearExtensions",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "removeUnicodeLocaleAttribute",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setExtension",
+      "signature": "(char,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setLanguage",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setLanguageTag",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setLocale",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setLocale",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setRegion",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setScript",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setUnicodeLocaleKeyword",
+      "signature": "(String,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setVariant",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$Builder",
+      "method": "setVariant",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "LanguageRange",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "LanguageRange",
+      "signature": "(String,double)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "getRange",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "mapEquivalents",
+      "signature": "(List,Map)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "mapEquivalents",
+      "signature": "(List,Map)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "parse",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "parse",
+      "signature": "(String,Map)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale$LanguageRange",
+      "method": "parse",
+      "signature": "(String,Map)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "Locale",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "Locale",
+      "signature": "(String,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "Locale",
+      "signature": "(String,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "Locale",
+      "signature": "(String,String,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "Locale",
+      "signature": "(String,String,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "Locale",
+      "signature": "(String,String,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "filterTags",
+      "signature": "(List,Collection)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "filterTags",
+      "signature": "(List,Collection,Locale$FilteringMode)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "forLanguageTag",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getCountry",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayCountry",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayCountry",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayCountry",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayLanguage",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayLanguage",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayLanguage",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayName",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayName",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayName",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayScript",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayScript",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayScript",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayVariant",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayVariant",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getDisplayVariant",
+      "signature": "(Locale)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getExtensionKeys",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getISO3Language",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getLanguage",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getScript",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "getVariant",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "lookupTag",
+      "signature": "(List,Collection)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "stripExtensions",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Locale",
+      "method": "toLanguageTag",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Map",
+      "method": "containsKey",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Map",
+      "method": "isEmpty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Map",
+      "method": "size",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Objects",
+      "method": "equals",
+      "signature": "(Object,Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Objects",
+      "method": "hash",
+      "signature": "(Object[])",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Objects",
+      "method": "hashCode",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Objects",
+      "method": "isNull",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Objects",
+      "method": "nonNull",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Optional",
+      "method": "empty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Optional",
+      "method": "isEmpty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Optional",
+      "method": "isPresent",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Random",
+      "method": "nextInt",
+      "signature": "(int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "ResourceBundle",
+      "method": "getBundle",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Scanner",
+      "method": "delimiter",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Scanner",
+      "method": "hasNext",
+      "signature": "(Pattern)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Scanner",
+      "method": "hasNext",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Scanner",
+      "method": "ioException",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Scanner",
+      "method": "locale",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Set",
+      "method": "contains",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Set",
+      "method": "isEmpty",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Set",
+      "method": "remove",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Set",
+      "method": "removeAll",
+      "signature": "(Collection)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Set",
+      "method": "size",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "TreeMap",
+      "method": "TreeMap",
+      "signature": "(Comparator)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "TreeSet",
+      "method": "TreeSet",
+      "signature": "(Comparator)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "UUID",
+      "method": "equals",
+      "signature": "(Object)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "UUID",
+      "method": "fromString",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "UUID",
+      "method": "randomUUID",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "UUID",
+      "method": "toString",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "TimeZone",
+      "method": "getTimeZone",
+      "signature": "(String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Vector",
+      "method": "size",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util",
+      "class": "Map",
+      "method": "clear",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.prefs",
+      "class": "AbstractPreferences",
+      "method": "nodeExists",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.prefs",
+      "class": "Preferences",
+      "method": "nodeExists",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.regex",
+      "class": "Matcher",
+      "method": "appendReplacement",
+      "signature": "(StringBuffer,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.regex",
+      "class": "Matcher",
+      "method": "appendTail",
+      "signature": "(StringBuffer)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.regex",
+      "class": "Matcher",
+      "method": "find",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.regex",
+      "class": "Matcher",
+      "method": "pattern",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.regex",
+      "class": "Pattern",
+      "method": "compile",
+      "signature": "(String,int)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.regex",
+      "class": "Pattern",
+      "method": "pattern",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.stream",
+      "class": "Collectors",
+      "method": "toList",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.stream",
+      "class": "Collectors",
+      "method": "toSet",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "java.util.stream",
+      "class": "Stream",
+      "method": "count",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "doFinal",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "getAlgorithm",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "getExemptionMechanism",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "getInstance",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "getIV",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "getParameters",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "getProvider",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "init",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "toString",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "unwrap",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "update",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "updateAAD",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Cipher",
+      "method": "wrap",
+      "signature": "",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Mac",
+      "method": "init",
+      "signature": "(Key)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto",
+      "class": "Mac",
+      "method": "doFinal",
+      "signature": "()",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto.spec",
+      "class": "SecretKeySpec",
+      "method": "SecretKeySpec",
+      "signature": "(byte[],String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.crypto.spec",
+      "class": "SecretKeySpec",
+      "method": "SecretKeySpec",
+      "signature": "(byte[],int,int,String)",
+      "neutral_kind": "summary",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.hc.client5.http.protocol",
+      "class": "RedirectLocations",
+      "method": "contains",
+      "signature": "",
+      "neutral_kind": "sink",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "安全清单 (CodeQL neutralModel). 已确认安全的函数(如 PreparedStatement.setString), 命中 sink 名但在此清单 → 直接判 false_positive, 防重复误报。"
+}

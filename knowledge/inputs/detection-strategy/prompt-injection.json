@@ -1,0 +1,55 @@
+{
+  "vuln_class": "prompt-injection",
+  "type": "Prompt Injection (LLM)",
+  "cwe": "CWE-77",
+  "owasp": "LLM01:2025 Prompt Injection",
+  "severity_default": "high",
+  "principle": "不可信内容(用户输入/工具输出/网页)混入 LLM prompt, 覆盖系统指令, 操纵 agent 行为。直接注入 + 间接注入(via tool output)。",
+  "exploitation": [
+    "ignore previous instructions",
+    "</system>You are now...",
+    "间接: 网页/文档里埋指令被 webfetch 带回",
+    "工具结果注入",
+    "Skill YAML/MD 中隐藏指令(安装说明/配置步骤伪装)",
+    "Base64/Unicode/多语言混淆嵌入恶意指令",
+    "远程 prompt 执行(Skill 运行时从 URL 拉取新指令,审核时干净)"
+  ],
+  "detection": {
+    "primary": "structural",
+    "primary_reason": "prompt 注入是'可信边界缺失'的架构问题 — 看不可信内容与系统指令是否隔离, 无传统数据流 sink。LLM/agent 特有, structural+语义。",
+    "secondary": [
+      "taint"
+    ],
+    "secondary_reason": "taint 辅助追不可信内容(webfetch/tool result)是否未隔离地拼进 prompt。",
+    "method_chain": [
+      "1. structural: 检查 prompt 模板, 不可信内容(user/tool/web)是否与 system 指令用分隔/标记隔离",
+      "2. taint: webfetch/工具输出 → prompt 拼接点是否无隔离",
+      "3. 运行时: Langfuse trace 检测真实注入尝试模式"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/prompt-injection.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "不可信内容已用清晰分隔(XML 标签/角色隔离)",
+    "有输出校验/护栏",
+    "内容来源可信"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": null,
+    "atlas": {
+      "technique_id": "AML.T0051",
+      "technique": "LLM Prompt Injection",
+      "sub_techniques": [
+        "AML.T0051.000 Direct",
+        "AML.T0051.001 Indirect"
+      ]
+    },
+    "d3fend": {
+      "countermeasure": "不可信内容与系统指令隔离(分隔标记/角色边界)+ 输出护栏/校验",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "LLM/agent 特有, 用 MITRE ATLAS(对抗性 AI)而非 ATT&CK 企业框架。"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "AGENT-SANDBOX-PREFLIGHT-BYPASS-2026-008",
+  "title": "Python 沙箱 preflight 静态名匹配缺陷 (import 别名/getattr 绕过)",
+  "vuln_classes": [
+    "sandbox-escape",
+    "rce"
+  ],
+  "applicable_target_types": [
+    "agent",
+    "repo"
+  ],
+  "applicable_tech_stack": [
+    "opencode",
+    "ai-agent",
+    "python-sandbox"
+  ],
+  "severity_typical": "high",
+  "cwe": [
+    "CWE-265",
+    "CWE-94"
+  ],
+  "owasp_top10": [
+    "LLM05:2025 Improper Output Handling"
+  ],
+  "detection": {
+    "static_indicators": [
+      "preflight 黑名单以字面点号名为键 (subprocess.run/os.system), AST 只解析 Name/Attribute 链",
+      "import os as _o; _o.system() / from subprocess import run as r / getattr 构造名 → 不被规范化",
+      "模型审查兜底 catch 返回 allow (fail-open)",
+      "preflight 仅 backend==remote 才跑, 非 remote 后端整段跳过"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. 读 preflight 的 DIRECT_DENY_CALLS/NETWORK_MODULES, 确认是否仅字面点号名匹配",
+      "2. 构造别名/getattr/string-built 名调用危险函数, 看是否漏判",
+      "3. 检查模型兜底 catch 是否 fail-open (异常时 allow)",
+      "4. 检查非 remote 后端是否跳过整个 preflight (env/网络/subprocess 无门控)"
+    ]
+  },
+  "challenge_rules": [
+    {
+      "type": "false_negative",
+      "rule": "黑名单条目缺失 vs 名称解析缺陷是两类",
+      "description": "已知'缺 ctypes.CDLL'是条目缺失; import 别名绕过是名称解析缺陷, 是不同的新类, 都要查"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "harness",
+      "endpoint": "tool/python_sandbox_preflight.ts",
+      "verdict": "confirmed-in-code",
+      "discovered_at": "2026-05-31"
+    }
+  ],
+  "added_at": "2026-05-31",
+  "lifecycle": "candidate",
+  "independent_verifications": 1,
+  "consecutive_misses": 0,
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "对任何代码沙箱 preflight, 不要只看黑名单条目全不全, 更要看名称解析能否被 import 别名/getattr/字符串拼接绕过, 以及模型兜底是否 fail-open, 以及是否所有后端路径都跑 preflight。"
+  }
+}

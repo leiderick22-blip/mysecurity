@@ -1,0 +1,68 @@
+{
+  "id": "AGENT-WEBFETCH-SSRF-2026-007",
+  "title": "AI Agent webfetch/工具无 SSRF 防护 + always:* 授权坍缩链",
+  "vuln_classes": [
+    "ssrf",
+    "excessive-agency",
+    "permission-bypass"
+  ],
+  "applicable_target_types": [
+    "agent",
+    "repo"
+  ],
+  "applicable_tech_stack": [
+    "opencode",
+    "langchain",
+    "mcp",
+    "ai-agent",
+    "typescript"
+  ],
+  "severity_typical": "high",
+  "cwe": [
+    "CWE-918",
+    "CWE-862"
+  ],
+  "owasp_top10": [
+    "LLM06:2025 Excessive Agency",
+    "A10:2021-SSRF"
+  ],
+  "detection": {
+    "static_indicators": [
+      "webfetch/网络工具只校验 url scheme 后直接 fetch(url), 无 169.254/private-IP/loopback 黑名单",
+      "危险工具 ctx.ask 传 always:['*'] → 用户点 always 后授权坍缩成 allow-everything",
+      "权限 evaluate 用 last-match-wins (findLast), 无 deny-overrides-allow"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. grep webfetch/网络工具, 看 url 校验是否只查 scheme (无 SSRF 黑名单)",
+      "2. grep always: 看危险工具是否传 ['*'] (单资源授权坍缩)",
+      "3. 链: 间接注入(被抓网页/恶意 MCP 结果)诱导 agent fetch http://169.254.169.254/... 拿云凭据 → 二次外传",
+      "4. 配合 always:* 仅需用户一次正常 fetch 点 always 即永久放行"
+    ]
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "若有 egress 网关/出站 allow-list 兜底则降级",
+      "description": "运行时若部署层有出站管控, 应用层缺 SSRF 防护危害降低 (needs-runtime-check)"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "harness",
+      "endpoint": "tool/webfetch.ts:27-71",
+      "verdict": "confirmed-in-code",
+      "discovered_at": "2026-05-31"
+    }
+  ],
+  "added_at": "2026-05-31",
+  "lifecycle": "candidate",
+  "independent_verifications": 1,
+  "consecutive_misses": 0,
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "对任何 AI agent, 审 4 个面: ①网络工具有无 SSRF 黑名单 ②危险工具 always 是否 ['*'] ③权限 evaluate 有无 deny 优先 ④非 remote 后端是否跳过沙箱 preflight。这些是 REST 探测够不到的 agent 特有面。"
+  }
+}

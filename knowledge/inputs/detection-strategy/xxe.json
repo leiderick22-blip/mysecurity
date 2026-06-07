@@ -1,0 +1,48 @@
+{
+  "vuln_class": "xxe",
+  "type": "XML External Entity",
+  "cwe": "CWE-611",
+  "owasp": "A05:2021-Security Misconfiguration",
+  "severity_default": "high",
+  "principle": "XML 解析器允许外部实体, 读本地文件/SSRF/DoS。本质是解析器配置问题。",
+  "exploitation": [
+    "<!ENTITY xxe SYSTEM 'file:///etc/passwd'>",
+    "SSRF via http:// entity",
+    "Billion Laughs DoS"
+  ],
+  "detection": {
+    "primary": "structural",
+    "primary_reason": "XXE 是'解析器配置缺陷'(未禁用 DTD/外部实体), 看 XML 解析器初始化结构, 非数据流。",
+    "secondary": [
+      "regex"
+    ],
+    "secondary_reason": "regex 定位 DocumentBuilderFactory/SAXParser/XMLReader 初始化。",
+    "method_chain": [
+      "1. regex: grep DocumentBuilderFactory/SAXParserFactory/XMLInputFactory",
+      "2. structural: 检查是否 setFeature 禁用 DTD/external-general-entities",
+      "3. 若解析不可信 XML 且未禁外部实体 → 漏洞"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/xxe.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "已 setFeature 禁用 DTD/外部实体",
+    "只解析可信内部 XML",
+    "用安全的 JSON 替代"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "禁用 DTD/外部实体(setFeature)+ 用安全解析器配置",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation",
+    "note": "XXE 可导致本地文件读取/SSRF/DoS。"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "kingdee-baseline-ai",
+  "category": "AI安全",
+  "source_doc": "kingdee-internal-baseline-v1",
+  "trust_level": "high",
+  "control_level": "必选",
+  "domain": "AGENT",
+  "items": [
+    {
+      "req_id": "KD-BL-AI-01",
+      "subcategory": "安全合规",
+      "threat": "监管处罚或者应用下架",
+      "requirement": "算法备案 + 用户权利保障 + 内容安全管控",
+      "details": [
+        "舆论属性或社会动员能力的算法需完成安全评估和备案",
+        "国内 AI 使用已备案的国内基础模型(禁用海外大模型)",
+        "明确公开服务适用人群、场合、用途",
+        "公示算法推荐基本原理、目的、运行机制",
+        "交互界面显著展示模型备案号、算法备案号",
+        "提供关闭个性化推荐选项",
+        "建立投诉举报机制",
+        "内容安全过滤(大模型防火墙、提示词过滤)",
+        "用户身份强制实名认证(手机号/身份证)",
+        "记录并报告违法内容"
+      ],
+      "maps_to_baseline": ["BL-GOV-001", "BL-AGENT-004"]
+    },
+    {
+      "req_id": "KD-BL-AI-02",
+      "subcategory": "模型安全",
+      "threat": "OWASP LLM Top 10 (LLM01-LLM10)",
+      "requirement": "模型安全",
+      "details": [
+        "自研大模型: 完成大模型备案 + 规避 OWASP LLM top 10 风险",
+        "商用大模型: 大模型使用前通过安全测试",
+        "SaaS 关键系统采购两家大模型服务防中断"
+      ],
+      "maps_to_baseline": ["BL-AGENT-001", "BL-AGENT-004", "BL-SUPPLY-001"]
+    },
+    {
+      "req_id": "KD-BL-AI-03",
+      "subcategory": "Agent 安全控制",
+      "threat": "T9 身份欺骗 / T8 抵赖 / T3 权限破解 / T4 资源过载",
+      "requirement": "执行身份验证 + 细粒度权限控制 + 日志记录",
+      "details": [
+        "执行身份验证",
+        "实施细粒度的权限控制",
+        "用户上下文执行: 绑定用户授权范围",
+        "原始大模型 Token 不暴露给客户",
+        "AI 速率限制策略,限制智能体会话高频任务请求",
+        "实施全面的日志记录"
+      ],
+      "maps_to_baseline": ["BL-IAM-001", "BL-IAM-002", "BL-AGENT-002", "BL-OPS-001"]
+    },
+    {
+      "req_id": "KD-BL-AI-04",
+      "subcategory": "Agent 框架及组件",
+      "threat": "Agent 框架及第三方组件漏洞 / MCP 框架漏洞 / 多智能体威胁",
+      "requirement": "Agent 框架及功能组件需进行三方件安全评估",
+      "maps_to_baseline": ["BL-SUPPLY-001", "BL-AGENT-002"]
+    },
+    {
+      "req_id": "KD-BL-AI-05",
+      "subcategory": "Agent 核心功能-记忆决策",
+      "threat": "T1 记忆投毒 / T5 级联幻觉 / 知识库投毒 / 用户交互数据污染",
+      "requirement": "防止数据投毒",
+      "details": [
+        "实施记忆内容验证、会话隔离、记忆访问认证",
+        "对数据源进行认证审核校验"
+      ],
+      "maps_to_baseline": ["BL-AGENT-001", "BL-AGENT-002"]
+    },
+    {
+      "req_id": "KD-BL-AI-06",
+      "subcategory": "Agent 核心功能-高权限操作",
+      "threat": "T11 非预期 RCE / T2 工具滥用 / T3 权限破解 / T4 资源过载",
+      "requirement": "对高危操作进行权限管控及日志记录",
+      "details": [
+        "按业务必要最小化原则,严格权限管控",
+        "验证代理指令,设定明确操作边界",
+        "部署执行日志记录",
+        "高危操作需二次确认"
+      ],
+      "maps_to_baseline": ["BL-AGENT-002", "BL-AGENT-003"]
+    },
+    {
+      "req_id": "KD-BL-AI-07",
+      "subcategory": "Agent 核心功能-人机交互",
+      "threat": "T10 压垮人在回路 / T15 人为操纵",
+      "requirement": "Agent 人机交互安全",
+      "details": [
+        "实施分级人机协作(低风险自动化,高风险人工干预)",
+        "监控代理行为,确保符合既定角色和预期",
+        "限制工具访问"
+      ],
+      "maps_to_baseline": ["BL-AGENT-002"]
+    },
+    {
+      "req_id": "KD-BL-AI-08",
+      "subcategory": "多 Agent 交互",
+      "threat": "T12 智能体通信投毒 / T13 多智能体恶意智能体 / T14 人为攻击",
+      "requirement": "多 Agent 交互安全",
+      "details": [
+        "加密消息认证机制,通信验证",
+        "限制智能体委托机制,智能体间认证"
+      ],
+      "maps_to_baseline": ["BL-AGENT-002"]
+    },
+    {
+      "req_id": "KD-BL-AI-09",
+      "subcategory": "数据安全管控",
+      "threat": "LLM01 提示注入 / LLM02 敏感信息披露 / LLM07 系统提示泄露",
+      "requirement": "Agent 数据安全管控",
+      "details": [
+        "系统提示词中禁止嵌入 API 密钥等敏感信息",
+        "提示词限制(拒绝无关内容并防止限制绕过)",
+        "对用户输入进行语义级检测"
+      ],
+      "maps_to_baseline": ["BL-AGENT-001", "BL-AGENT-004", "BL-DATA-001"]
+    }
+  ]
+}

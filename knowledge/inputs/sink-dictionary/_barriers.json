@@ -1,0 +1,39 @@
+{
+  "note": "类型 barrier (借鉴 CodeQL SimpleTypeSanitizer + RegexpCheckBarrier). 污点数据在到达 sink 前若被转成这些类型 / 经过这些校验, 视为已净化 → 判 FP。",
+  "safe_types": [
+    "int",
+    "long",
+    "short",
+    "byte",
+    "double",
+    "float",
+    "boolean",
+    "char",
+    "Integer",
+    "Long",
+    "Short",
+    "Byte",
+    "Double",
+    "Float",
+    "Boolean",
+    "Character",
+    "Number",
+    "BigDecimal",
+    "BigInteger",
+    "java.util.UUID",
+    "java.util.Date",
+    "java.util.Calendar",
+    "java.util.BitSet",
+    "java.time.temporal.TemporalAmount",
+    "java.time.temporal.TemporalAccessor",
+    "enum"
+  ],
+  "validation_guards": [
+    "正则白名单校验 (Pattern.matches / String.matches / @Pattern)",
+    "数值解析 (Integer.parseInt / Long.parseLong → 解析成功即非注入)",
+    "枚举值校验 (Enum.valueOf)",
+    "加密/哈希后 (encrypt/hash/digest 类方法返回值)",
+    "白名单成员校验 (allowlist.contains(x) 为真分支)"
+  ],
+  "origin": "codeql-sanitizers"
+}

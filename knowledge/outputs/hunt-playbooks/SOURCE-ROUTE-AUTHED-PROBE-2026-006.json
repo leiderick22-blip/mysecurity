@@ -1,0 +1,91 @@
+{
+  "id": "SOURCE-ROUTE-AUTHED-PROBE-2026-006",
+  "title": "源码路由抽取 + 带/不带认证双发探测 (补 SPA 爬虫盲区)",
+  "vuln_classes": [
+    "auth-bypass",
+    "broken-access-control",
+    "idor"
+  ],
+  "applicable_target_types": [
+    "repo+web",
+    "web",
+    "api",
+    "repo"
+  ],
+  "applicable_tech_stack": [
+    "java-spring-boot",
+    "spa",
+    "node-express",
+    "nestjs"
+  ],
+  "severity_typical": "high",
+  "cwe": [
+    "CWE-306",
+    "CWE-862"
+  ],
+  "owasp_top10": [
+    "A01:2021-Broken Access Control"
+  ],
+  "detection": {
+    "static_indicators": [
+      "前端是 SPA (vite/react/vue), API 由 JS fetch 动态发起 → Katana 静态爬虫发现 0 个 API",
+      "后端 Spring @RequestMapping/@GetMapping 等路由声明 (route_extract 可抽)",
+      "context-path (server.servlet.context-path) 与前端 baseURL 拼出真实 UAT 前缀"
+    ],
+    "dynamic_indicators": [
+      "对每个源码抽取的路由, 带 cookie 与不带 cookie 各发一次, 对比响应",
+      "unauth 与 auth 响应体量相近且都成功 = 未认证可达 (broken access control)"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. route_extract 扫后端源码抽 API 路由清单 (method+path+params)",
+      "2. 确定 UAT base = 网关前缀(/kdmanage,/console) + context-path",
+      "3. 对每个 GET 路由: 不带认证 + 带认证各发一次 (写类默认 dry-run 防破坏)",
+      "4. 折算 kwork Result 信封业务 code (见 challenge_rules), 再按有效状态分类",
+      "5. 过滤 SPA fallback (text/html), 只保留真打到后端 API 的 (application/json)",
+      "6. unauth 有效 2xx + auth 有效 2xx + 体量相近 = 实锤未授权可达"
+    ],
+    "tool_ref": "secposture source-probe <repo> <base-url> -s <session>"
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "HTTP 200 内含 body code 401/EXTERNAL_UNAUTHORIZED 不算可达",
+      "description": "kwork 把鉴权失败包在 HTTP 200 的 Result 信封里; 必须折算 body 的 code 字段, 不能只看 HTTP status (本轮一度误报 5 个 /api/open/**)"
+    },
+    {
+      "type": "false_positive",
+      "rule": "响应是 text/html(SPA index.html 壳)不算 API 可达",
+      "description": "SPA 路由兜底对未匹配路径返回前端壳; 必须要求 application/json 或 Result 信封才算真打到后端 (本轮一度误报 48 个 /audit/**)"
+    },
+    {
+      "type": "false_positive",
+      "rule": "设计上公开的端点 (oauth callback/logout) 不算漏洞",
+      "description": "登出/oauth 回调本就匿名可达, 不是 broken access control"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "kdmanage-backend",
+      "endpoint": "163 路由全扫",
+      "verdict": "0 真未授权(认证到位)",
+      "discovered_at": "2026-05-31"
+    },
+    {
+      "target_id": "tmanage-backend",
+      "endpoint": "175 GET 路由",
+      "verdict": "127 真打到 API, 48 SPA 壳过滤, 0 未授权",
+      "discovered_at": "2026-05-31"
+    }
+  ],
+  "added_at": "2026-05-31",
+  "lifecycle": "candidate",
+  "independent_verifications": 1,
+  "consecutive_misses": 0,
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "对任何 SPA+后端分离架构, 不要依赖爬虫发现 API; 从后端路由声明抽真实接口清单, 双发对比认证差异。关键避坑: 折算业务信封 code + 过滤 SPA 壳, 否则大量假阳性。"
+  }
+}

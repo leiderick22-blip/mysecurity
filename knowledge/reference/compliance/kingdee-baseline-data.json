@@ -1,0 +1,175 @@
+{
+  "id": "kingdee-baseline-data",
+  "category": "数据安全",
+  "source_doc": "kingdee-internal-baseline-v1",
+  "trust_level": "high",
+  "control_level": "必选",
+  "domain": "DATA",
+  "items": [
+    {
+      "req_id": "KD-BL-DATA-01",
+      "subcategory": "数据安全-收集",
+      "threat": "过度收集",
+      "requirement": "最小必要收集数据",
+      "details": [
+        "遵循合法、正当、必要和诚信原则",
+        "直接收集需具备合法基础(同意/合同/人力资源管理/合理使用已公开)",
+        "外部采购需对数据提供者开展合规尽调,签署 DPA",
+        "不应使用爬虫方式爬取个人信息"
+      ],
+      "maps_to_baseline": ["BL-DATA-003"]
+    },
+    {
+      "req_id": "KD-BL-DATA-02",
+      "subcategory": "数据安全-收集",
+      "threat": "未授权非法收集",
+      "requirement": "用户授权同意",
+      "details": [
+        "数据收集前获得明示同意",
+        "允许用户随时关闭对个人数据",
+        "向个人提供隐私政策",
+        "采集/处理功能须提供安全保护机制"
+      ],
+      "maps_to_baseline": ["BL-DATA-003"]
+    },
+    {
+      "req_id": "KD-BL-DATA-03",
+      "subcategory": "数据安全-传输",
+      "threat": "监听嗅探",
+      "requirement": "敏感数据传输加密",
+      "details": [
+        "敏感个人数据使用 https 或字段加密",
+        "禁止 HTTP 明文传输登录密码、支付密码、银行卡号等",
+        "支付密码使用安全算法"
+      ],
+      "maps_to_baseline": ["BL-DATA-002"]
+    },
+    {
+      "req_id": "KD-BL-DATA-04",
+      "subcategory": "数据安全-传输",
+      "threat": "信息泄露",
+      "requirement": "数据安全提交方式",
+      "details": [
+        "身份鉴别信息只能 POST 传输",
+        "禁止 HTTP GET 提交密码",
+        "URL 中不传输明文账号、密码、敏感数据"
+      ],
+      "maps_to_baseline": ["BL-DATA-002"]
+    },
+    {
+      "req_id": "KD-BL-DATA-05",
+      "subcategory": "数据安全-传输",
+      "threat": "信息泄露",
+      "requirement": "防止敏感信息泄露",
+      "details": [
+        "对接口返回的敏感信息脱敏展示",
+        "接口交互结束后及时清除信息"
+      ],
+      "maps_to_baseline": ["BL-DATA-003"],
+      "maps_to_vuln_types": ["sensitive-data-exposure"]
+    },
+    {
+      "req_id": "KD-BL-DATA-06",
+      "subcategory": "数据安全-传输",
+      "threat": "信息篡改",
+      "requirement": "防止敏感信息篡改",
+      "details": ["金额、数量等参数加签"],
+      "maps_to_baseline": ["BL-DATA-002"]
+    },
+    {
+      "req_id": "KD-BL-DATA-07",
+      "subcategory": "数据安全-使用",
+      "threat": "信息泄露",
+      "requirement": "最小化数据交互",
+      "details": [
+        "服务器返回参数严格限制",
+        "登录成功后服务端不返回密码/token",
+        "资金交易仅返回必要金额和认证信息",
+        "Web 配置统一错误处理"
+      ],
+      "maps_to_baseline": ["BL-DATA-003"]
+    },
+    {
+      "req_id": "KD-BL-DATA-08",
+      "subcategory": "数据安全-存储",
+      "threat": "信息泄露",
+      "requirement": "敏感数据加密存储",
+      "details": [
+        "敏感数据加密存储,加密算法安全",
+        "工作密钥不能硬编码",
+        "认证凭据加密保护,不需还原明文场景使用不可逆算法"
+      ],
+      "maps_to_baseline": ["BL-DATA-001"],
+      "maps_to_vuln_types": ["credential-hardcoded", "sensitive-data-exposure"]
+    },
+    {
+      "req_id": "KD-BL-DATA-09",
+      "subcategory": "数据安全-展示",
+      "threat": "信息泄露",
+      "requirement": "脱敏展示",
+      "details": [
+        "数据展示必要性,仅展示业务所需信息",
+        "敏感数据默认脱敏,点击按钮明文展示"
+      ],
+      "maps_to_baseline": ["BL-DATA-003"]
+    },
+    {
+      "req_id": "KD-BL-DATA-10",
+      "subcategory": "数据安全-展示",
+      "threat": "信息泄露",
+      "requirement": "最小权限控制",
+      "details": ["权限设计最小颗粒化(功能权限+数据权限)"],
+      "maps_to_baseline": ["BL-IAM-002"]
+    },
+    {
+      "req_id": "KD-BL-DATA-11",
+      "subcategory": "数据安全-使用",
+      "threat": "未授权使用",
+      "requirement": "用户授权使用",
+      "details": [
+        "数据使用前需获得明示同意",
+        "向个人提供隐私政策"
+      ],
+      "maps_to_baseline": ["BL-DATA-003", "BL-GOV-001"]
+    },
+    {
+      "req_id": "KD-BL-DATA-12",
+      "subcategory": "数据安全-使用",
+      "threat": "信息泄露",
+      "requirement": "最小必要使用",
+      "details": ["遵循最小化原则,使用脱敏后的数据"],
+      "maps_to_baseline": ["BL-DATA-003"]
+    },
+    {
+      "req_id": "KD-BL-DATA-13",
+      "subcategory": "数据安全-共享",
+      "threat": "信息泄露",
+      "requirement": "授权共享",
+      "details": [
+        "线上 API 对接需供应商安全评估,签署数据安全协议",
+        "API 满足三方接入安全要求(IP 白名单/WAF)",
+        "线下文件传递走数据授权"
+      ],
+      "maps_to_baseline": ["BL-DATA-003", "BL-SUPPLY-001"]
+    },
+    {
+      "req_id": "KD-BL-DATA-14",
+      "subcategory": "数据安全-销毁",
+      "threat": "数据泄露",
+      "requirement": "留存时间最小化",
+      "details": ["完成业务目的后立即删除"],
+      "maps_to_baseline": ["BL-DATA-003"]
+    },
+    {
+      "req_id": "KD-BL-DATA-15",
+      "subcategory": "用户授权共享",
+      "threat": "未授权共享",
+      "requirement": "用户授权共享",
+      "details": [
+        "共享范围最小必要原则",
+        "通过法务评审"
+      ],
+      "maps_to_baseline": ["BL-DATA-003", "BL-GOV-001"]
+    }
+  ]
+}

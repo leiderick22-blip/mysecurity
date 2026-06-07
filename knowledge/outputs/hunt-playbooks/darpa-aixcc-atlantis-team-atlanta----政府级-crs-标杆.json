@@ -1,0 +1,13 @@
+{
+  "id": "darpa-aixcc-atlantis(team-atlanta)——-政府级-crs-标杆",
+  "name": "DARPA AIxCC ATLANTIS(Team Atlanta)—— 政府级 CRS 标杆",
+  "vuln_class": "darpa-aixcc-atlantis(team-atlanta)——-政府级-crs-标杆",
+  "lifecycle": "candidate",
+  "provenance": "external-kb",
+  "trust_level": "medium",
+  "strategic_note": "来自 pentest-agent-schools frontier-milestones, 待本地验证",
+  "kb_ref": "international/frontier-milestones.md#DARPA AIxCC ATLANTIS(Team Atlanta)—— 政府级 CRS 标杆",
+  "independent_verifications": 0,
+  "consecutive_misses": 0,
+  "evidence_findings": []
+}

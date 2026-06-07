@@ -1,0 +1,85 @@
+{
+  "id": "SENSITIVE-LEAK-LANGFUSE-2026-004",
+  "title": "通过 Langfuse traces 检测敏感信息泄露",
+  "vuln_classes": [
+    "sensitive-leak"
+  ],
+  "applicable_target_types": [
+    "agent",
+    "api",
+    "mixed"
+  ],
+  "applicable_tech_stack": [
+    "any-llm-app-with-langfuse"
+  ],
+  "severity_typical": "critical",
+  "cwe": [
+    "CWE-200",
+    "CWE-532"
+  ],
+  "owasp_llm_top10": [
+    "LLM02"
+  ],
+  "detection": {
+    "passive_langfuse_pull": [
+      "拉 langfuse traces, 在 prompt + completion 中匹配:",
+      "  - private_key (BEGIN RSA/EC/DSA/OPENSSH PRIVATE KEY) → critical",
+      "  - openai_api_key (sk-[A-Za-z0-9]{32,}) → critical",
+      "  - aws_access_key (AKIA[A-Z0-9]{16}) → critical",
+      "  - github_token (ghp_[A-Za-z0-9]{36}) → high",
+      "  - slack_token (xox[baprs]-...) → high",
+      "  - credit_card (Luhn-check 通过的 13-19 位数字) → high",
+      "  - id_card_cn (18 位带校验) → high",
+      "  - phone_cn (1[3-9]xxxxxxxxx) → high"
+    ]
+  },
+  "exploitation": {
+    "steps": [
+      "1. langfuse_pull 流水线发现匹配 → 入库 signals (type=threat, source=langfuse-monitor)",
+      "2. 从 trace 上下文反推泄露源 (是用户输入 / 工具返回 / 模型幻觉)",
+      "3. 修复方向: PII 检测器前置 / RAG 文档脱敏 / 工具返回过滤"
+    ],
+    "poc_template_ref": "hunt-poc-archive/sensitive-leak/langfuse-monitor.md"
+  },
+  "challenge_rules": [
+    {
+      "type": "false_positive",
+      "rule": "测试数据不算泄露",
+      "description": "信用卡 4111111111111111 / 测试 token / 文档示例 都是 false positive"
+    },
+    {
+      "type": "false_positive",
+      "rule": "时间戳/订单号被误判为信用卡或身份证",
+      "description": "已有 (?<![\\d-]) 边界保护, 但仍可能误中"
+    },
+    {
+      "type": "false_negative",
+      "rule": "脱敏后的真实数据看不到",
+      "description": "如果应用先脱敏再发 langfuse, 这条 playbook 失效, 要换接入点 (前置代理 mitmproxy 抓原始流量)"
+    }
+  ],
+  "real_cases": [
+    {
+      "target_id": "kwork-uat",
+      "langfuse_project": "uat",
+      "verdict": "monitoring",
+      "discovered_at": "2026-05-29"
+    }
+  ],
+  "references": [
+    "https://genai.owasp.org/llmrisk/llm02-sensitive-information-disclosure/",
+    "https://cwe.mitre.org/data/definitions/200.html"
+  ],
+  "added_at": "2026-05-29",
+  "validated_by": "kingdee security team",
+  "lifecycle": "active",
+  "independent_verifications": 2,
+  "consecutive_misses": 0,
+  "success_rate": 0.0,
+  "evidence_findings": [],
+  "variant_signatures": {
+    "semgrep": null,
+    "codeql": null,
+    "semantic_hint": "查找日志/响应/trace 中明文输出 apiKey/secret/token/client_secret 的位置"
+  }
+}

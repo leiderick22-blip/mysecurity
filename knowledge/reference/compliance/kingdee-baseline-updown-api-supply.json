@@ -1,0 +1,143 @@
+{
+  "id": "kingdee-baseline-updown-api-supply",
+  "categories": ["上传下载", "API安全", "三方件安全"],
+  "source_doc": "kingdee-internal-baseline-v1",
+  "trust_level": "high",
+  "control_level": "必选",
+  "items": [
+    {
+      "req_id": "KD-BL-UPDOWN-01",
+      "category": "上传下载",
+      "subcategory": "上传文件类型校验",
+      "domain": "APP",
+      "threat": "任意类型文件上传",
+      "requirement": "客户端 + 服务端双向校验文件类型",
+      "details": [
+        "限制 Content-Type 字段为预期值",
+        "限制文件扩展名(白名单 jpg/doc/rar/zip/txt; 限制 jsp/php/asp)",
+        "服务端检查文件头格式(JPEG: FFD8FF / PNG: 89504E47 / GIF: 47494638)",
+        "限制相关目录的执行权限,上传目录禁止执行",
+        "文件存储到独立文件服务器或数据库"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["insecure-file-uploads"]
+    },
+    {
+      "req_id": "KD-BL-UPDOWN-02",
+      "category": "上传下载",
+      "subcategory": "传输方式",
+      "domain": "APP",
+      "threat": "恶意访问",
+      "requirement": "禁止使用不安全的传输方式",
+      "details": [
+        "只使用 POST、GET 方法",
+        "上传文件必需使用 AK/SK 访问 OSS 桶"
+      ],
+      "maps_to_baseline": ["BL-APP-002"]
+    },
+    {
+      "req_id": "KD-BL-UPDOWN-03",
+      "category": "上传下载",
+      "subcategory": "文件命名",
+      "domain": "APP",
+      "threat": "文件枚举",
+      "requirement": "对上传文件、文件路径进行重命名",
+      "details": ["随机重命名", "随机化文件路径,使不可猜测"],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["path-traversal"]
+    },
+    {
+      "req_id": "KD-BL-UPDOWN-04",
+      "category": "上传下载",
+      "subcategory": "越权下载",
+      "domain": "IAM",
+      "threat": "越权下载",
+      "requirement": "越权下载防护",
+      "details": [
+        "对文件所属主体或用户进行权限校验",
+        "采用随机命名防止枚举",
+        "防止用户枚举参数(文件名/用户ID/token)",
+        "禁止直接文件引用,使用程序调用"
+      ],
+      "maps_to_baseline": ["BL-IAM-002"],
+      "maps_to_vuln_types": ["unauthorized-access", "idor"]
+    },
+    {
+      "req_id": "KD-BL-UPDOWN-05",
+      "category": "上传下载",
+      "subcategory": "敏感文件下载",
+      "domain": "DATA",
+      "threat": "信息泄露",
+      "requirement": "敏感文件下载安全控制",
+      "details": [
+        "前端导出禁止敏感数据明文",
+        "业务必需需通过安全评估",
+        "导出权限单独配置,记录详细日志",
+        "后台导出禁止明文,加密定向发送"
+      ],
+      "maps_to_baseline": ["BL-DATA-003"],
+      "maps_to_vuln_types": ["sensitive-data-exposure"]
+    },
+    {
+      "req_id": "KD-BL-UPDOWN-06",
+      "category": "上传下载",
+      "subcategory": "数据导出二次认证",
+      "domain": "IAM",
+      "threat": "信息泄露",
+      "requirement": "数据导出严格限制权限并进行二次认证",
+      "maps_to_baseline": ["BL-IAM-001", "BL-DATA-003"]
+    },
+    {
+      "req_id": "KD-BL-UPDOWN-07",
+      "category": "上传下载",
+      "subcategory": "目录遍历",
+      "domain": "APP",
+      "threat": "信息泄露",
+      "requirement": "不允许提供目录遍历服务",
+      "details": [
+        "文件放在 web 无法直接访问的目录下",
+        "下载文件之前做权限判断",
+        "白名单方式验证用户输入,检验路径在规定范围",
+        "文件路径保存到数据库,通过 ID 下载",
+        "严格检查 import 类文件包含函数参数是否外部可控"
+      ],
+      "maps_to_baseline": ["BL-APP-001"],
+      "maps_to_vuln_types": ["path-traversal"]
+    },
+    {
+      "req_id": "KD-BL-API-01",
+      "category": "API安全",
+      "subcategory": "API 接口安全",
+      "domain": "APP",
+      "threat": "API接口存在安全漏洞",
+      "requirement": "所有 API 接口必须有权限校验和参数合法性校验",
+      "details": [
+        "权限校验机制(access_token 携带授权 key)",
+        "数据有效性校验(类型/长度/字符编码)",
+        "禁止 Basic 认证,使用 Digest/OAuth/Token Authentication",
+        "敏感数据加密保护(脱敏/HTTPS)",
+        "防数据包重放(时间戳校验)",
+        "防数据包篡改(加签验签)",
+        "访问频率控制(每秒访问频次)",
+        "设备指纹绑定(防 cc 攻击/薅羊毛)",
+        "记录访问日志(时间戳/IP/devicesID/key)"
+      ],
+      "maps_to_baseline": ["BL-APP-002"],
+      "maps_to_vuln_types": ["unauthorized-access", "broken-function-level-authorization"]
+    },
+    {
+      "req_id": "KD-BL-COMP-01",
+      "category": "三方件安全",
+      "subcategory": "组件安全",
+      "domain": "SUPPLY",
+      "threat": "组件安全漏洞攻击",
+      "requirement": "使用受信组件",
+      "details": [
+        "引入外部三方组件必须经过评审",
+        "禁止使用存在漏洞的组件"
+      ],
+      "maps_to_baseline": ["BL-SUPPLY-001"],
+      "maps_to_vuln_types": ["vulnerable-dependency"]
+    }
+  ]
+}

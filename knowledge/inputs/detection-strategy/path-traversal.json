@@ -1,0 +1,65 @@
+{
+  "vuln_class": "path-traversal",
+  "type": "Path Traversal",
+  "cwe": "CWE-22",
+  "owasp": "A01:2021-Broken Access Control",
+  "severity_default": "high",
+  "principle": "用户输入作为文件路径未规范化, ../ 穿越到目标目录外读写任意文件。",
+  "exploitation": [
+    "../../../etc/passwd",
+    "..%2f 编码绕过",
+    "....// 双写绕过",
+    "绝对路径 /etc/shadow",
+    "Zip-Slip(解压路径穿越)"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "用户路径(source)→ 文件操作(sink) 数据流; barrier=路径规范化(canonicalize)+ 前缀校验。",
+    "secondary": [
+      "regex"
+    ],
+    "secondary_reason": "regex 定位 new File/Files.read/Paths.get/openStream 调用。",
+    "method_chain": [
+      "1. regex: sink-dict path-traversal --grep + file-write --grep → grep File/Files/Paths/FileInputStream",
+      "2. taint: 追路径参数是否用户可控",
+      "3. barrier: getCanonicalPath + startsWith(baseDir) 校验 → FP"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/path-traversal.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "已 canonicalize 且校验前缀",
+    "路径来自白名单枚举",
+    "固定路径常量"
+  ],
+  "known_variants": {
+    "_doc": "本仓实测命中的「文件名组件未净化拼 knowledge 路径」变体族(结果驱动进化, SYNC-MECHANISM §5.1)。每条带 finding_id/run_id 可回溯。barrier 列子项为已验证 FP, 防重复误报。",
+    "pattern": "loader-filename-component-unsanitized",
+    "principle": "加载器用未净化的外部标识符(vuln_class/type_id/target_id)拼 knowledge_dir()/<seg>/<id>.json, 含 ../ 或绝对路径即越界读 .json",
+    "safe_baseline": "playbook.py / target.py 对文件名组件做 isalnum/-/_ 净化; 应抽 paths.safe_child(base, name) 全库共用",
+    "hit_instances": [
+      {"location": "engines/hunt/sink_dict.py:get_sinks", "param": "vuln_class", "reach": "local-cli", "severity": "low", "finding_id": "find-64ebcd74ae82"},
+      {"location": "vuln_kb.py:get_vulnerability_type", "param": "type_id", "reach": "mcp-tool + http:/api/vuln-kb/type/{type_id}", "severity": "medium", "finding_id": "find-a22884b0ce7a", "note": "可达面比 sink_dict 高一层(远程入口); 跨租户/远程未授权未实证 → candidate"},
+      {"location": "engines/feeds/promote.py:cve_to_attack_seed", "param": "cve", "reach": "external-osv-feed (api.osv.dev 响应别名)", "severity": "medium", "finding_id": "find-6bf3cf7ababf", "run_id": "manual-variant-2026-0602", "note": "变体投影新增 hit(test_routing_relay restructure 触发); source=外部活水 OSV, 白盒根因确凿(L4沙箱PoC), 远程可利用性未实证(HTTPS, 需污染advisory) → 两轴=根因高/可利用未验证 → candidate"}
+    ],
+    "barrier_instances": [
+      {"location": "paths.py:knowledge_path", "param": "key", "barrier": "KNOWLEDGE_LAYOUT 枚举校验, 未知 key 抛 KeyError", "verdict": "false_positive"},
+      {"location": "engines/roles/registry.py:role_kb_dir", "param": "kb", "barrier": "kb 取自可信 _roles.json 配置, 非调用方输入", "verdict": "false_positive"}
+    ],
+    "detection_hint": "grep `_dir() / f\"{<id>}` 或 `_dir() / f'{<id>}.json'` 形式; 反查 <id> 是否来自 request payload / MCP tool arg(可达) 还是 enum/config(barrier)"
+  },
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique": "Exploit Public-Facing Application"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "路径规范化(canonicalize)+ baseDir 前缀校验",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation"
+  }
+}

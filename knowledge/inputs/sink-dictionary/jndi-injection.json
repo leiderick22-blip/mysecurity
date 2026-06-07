@@ -1,0 +1,436 @@
+{
+  "vuln_class": "jndi-injection",
+  "sinks": [
+    {
+      "pkg": "javax.management.remote",
+      "class": "JMXConnector",
+      "method": "connect",
+      "signature": "",
+      "tainted_arg": "Argument[this]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.management.remote",
+      "class": "JMXConnectorFactory",
+      "method": "connect",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.naming",
+      "class": "Context",
+      "method": "list",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.naming",
+      "class": "Context",
+      "method": "listBindings",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.naming",
+      "class": "Context",
+      "method": "lookup",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.naming",
+      "class": "Context",
+      "method": "lookupLink",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.naming",
+      "class": "Context",
+      "method": "rename",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "javax.naming",
+      "class": "InitialContext",
+      "method": "doLookup",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.shiro.jndi",
+      "class": "JndiTemplate",
+      "method": "lookup",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.jndi",
+      "class": "JndiTemplate",
+      "method": "lookup",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "findByDn",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "list",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "listBindings",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "lookup",
+      "signature": "(Name)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "lookup",
+      "signature": "(Name,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "lookup",
+      "signature": "(Name,String[],ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "lookup",
+      "signature": "(String)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "lookup",
+      "signature": "(String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "lookup",
+      "signature": "(String,String[],ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "lookupContext",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "rename",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(Name,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(Name,String,int,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(Name,String,int,String[],ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(String,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(String,String,int,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(String,String,int,String[],ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "searchForObject",
+      "signature": "(Name,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap.core",
+      "class": "LdapOperations",
+      "method": "searchForObject",
+      "signature": "(String,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "findByDn",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "list",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "listBindings",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "lookup",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "lookupContext",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "rename",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(Name,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(Name,String,int,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(Name,String,int,String[],ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(String,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(String,String,int,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "search",
+      "signature": "(String,String,int,String[],ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "searchForObject",
+      "signature": "(Name,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.springframework.ldap",
+      "class": "LdapOperations",
+      "method": "searchForObject",
+      "signature": "(String,String,ContextMapper)",
+      "tainted_arg": "Argument[0]",
+      "kind": "jndi-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "jndi-injection 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

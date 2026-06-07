@@ -1,0 +1,226 @@
+{
+  "vuln_class": "template-injection",
+  "sinks": [
+    {
+      "pkg": "com.hubspot.jinjava",
+      "class": "Jinjava",
+      "method": "render",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.hubspot.jinjava",
+      "class": "Jinjava",
+      "method": "renderForResult",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.mitchellbosecke.pebble",
+      "class": "PebbleEngine",
+      "method": "getLiteralTemplate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "com.mitchellbosecke.pebble",
+      "class": "PebbleEngine",
+      "method": "getTemplate",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.cache",
+      "class": "StringTemplateLoader",
+      "method": "putTemplate",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.template",
+      "class": "Template",
+      "method": "Template",
+      "signature": "(String,Reader)",
+      "tainted_arg": "Argument[1]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.template",
+      "class": "Template",
+      "method": "Template",
+      "signature": "(String,Reader,Configuration)",
+      "tainted_arg": "Argument[1]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.template",
+      "class": "Template",
+      "method": "Template",
+      "signature": "(String,Reader,Configuration,String)",
+      "tainted_arg": "Argument[1]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.template",
+      "class": "Template",
+      "method": "Template",
+      "signature": "(String,String,Configuration)",
+      "tainted_arg": "Argument[1]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.template",
+      "class": "Template",
+      "method": "Template",
+      "signature": "(String,String,Reader,Configuration)",
+      "tainted_arg": "Argument[2]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.template",
+      "class": "Template",
+      "method": "Template",
+      "signature": "(String,String,Reader,Configuration,ParserConfiguration,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "freemarker.template",
+      "class": "Template",
+      "method": "Template",
+      "signature": "(String,String,Reader,Configuration,String)",
+      "tainted_arg": "Argument[2]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.app",
+      "class": "Velocity",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[3]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.app",
+      "class": "Velocity",
+      "method": "mergeTemplate",
+      "signature": "",
+      "tainted_arg": "Argument[2]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.app",
+      "class": "VelocityEngine",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[3]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.app",
+      "class": "VelocityEngine",
+      "method": "mergeTemplate",
+      "signature": "",
+      "tainted_arg": "Argument[2]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.runtime",
+      "class": "RuntimeServices",
+      "method": "evaluate",
+      "signature": "",
+      "tainted_arg": "Argument[3]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.runtime",
+      "class": "RuntimeServices",
+      "method": "parse",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.runtime",
+      "class": "RuntimeSingleton",
+      "method": "parse",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.apache.velocity.runtime.resource.util",
+      "class": "StringResourceRepository",
+      "method": "putStringResource",
+      "signature": "",
+      "tainted_arg": "Argument[1]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.thymeleaf",
+      "class": "ITemplateEngine",
+      "method": "process",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    },
+    {
+      "pkg": "org.thymeleaf",
+      "class": "ITemplateEngine",
+      "method": "processThrottled",
+      "signature": "",
+      "tainted_arg": "Argument[0]",
+      "kind": "template-injection",
+      "provenance": "manual",
+      "origin": "codeql-mad"
+    }
+  ],
+  "note": "template-injection 的 sink 字典, 供 VARIANT 脑变体投影; tainted_arg 精确到参数位, provenance 标可信度"
+}

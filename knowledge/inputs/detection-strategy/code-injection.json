@@ -1,0 +1,48 @@
+{
+  "vuln_class": "code-injection",
+  "type": "Code Injection (SpEL/OGNL/Groovy/EL)",
+  "cwe": "CWE-94",
+  "owasp": "A03:2021-Injection",
+  "severity_default": "critical",
+  "principle": "用户输入进入表达式引擎(SpEL/OGNL/MVEL/Groovy/JEXL)求值, 注入表达式执行任意代码。",
+  "exploitation": [
+    "SpEL: T(java.lang.Runtime).getRuntime().exec(...)",
+    "OGNL 注入(Struts2)",
+    "Groovy shell.evaluate(input)",
+    "模板引擎 SSTI"
+  ],
+  "detection": {
+    "primary": "taint",
+    "primary_reason": "输入→表达式求值 sink 的注入类, 数据流证据强。",
+    "secondary": [
+      "regex"
+    ],
+    "secondary_reason": "regex 定位 SpelExpressionParser/Ognl/GroovyShell/evaluate 调用。",
+    "method_chain": [
+      "1. regex: sink-dict code-injection --grep → grep parseExpression/evaluate/OgnlUtil/GroovyShell",
+      "2. taint: 表达式串是否用户可控",
+      "3. barrier: SimpleEvaluationContext(SpEL 受限上下文)/白名单 → FP"
+    ]
+  },
+  "sink_dictionary_ref": "sink-dictionary/code-injection.json",
+  "barrier_ref": "sink-dictionary/_barriers.json",
+  "fp_traps": [
+    "SpEL 用 SimpleEvaluationContext 受限",
+    "表达式来自固定配置",
+    "已沙箱化求值"
+  ],
+  "framework_mapping": {
+    "_doc": "跨框架映射(借鉴 Anthropic-Cybersecurity-Skills 五框架统一映射, 取攻击手法+AI攻击+防御对策三项): 让 finding 报告挂可审计合规证据链。CWE/OWASP 见上方字段。ATT&CK 是对手行为框架(非漏洞分类), 多数 web 注入类映射 T1190; 漏洞子类区分在 CWE。atlas 仅 agent/LLM 类填(MITRE ATLAS)。d3fend_id 仅 MITRE 官方有对应且已核实时给出, 否则 null + countermeasure 文字(供修复建议)。",
+    "attack": {
+      "tactic": "Execution",
+      "technique_id": "T1059",
+      "technique": "Command and Scripting Interpreter"
+    },
+    "atlas": null,
+    "d3fend": {
+      "countermeasure": "受限表达式上下文(SimpleEvaluationContext)/沙箱求值 + 禁止用户控制表达式",
+      "d3fend_id": null
+    },
+    "kill_chain": "exploitation"
+  }
+}
